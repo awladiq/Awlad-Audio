@@ -42,8 +42,8 @@
     <label>End Time: <span id="endVal">0.85</span> s</label>
     <input type="range" id="endRange" min="0" max="36" step="0.01" value="0.85" oninput="updateLabels()">
 
-    <label>Stretch Length (Same Pitch): <span id="speedVal">0.80</span>x</label>
-    <input type="range" id="speedRange" min="0.55" max="1.15" step="0.05" value="0.80" oninput="updateSpeed()">
+    <label>Stretch Length (Same Pitch): <span id="speedVal">0.80</span> x</label>
+    <input type="range" id="speedRange" min="0.55" max="1.10" step="0.05" value="0.80" oninput="updateSpeed()">
     <div class="hint">Lower = Longer ("Beeeee") WITHOUT making the voice deep!</div>
 
     <div class="row">
@@ -84,6 +84,7 @@
 
     const buffers = {};
     let audioCtx = null;
+    let activeAudio = null;
 
     const sel = document.getElementById("itemSelect");
     ALL_ITEMS.forEach((it, idx) => {
@@ -132,68 +133,6 @@
       document.getElementById("speedVal").textContent = spd.toFixed(2);
     }
 
-    // Pitch-preserving WSOLA time-stretcher
-    function stretchSamples(input, sampleRate, speed) {
-      if (Math.abs(speed - 1.0) < 0.01) return new Float32Array(input);
-      const winSize = Math.floor(sampleRate * 0.045); // 45ms Hann grain
-      const halfWin = Math.floor(winSize / 2);
-      const synthHop = halfWin;
-      const analysisHop = Math.max(1, Math.round(synthHop * speed));
-      const searchRange = Math.floor(sampleRate * 0.012);
-
-      const hann = new Float32Array(winSize);
-      for (let i = 0; i < winSize; i++) {
-        hann[i] = 0.5 * (1 - Math.cos((2 * Math.PI * i) / (winSize - 1)));
-      }
-
-      const outLen = Math.ceil(input.length / speed) + winSize;
-      const out = new Float32Array(outLen);
-      const norm = new Float32Array(outLen);
-
-      let inPos = 0;
-      let outPos = 0;
-
-      while (inPos + winSize < input.length && outPos + winSize < outLen) {
-        let bestOffset = 0;
-        if (outPos > 0) {
-          let bestCorr = -Infinity;
-          const minOff = Math.max(-inPos, -searchRange);
-          const maxOff = Math.min(input.length - inPos - winSize, searchRange);
-          for (let off = minOff; off <= maxOff; off += 2) {
-            let corr = 0;
-            for (let j = 0; j < halfWin; j += 2) {
-              corr += out[outPos + j] * input[inPos + off + j];
-            }
-            if (corr > bestCorr) { bestCorr = corr; bestOffset = off; }
-          }
-        }
-        const readPos = inPos + bestOffset;
-        for (let i = 0; i < winSize; i++) {
-          const w = hann[i];
-          out[outPos + i] += input[readPos + i] * w;
-          norm[outPos + i] += w;
-        }
-        inPos += analysisHop;
-        outPos += synthHop;
-      }
-
-      const finalLen = Math.min(outLen, outPos + halfWin);
-      const result = new Float32Array(finalLen);
-      for (let i = 0; i < finalLen; i++) {
-        result[i] = norm[i] > 1e-4 ? out[i] / norm[i] : out[i];
-      }
-      return result;
-    }
-
-    function getProcessedSamples(item) {
-      const buf = buffers[item.file];
-      const sr = buf.sampleRate;
-      const startSample = Math.floor(item.start * sr);
-      const endSample = Math.min(buf.length, Math.floor(item.end * sr));
-      const slice = buf.getChannelData(0).subarray(startSample, endSample);
-      return stretchSamples(slice, sr, item.speed);
-    }
-
     async function loadAll() {
       const status = document.getElementById("status");
       status.textContent = "Loading Batch1.wav & Batch2.wav...";
@@ -204,7 +143,7 @@
           const buf = await res.arrayBuffer();
           buffers[fn] = await audioCtx.decodeAudioData(buf);
         }
-        status.textContent = "Both audio files loaded! Pick any word below.";
+        status.textContent = "Loaded! Pitch-preserved preview is ready.";
         document.getElementById("playBtn").disabled = false;
         document.getElementById("dlBtn").disabled = false;
         selectItem(0);
@@ -213,17 +152,55 @@
       }
     }
 
+    function buildWavBlob(buf, startSec, endSec) {
+      const sr = buf.sampleRate;
+      const startSample = Math.floor(startSec * sr);
+      const endSample = Math.min(buf.length, Math.floor(endSec * sr));
+      const numSamples = Math.max(1, endSample - startSample);
+      const channelData = buf.getChannelData(0).subarray(startSample, endSample);
+
+      const wavBuffer = new ArrayBuffer(44 + numSamples * 2);
+      const view = new DataView(wavBuffer);
+      const writeStr = (off, str) => { for (let i = 0; i < str.length; i++) view.setUint8(off + i, str.charCodeAt(i)); };
+
+      writeStr(0, "RIFF");
+      view.setUint32(4, 36 + numSamples * 2, true);
+      writeStr(8, "WAVE");
+      writeStr(12, "fmt ");
+      view.setUint32(16, 16, true);
+      view.setUint16(20, 1, true);
+      view.setUint16(22, 1, true);
+      view.setUint32(24, sr, true);
+      view.setUint32(28, sr * 2, true);
+      view.setUint16(32, 2, true);
+      view.setUint16(34, 16, true);
+      writeStr(36, "data");
+      view.setUint32(40, numSamples * 2, true);
+
+      let offset = 44;
+      for (let i = 0; i < numSamples; i++, offset += 2) {
+        const sample = Math.max(-1, Math.min(1, channelData[i]));
+        view.setInt16(offset, sample < 0 ? sample * 0x8000 : sample * 0x7FFF, true);
+      }
+      return new Blob([wavBuffer], { type: "audio/wav" });
+    }
+
     function previewClip() {
       const it = ALL_ITEMS[sel.selectedIndex];
       const buf = buffers[it.file];
       if (!buf || it.end <= it.start) return;
-      const samples = getProcessedSamples(it);
-      const outBuf = audioCtx.createBuffer(1, samples.length, buf.sampleRate);
-      outBuf.getChannelData(0).set(samples);
-      const src = audioCtx.createBufferSource();
-      src.buffer = outBuf;
-      src.connect(audioCtx.destination);
-      src.start();
+
+      if (activeAudio) { activeAudio.pause(); activeAudio = null; }
+      const blob = buildWavBlob(buf, it.start, it.end);
+      const url = URL.createObjectURL(blob);
+      const audio = new Audio(url);
+      audio.preservesPitch = true;
+      audio.mozPreservesPitch = true;
+      audio.webkitPreservesPitch = true;
+      audio.playbackRate = it.speed;
+      audio.onended = () => URL.revokeObjectURL(url);
+      activeAudio = audio;
+      audio.play();
     }
 
     function downloadClip() {
@@ -231,3 +208,14 @@
       const buf = buffers[it.file];
       if (!buf || it.end <= it.start) return;
 
+      const blob = buildWavBlob(buf, it.start, it.end);
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `${it.name}.wav`;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+  </script>
+</body>
+</html>
