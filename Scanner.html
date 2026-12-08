@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Awlad IQ — 132 Sound Manual Trimmer</title>
+  <title>Awlad IQ — 132 Sound Trimmer & Speed Editor</title>
   <style>
     body { font-family: system-ui, sans-serif; padding: 14px; background: #f8fafc; color: #0f172a; }
     .card { background: white; padding: 14px; border-radius: 12px; border: 1px solid #cbd5e1; margin-bottom: 12px; }
@@ -17,10 +17,11 @@
     .play-btn { background: #0284c7; }
     .dl-btn { background: #7c3aed; }
     .status { margin-top: 8px; font-weight: 600; color: #0369a1; font-size: 13px; }
+    .hint { font-size: 12px; color: #475569; margin-top: 4px; }
   </style>
 </head>
 <body>
-  <h3>Awlad IQ — 132 Sound Trimmer</h3>
+  <h3>Awlad IQ — Sound Trimmer & Speed Editor</h3>
   <div class="card">
     <button id="loadBtn" onclick="loadAll()">1. Load Batch1 & Batch2 Audio</button>
     <div id="status" class="status">Tap above to load both audio files...</div>
@@ -40,6 +41,10 @@
 
     <label>End Time: <span id="endVal">0.85</span> s</label>
     <input type="range" id="endRange" min="0" max="36" step="0.01" value="0.85" oninput="updateLabels()">
+
+    <label>Length / Speed: <span id="speedVal">0.85</span>x <span id="speedNote">(Slower & Longer)</span></label>
+    <input type="range" id="speedRange" min="0.50" max="1.10" step="0.05" value="0.85" oninput="updateSpeed()">
+    <div class="hint">Lower = Longer &amp; slower (e.g. 0.65x turns short "Bi" into long "Beeeee")</div>
 
     <div class="row">
       <button id="playBtn" class="play-btn" disabled onclick="previewClip()">▶ Preview</button>
@@ -66,12 +71,14 @@
       ...BATCH1_ITEMS.map((name, i) => ({
         name, file: "Batch1.wav",
         start: +(0.30 + i * 0.39).toFixed(2),
-        end: +(0.30 + (i + 1) * 0.39 + 0.08).toFixed(2)
+        end: +(0.30 + (i + 1) * 0.39 + 0.08).toFixed(2),
+        speed: 0.75
       })),
       ...BATCH2_ITEMS.map((name, i) => ({
         name, file: "Batch2.wav",
         start: +(0.25 + i * 0.335).toFixed(2),
-        end: +(0.25 + (i + 1) * 0.335 + 0.08).toFixed(2)
+        end: +(0.25 + (i + 1) * 0.335 + 0.08).toFixed(2),
+        speed: 0.85
       }))
     ];
 
@@ -90,13 +97,16 @@
       const maxDur = buffers[it.file] ? buffers[it.file].duration : 36;
       const sr = document.getElementById("startRange");
       const er = document.getElementById("endRange");
+      const sp = document.getElementById("speedRange");
       sr.max = maxDur.toFixed(2);
       er.max = maxDur.toFixed(2);
       sr.value = Math.min(it.start, maxDur - 0.1).toFixed(2);
       er.value = Math.min(it.end, maxDur).toFixed(2);
+      sp.value = it.speed;
       document.getElementById("idxLabel").textContent = `${idx + 1} / ${ALL_ITEMS.length}`;
       document.getElementById("fnLabel").textContent = `${it.name}.wav`;
       updateLabels();
+      updateSpeed();
     }
 
     function step(delta) {
@@ -113,6 +123,15 @@
       ALL_ITEMS[idx].end = e;
       document.getElementById("startVal").textContent = s.toFixed(2);
       document.getElementById("endVal").textContent = e.toFixed(2);
+    }
+
+    function updateSpeed() {
+      const idx = sel.selectedIndex;
+      const spd = parseFloat(document.getElementById("speedRange").value);
+      ALL_ITEMS[idx].speed = spd;
+      document.getElementById("speedVal").textContent = spd.toFixed(2);
+      document.getElementById("speedNote").textContent =
+        spd < 1 ? "(Slower & Longer)" : (spd > 1 ? "(Faster & Shorter)" : "(Normal)");
     }
 
     async function loadAll() {
@@ -140,21 +159,32 @@
       if (!buf || it.end <= it.start) return;
       const src = audioCtx.createBufferSource();
       src.buffer = buf;
+      src.playbackRate.value = it.speed;
       src.connect(audioCtx.destination);
       src.start(0, it.start, it.end - it.start);
     }
 
-    function downloadClip() {
+    async function downloadClip() {
       const it = ALL_ITEMS[sel.selectedIndex];
       const buf = buffers[it.file];
       if (!buf || it.end <= it.start) return;
 
       const sr = buf.sampleRate;
-      const startSample = Math.floor(it.start * sr);
-      const endSample = Math.min(buf.length, Math.floor(it.end * sr));
-      const numSamples = endSample - startSample;
-      const channelData = buf.getChannelData(0).subarray(startSample, endSample);
+      const clipDur = it.end - it.start;
+      const outDur = clipDur / it.speed;
+      const outFrames = Math.ceil(outDur * sr);
 
+      // Render stretched/slowed audio offline so the downloaded WAV matches the preview
+      const offline = new OfflineAudioContext(1, outFrames, sr);
+      const src = offline.createBufferSource();
+      src.buffer = buf;
+      src.playbackRate.value = it.speed;
+      src.connect(offline.destination);
+      src.start(0, it.start, clipDur);
+      const rendered = await offline.startRendering();
+
+      const channelData = rendered.getChannelData(0);
+      const numSamples = channelData.length;
       const wavBuffer = new ArrayBuffer(44 + numSamples * 2);
       const view = new DataView(wavBuffer);
       const writeStr = (off, str) => { for (let i = 0; i < str.length; i++) view.setUint8(off + i, str.charCodeAt(i)); };
