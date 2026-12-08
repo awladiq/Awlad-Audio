@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Awlad Audio Timestamp Scanner</title>
+  <style>
+    body { font-family: system-ui, sans-serif; padding: 16px; background: #f8fafc; color: #0f172a; }
+    button { background: #16a34a; color: white; border: none; padding: 14px 20px; font-size: 16px; border-radius: 10px; font-weight: bold; width: 100%; cursor: pointer; }
+    button:disabled { background: #94a3b8; }
+    .status { margin: 12px 0; font-weight: 600; color: #0369a1; }
+    textarea { width: 100%; height: 340px; font-family: monospace; font-size: 12px; padding: 10px; border-radius: 8px; border: 1px solid #cbd5e1; }
+    .copy-btn { background: #2563eb; margin-top: 10px; }
+  </style>
+</head>
+<body>
+  <h2>Awlad IQ — Audio Timestamp Scanner</h2>
+  <p>Scans <b>Batch1.wav</b> and <b>Batch2.wav</b> for silent pauses and generates exact timestamps.</p>
+  <button id="scanBtn" onclick="runScan()">Scan Both Audio Files</button>
+  <div id="status" class="status">Ready to scan...</div>
+  <textarea id="output" readonly placeholder="Timestamps will appear here..."></textarea>
+  <button class="copy-btn" onclick="copyOutput()">Copy Results</button>
+
+  <script>
+    const FILES = [
+      { name: "Batch1.wav", url: "./Batch1.wav" },
+      { name: "Batch2.wav", url: "./Batch2.wav" }
+    ];
+
+    async function detectSegments(audioBuffer, threshold = 0.015, minSilenceSec = 0.22, padSec = 0.06) {
+      const data = audioBuffer.getChannelData(0);
+      const sr = audioBuffer.sampleRate;
+      const winSize = Math.floor(sr * 0.01);
+      const minSilenceWins = Math.floor(minSilenceSec / 0.01);
+      const segments = [];
+
+      let inSpeech = false;
+      let startWin = 0;
+      let silentWins = 0;
+
+      for (let w = 0; w < Math.floor(data.length / winSize); w++) {
+        let sum = 0;
+        const offset = w * winSize;
+        for (let i = 0; i < winSize; i++) {
+          const v = Math.abs(data[offset + i]);
+          if (v > sum) sum = v;
+        }
+        const isLoud = sum > threshold;
+
+        if (isLoud) {
+          if (!inSpeech) {
+            inSpeech = true;
+            startWin = w;
+          }
+          silentWins = 0;
+        } else if (inSpeech) {
+          silentWins++;
+          if (silentWins >= minSilenceWins) {
+            const endWin = w - silentWins + 1;
+            const s = Math.max(0, +(startWin * 0.01 - padSec).toFixed(3));
+            const e = Math.min(audioBuffer.duration, +(endWin * 0.01 + padSec).toFixed(3));
+            if (e - s > 0.12) segments.push([s, e]);
+            inSpeech = false;
+            silentWins = 0;
+          }
+        }
+      }
+      if (inSpeech) {
+        const s = Math.max(0, +(startWin * 0.01 - padSec).toFixed(3));
+        const e = +audioBuffer.duration.toFixed(3);
+        segments.push([s, e]);
+      }
+      return segments;
+    }
+
+    async function runScan() {
+      const btn = document.getElementById("scanBtn");
+      const status = document.getElementById("status");
+      const output = document.getElementById("output");
+      btn.disabled = true;
+      output.value = "";
+
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const results = {};
+
+        for (const f of FILES) {
+          status.textContent = `Downloading & decoding ${f.name}...`;
+          const res = await fetch(f.url);
+          if (!res.ok) throw new Error(`Failed to load ${f.name} (${res.status})`);
+          const buf = await res.arrayBuffer();
+          const audioBuf = await ctx.decodeAudioData(buf);
+          const segs = await detectSegments(audioBuf);
+          results[f.name] = {
+            durationSec: +audioBuf.duration.toFixed(2),
+            detectedCount: segs.length,
+            timestamps: segs
+          };
+        }
+
+        status.textContent = `Done! Batch1: ${results["Batch1.wav"].detectedCount} clips | Batch2: ${results["Batch2.wav"].detectedCount} clips`;
+        output.value = JSON.stringify(results, null, 2);
+      } catch (err) {
+        status.textContent = "Error: " + err.message;
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    function copyOutput() {
+      const out = document.getElementById("output");
+      out.select();
+      document.execCommand("copy");
+      alert("Timestamps copied!");
+    }
+  </script>
+</body>
+</html>
