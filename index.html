@@ -486,7 +486,6 @@
       <button class="action-btn green" style="width:100%;" onclick="saveChildName()">Save Name</button>
     </div>
   </div>
-
   <script>
     const NAME_KEY = "awladiq_child_name_v1";
     const params = new URLSearchParams(window.location.search);
@@ -500,104 +499,387 @@
     function renderGreeting() {
       const saved = (localStorage.getItem(NAME_KEY) || "").trim();
       const displayName = saved || "Little Learner";
-      document.getElementById("greetingText").textContent = `Asalamu Alaykum, \({displayName}!`; }  function openNameModal() { const input = document.getElementById("childNameInput"); input.value = localStorage.getItem(NAME_KEY) \vert{}\vert{} ""; document.getElementById("nameModal").classList.add("open"); setTimeout(() => input.focus(), 80); }  function saveChildName() { const val = document.getElementById("childNameInput").value.trim(); if (val) { localStorage.setItem(NAME_KEY, val); } document.getElementById("nameModal").classList.remove("open"); renderGreeting(); }  renderGreeting(); if (!localStorage.getItem(NAME_KEY)) { openNameModal(); }  if (childImg) { const box = document.getElementById("avatarBox"); const im = document.createElement("img"); im.src = childImg; im.alt = localStorage.getItem(NAME_KEY) \vert{}\vert{} "Student"; im.onerror = () => { box.textContent = "🌟"; }; box.innerHTML = ""; box.appendChild(im); }  const STAR_KEY = "awladiq_stars_v1"; const STREAK_KEY = "awladiq_streak_v1"; const LAST_DAY_KEY = "awladiq_lastday_v1";  let totalStars = parseInt(localStorage.getItem(STAR_KEY) \vert{}\vert{} "0", 10) \vert{}\vert{} 0; function addStar(n = 1) { totalStars += n; localStorage.setItem(STAR_KEY, String(totalStars)); document.getElementById("starCount").textContent = totalStars; } document.getElementById("starCount").textContent = totalStars;  (function updateStreak() { const today = new Date().toISOString().slice(0, 10); const last = localStorage.getItem(LAST_DAY_KEY); let streak = parseInt(localStorage.getItem(STREAK_KEY) \vert{}\vert{} "1", 10) \vert{}\vert{} 1; if (last && last !== today) { const diffDays = Math.round((new Date(today) - new Date(last)) / 86400000); streak = diffDays === 1 ? streak + 1 : 1; } localStorage.setItem(STREAK_KEY, String(streak)); localStorage.setItem(LAST_DAY_KEY, today); document.getElementById("streakCount").textContent = streak; })();  const LETTER_SPOKEN = { A: "Eh", B: "Bee", C: "See", D: "Dee", E: "Eee", F: "Eff", G: "Jee", H: "Aitch", I: "Eye", J: "Jay", K: "Kay", L: "Ell", M: "Em", N: "En", O: "Oh", P: "Pee", Q: "Cue", R: "Are", S: "Ess", T: "Tee", U: "You", V: "Vee", W: "Double you", X: "Ex", Y: "Why", Z: "Zee" };  let preferredVoice = null; function pickVoice() { if (!("speechSynthesis" in window)) return; const voices = window.speechSynthesis.getVoices() \vert{}\vert{} []; preferredVoice = voices.find(v => /google us english/i.test(v.name)) \vert{}\vert{} voices.find(v => v.lang === "en-US") \vert{}\vert{} voices.find(v => /^en/i.test(v.lang)) \vert{}\vert{} null; } if ("speechSynthesis" in window) { pickVoice(); window.speechSynthesis.onvoiceschanged = pickVoice; }  function speakText(text, isSingleLetter = false) { if (!("speechSynthesis" in window)) return; window.speechSynthesis.cancel(); const key = String(text).toUpperCase(); const spoken = isSingleLetter && LETTER_SPOKEN[key] ? LETTER_SPOKEN[key] : String(text); const u = new SpeechSynthesisUtterance(spoken); if (preferredVoice) u.voice = preferredVoice; u.lang = "en-US"; u.rate = 0.78; u.pitch = 1.05; window.speechSynthesis.speak(u); }  const ALPHABET_PARTS = [ { id: "cap1", caseType: "capital", title: "Part 1", letters: ["A", "B", "C", "D", "E"] }, { id: "cap2", caseType: "capital", title: "Part 2", letters: ["F", "G", "H", "I", "J"] }, { id: "cap3", caseType: "capital", title: "Part 3", letters: ["K", "L", "M", "N", "O"] }, { id: "cap4", caseType: "capital", title: "Part 4", letters: ["P", "Q", "R", "S", "T"] }, { id: "cap5", caseType: "capital", title: "Part 5", letters: ["U", "V", "W", "X", "Y", "Z"] }, { id: "sm1", caseType: "small", title: "Part 1", letters: ["a", "b", "c", "d", "e"] }, { id: "sm2", caseType: "small", title: "Part 2", letters: ["f", "g", "h", "i", "j"] }, { id: "sm3", caseType: "small", title: "Part 3", letters: ["k", "l", "m", "n", "o"] }, { id: "sm4", caseType: "small", title: "Part 4", letters: ["p", "q", "r", "s", "t"] }, { id: "sm5", caseType: "small", title: "Part 5", letters: ["u", "v", "w", "x", "y", "z"] } ];  // Normalized stroke paths [0..1] for dashed lines & directional arrows const TRACE_PATHS = { A: [[[0.5,0.14],[0.24,0.86]],[[0.5,0.14],[0.76,0.86]],[[0.33,0.6],[0.67,0.6]]], B: [[[0.28,0.14],[0.28,0.86]],[[0.28,0.14],[0.66,0.22],[0.66,0.44],[0.28,0.5]],[[0.28,0.5],[0.7,0.58],[0.7,0.8],[0.28,0.86]]], C: [[[0.74,0.26],[0.52,0.14],[0.28,0.32],[0.28,0.68],[0.52,0.86],[0.74,0.74]]], D: [[[0.28,0.14],[0.28,0.86]],[[0.28,0.14],[0.68,0.28],[0.72,0.5],[0.68,0.72],[0.28,0.86]]], E: [[[0.28,0.14],[0.28,0.86]],[[0.28,0.14],[0.72,0.14]],[[0.28,0.5],[0.64,0.5]],[[0.28,0.86],[0.72,0.86]]], F: [[[0.28,0.14],[0.28,0.86]],[[0.28,0.14],[0.72,0.14]],[[0.28,0.5],[0.64,0.5]]], G: [[[0.74,0.26],[0.5,0.14],[0.26,0.34],[0.26,0.68],[0.52,0.86],[0.74,0.74],[0.74,0.52],[0.52,0.52]]], H: [[[0.28,0.14],[0.28,0.86]],[[0.72,0.14],[0.72,0.86]],[[0.28,0.5],[0.72,0.5]]], I: [[[0.34,0.14],[0.66,0.14]],[[0.5,0.14],[0.5,0.86]],[[0.34,0.86],[0.66,0.86]]], J: [[[0.34,0.14],[0.7,0.14]],[[0.62,0.14],[0.62,0.7],[0.48,0.86],[0.3,0.78]]], K: [[[0.28,0.14],[0.28,0.86]],[[0.72,0.16],[0.28,0.52]],[[0.4,0.44],[0.74,0.86]]], L: [[[0.3,0.14],[0.3,0.86]],[[0.3,0.86],[0.72,0.86]]], M: [[[0.22,0.86],[0.22,0.14]],[[0.22,0.14],[0.5,0.58]],[[0.5,0.58],[0.78,0.14]],[[0.78,0.14],[0.78,0.86]]], N: [[[0.26,0.86],[0.26,0.14]],[[0.26,0.14],[0.74,0.86]],[[0.74,0.86],[0.74,0.14]]], O: [[[0.5,0.14],[0.24,0.34],[0.24,0.66],[0.5,0.86],[0.76,0.66],[0.76,0.34],[0.5,0.14]]], P: [[[0.28,0.14],[0.28,0.86]],[[0.28,0.14],[0.7,0.22],[0.7,0.46],[0.28,0.52]]], Q: [[[0.5,0.14],[0.24,0.34],[0.24,0.66],[0.5,0.86],[0.76,0.66],[0.76,0.34],[0.5,0.14]],[[0.56,0.66],[0.78,0.88]]], R: [[[0.28,0.14],[0.28,0.86]],[[0.28,0.14],[0.68,0.22],[0.68,0.46],[0.28,0.5]],[[0.44,0.5],[0.72,0.86]]], S: [[[0.72,0.24],[0.5,0.14],[0.28,0.26],[0.34,0.46],[0.68,0.56],[0.72,0.74],[0.5,0.86],[0.26,0.76]]], T: [[[0.22,0.14],[0.78,0.14]],[[0.5,0.14],[0.5,0.86]]], U: [[[0.26,0.14],[0.26,0.64],[0.5,0.86],[0.74,0.64],[0.74,0.14]]], V: [[[0.24,0.14],[0.5,0.86]],[[0.5,0.86],[0.76,0.14]]], W: [[[0.18,0.14],[0.34,0.86]],[[0.34,0.86],[0.5,0.42]],[[0.5,0.42],[0.66,0.86]],[[0.66,0.86],[0.82,0.14]]], X: [[[0.26,0.14],[0.74,0.86]],[[0.74,0.14],[0.26,0.86]]], Y: [[[0.24,0.14],[0.5,0.5]],[[0.76,0.14],[0.5,0.5]],[[0.5,0.5],[0.5,0.86]]], Z: [[[0.26,0.14],[0.74,0.14]],[[0.74,0.14],[0.26,0.86]],[[0.26,0.86],[0.74,0.86]]], a: [[[0.66,0.46],[0.46,0.38],[0.28,0.52],[0.28,0.76],[0.48,0.84],[0.66,0.7]],[[0.66,0.38],[0.66,0.84]]], b: [[[0.3,0.14],[0.3,0.84]],[[0.3,0.48],[0.54,0.38],[0.72,0.54],[0.72,0.74],[0.52,0.84],[0.3,0.74]]], c: [[[0.7,0.48],[0.5,0.38],[0.3,0.52],[0.3,0.72],[0.5,0.84],[0.7,0.74]]], d: [[[0.68,0.14],[0.68,0.84]],[[0.68,0.48],[0.46,0.38],[0.28,0.54],[0.28,0.74],[0.48,0.84],[0.68,0.74]]], e: [[[0.28,0.62],[0.72,0.62],[0.66,0.42],[0.48,0.38],[0.28,0.54],[0.28,0.74],[0.5,0.84],[0.7,0.76]]], f: [[[0.66,0.22],[0.52,0.14],[0.44,0.28],[0.44,0.86]],[[0.3,0.42],[0.64,0.42]]], g: [[[0.68,0.46],[0.46,0.38],[0.28,0.52],[0.28,0.72],[0.48,0.8],[0.68,0.68]],[[0.68,0.38],[0.68,0.84],[0.5,0.92],[0.32,0.88]]], h: [[[0.3,0.14],[0.3,0.84]],[[0.3,0.52],[0.52,0.38],[0.7,0.52],[0.7,0.84]]], i: [[[0.5,0.4],[0.5,0.84]],[[0.5,0.22],[0.5,0.27]]], j: [[[0.56,0.4],[0.56,0.82],[0.42,0.92],[0.3,0.86]],[[0.56,0.22],[0.56,0.27]]], k: [[[0.32,0.14],[0.32,0.84]],[[0.68,0.42],[0.32,0.64]],[[0.44,0.58],[0.7,0.84]]], l: [[[0.5,0.14],[0.5,0.84]]], m: [[[0.2,0.4],[0.2,0.84]],[[0.2,0.5],[0.35,0.38],[0.5,0.5],[0.5,0.84]],[[0.5,0.5],[0.65,0.38],[0.8,0.5],[0.8,0.84]]], n: [[[0.3,0.4],[0.3,0.84]],[[0.3,0.52],[0.52,0.38],[0.7,0.52],[0.7,0.84]]], o: [[[0.5,0.38],[0.28,0.52],[0.28,0.72],[0.5,0.84],[0.72,0.72],[0.72,0.52],[0.5,0.38]]], p: [[[0.3,0.38],[0.3,0.92]],[[0.3,0.46],[0.54,0.38],[0.72,0.52],[0.72,0.7],[0.52,0.8],[0.3,0.7]]], q: [[[0.68,0.38],[0.68,0.92]],[[0.68,0.46],[0.46,0.38],[0.28,0.52],[0.28,0.7],[0.48,0.8],[0.68,0.7]]], r: [[[0.34,0.4],[0.34,0.84]],[[0.34,0.52],[0.52,0.38],[0.68,0.44]]], s: [[[0.68,0.44],[0.48,0.38],[0.3,0.46],[0.36,0.6],[0.66,0.66],[0.68,0.78],[0.48,0.84],[0.28,0.78]]], t: [[[0.48,0.18],[0.48,0.76],[0.62,0.84]],[[0.32,0.42],[0.66,0.42]]], u: [[[0.3,0.4],[0.3,0.7],[0.5,0.84],[0.7,0.7]],[[0.7,0.4],[0.7,0.84]]], v: [[[0.28,0.4],[0.5,0.84]],[[0.5,0.84],[0.72,0.4]]], w: [[[0.2,0.4],[0.35,0.84]],[[0.35,0.84],[0.5,0.54]],[[0.5,0.54],[0.65,0.84]],[[0.65,0.84],[0.8,0.4]]], x: [[[0.28,0.4],[0.72,0.84]],[[0.72,0.4],[0.28,0.84]]], y: [[[0.3,0.4],[0.5,0.76]],[[0.72,0.4],[0.44,0.92]]], z: [[[0.28,0.4],[0.72,0.4]],[[0.72,0.4],[0.28,0.84]],[[0.28,0.84],[0.72,0.84]]] };  const MODULES = [ { id: "animals", title: "Animals", emoji: "🦁", items: [ { w: "Lion", e: "🦁" }, { w: "Camel", e: "🐪" }, { w: "Cat", e: "🐱" }, { w: "Sheep", e: "🐑" }, { w: "Elephant", e: "🐘" }, { w: "Cow", e: "🐮" }, { w: "Horse", e: "🐴" }, { w: "Rabbit", e: "🐰" }, { w: "Monkey", e: "🐵" }, { w: "Giraffe", e: "🦒" }, { w: "Zebra", e: "🦓" }, { w: "Tiger", e: "🐯" }, { w: "Bear", e: "🐻" }, { w: "Deer", e: "🦌" }, { w: "Fox", e: "🦊" } ] }, { id: "colors", title: "Colors", emoji: "🎨", isColor: true, items: [ { w: "Red", e: "🔴", hex: "#ef4444" }, { w: "Blue", e: "🔵", hex: "#3b82f6" }, { w: "Green", e: "🟢", hex: "#22c55e" }, { w: "Yellow", e: "🟡", hex: "#eab308" }, { w: "Orange", e: "🟠", hex: "#f97316" } ] }, { id: "body", title: "Body Parts", emoji: "👋", items: [ { w: "Eyes", e: "👀" }, { w: "Nose", e: "👃" }, { w: "Mouth", e: "👄" }, { w: "Ear", e: "👂" }, { w: "Hair", e: "💇" }, { w: "Head", e: "🧑" }, { w: "Face", e: "😊" }, { w: "Hands", e: "👐" }, { w: "Finger", e: "☝️" }, { w: "Arm", e: "💪" }, { w: "Shoulders", e: "🤷" }, { w: "Neck", e: "🧣" }, { w: "Chest", e: "👕" }, { w: "Stomach", e: "🫃" }, { w: "Leg", e: "🦵" }, { w: "Knee", e: "🧎" }, { w: "Foot", e: "🦶" }, { w: "Toes", e: "🦶" }, { w: "Tooth", e: "🦷" }, { w: "Tongue", e: "👅" } ] }, { id: "furniture", title: "Furniture", emoji: "🪑", items: [ { w: "Chair", e: "🪑" }, { w: "Table", e: "🪵" }, { w: "Bed", e: "🛏️" }, { w: "Door", e: "🚪" }, { w: "Window", e: "🪟" }, { w: "Desk", e: "🖥️" }, { w: "Wardrobe", e: "🚪" }, { w: "Sofa", e: "🛋️" }, { w: "Cupboard", e: "🗄️" }, { w: "Shelf", e: "📚" }, { w: "Mirror", e: "🪞" }, { w: "Lamp", e: "💡" }, { w: "Carpet", e: "🧶" }, { w: "Curtain", e: "🪟" }, { w: "Clock", e: "⏰" }, { w: "Pillow", e: "🛌" }, { w: "Blanket", e: "🛏️" }, { w: "Drawer", e: "🗃️" }, { w: "Cabinet", e: "🗄️" }, { w: "Cushion", e: "🛋️" } ] }, { id: "verbs", title: "Action Verbs", emoji: "🏃", items: [ { w: "Run", e: "🏃" }, { w: "Walk", e: "🚶" }, { w: "Jump", e: "🤸" }, { w: "Sleep", e: "😴" }, { w: "Eat", e: "🍽️" }, { w: "Drink", e: "🥤" }, { w: "Read", e: "📖" }, { w: "Write", e: "✍️" }, { w: "Sit", e: "🪑" }, { w: "Stand", e: "🧍" }, { w: "Laugh", e: "😄" }, { w: "Cry", e: "😢" }, { w: "Wash", e: "🧼" }, { w: "Climb", e: "🧗" }, { w: "Fly", e: "🕊️" } ] }, { id: "fruits", title: "Fruits & Veggies", emoji: "🍎", items: [ { w: "Apple", e: "🍎" }, { w: "Banana", e: "🍌" }, { w: "Orange", e: "🍊" }, { w: "Grapes", e: "🍇" }, { w: "Strawberry", e: "🍓" }, { w: "Mango", e: "🥭" }, { w: "Watermelon", e: "🍉" }, { w: "Carrot", e: "🥕" }, { w: "Potato", e: "🥔" }, { w: "Tomato", e: "🍅" }, { w: "Onion", e: "🧅" }, { w: "Cucumber", e: "🥒" }, { w: "Corn", e: "🌽" }, { w: "Peas", e: "🫛" }, { w: "Broccoli", e: "🥦" } ] }, { id: "vehicles", title: "Vehicles & Shapes", emoji: "🚗", items: [ { w: "Car", e: "🚗" }, { w: "Bus", e: "🚌" }, { w: "Train", e: "🚆" }, { w: "Airplane", e: "✈️" }, { w: "Bicycle", e: "🚲" }, { w: "Motorcycle", e: "🏍️" }, { w: "Boat", e: "⛵" }, { w: "Rocket", e: "🚀" }, { w: "Circle", e: "⭕" }, { w: "Square", e: "🟦" }, { w: "Triangle", e: "🔺" }, { w: "Star", e: "⭐" }, { w: "Heart", e: "❤️" }, { w: "Rectangle", e: "▬" }, { w: "Oval", e: "🥚" } ] } ];  const appView = document.getElementById("appView"); const backBtn = document.getElementById("backBtn"); let backAction = null; let activeRec = null;  function stopRecognition() { if (activeRec) { try { activeRec.abort(); } catch (e) {} activeRec = null; } }  function setBack(label, fn) { backAction = fn; if (fn) { backBtn.textContent = label; backBtn.classList.add("visible"); } else { backBtn.classList.remove("visible"); } }  function handleBack() { stopRecognition(); if (backAction) backAction(); }  function shuffle(arr) { const copy = arr.slice(); for (let i = copy.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [copy[i], copy[j]] = [copy[j], copy[i]]; } return copy; }  function buildTenRoundQueue(items) { const pool = []; while (pool.length < 10) { pool.push(...shuffle(items)); } return pool.slice(0, 10); }  function showResultScreen(title, score, replayFn, menuFn) { stopRecognition(); const perfect = score === 10; const headline = perfect ? "🌟 Masha'Allah! 10 / 10!" : `Marks: \){score} / 10`;
-      const tip = perfect
-        ? "Perfect score!"
-        : "Play again to reach 10 / 10!";
-      appView.innerHTML = `
-        <div class="panel">
-          <div class="progress-pill">\${title}</div>
-          <h2 style="margin:6px 0;">\${headline}</h2>
-          <p style="font-size:15px;font-weight:700;color:#475569;">\${tip}</p>
-          <div class="btn-row">
-            <button class="action-btn green" onclick="replayCurrentGame()">Play Again</button>
-            <button class="action-btn slate" onclick="returnCurrentMenu()">Back to Options</button>
-          </div>
-        </div>
-      `;
+      document.getElementById("greetingText").textContent = "Asalamu Alaykum, " + displayName + "!";
+    }
+
+    function openNameModal() {
+      const input = document.getElementById("childNameInput");
+      input.value = localStorage.getItem(NAME_KEY) || "";
+      document.getElementById("nameModal").classList.add("open");
+      setTimeout(function () { input.focus(); }, 80);
+    }
+
+    function saveChildName() {
+      const val = document.getElementById("childNameInput").value.trim();
+      if (val) {
+        localStorage.setItem(NAME_KEY, val);
+      }
+      document.getElementById("nameModal").classList.remove("open");
+      renderGreeting();
+    }
+
+    renderGreeting();
+    if (!localStorage.getItem(NAME_KEY)) {
+      openNameModal();
+    }
+
+    if (childImg) {
+      const box = document.getElementById("avatarBox");
+      const im = document.createElement("img");
+      im.src = childImg;
+      im.alt = localStorage.getItem(NAME_KEY) || "Student";
+      im.onerror = function () { box.textContent = "🌟"; };
+      box.innerHTML = "";
+      box.appendChild(im);
+    }
+
+    const STAR_KEY = "awladiq_stars_v1";
+    const STREAK_KEY = "awladiq_streak_v1";
+    const LAST_DAY_KEY = "awladiq_lastday_v1";
+
+    let totalStars = parseInt(localStorage.getItem(STAR_KEY) || "0", 10) || 0;
+    function addStar(n) {
+      totalStars += (typeof n === "number" ? n : 1);
+      localStorage.setItem(STAR_KEY, String(totalStars));
+      document.getElementById("starCount").textContent = totalStars;
+    }
+    document.getElementById("starCount").textContent = totalStars;
+
+    (function updateStreak() {
+      const today = new Date().toISOString().slice(0, 10);
+      const last = localStorage.getItem(LAST_DAY_KEY);
+      let streak = parseInt(localStorage.getItem(STREAK_KEY) || "1", 10) || 1;
+      if (last && last !== today) {
+        const diffDays = Math.round((new Date(today) - new Date(last)) / 86400000);
+        streak = diffDays === 1 ? streak + 1 : 1;
+      }
+      localStorage.setItem(STREAK_KEY, String(streak));
+      localStorage.setItem(LAST_DAY_KEY, today);
+      document.getElementById("streakCount").textContent = streak;
+    })();
+
+    const LETTER_SPOKEN = {
+      A: "Eh", B: "Bee", C: "See", D: "Dee", E: "Eee", F: "Eff", G: "Jee",
+      H: "Aitch", I: "Eye", J: "Jay", K: "Kay", L: "Ell", M: "Em", N: "En",
+      O: "Oh", P: "Pee", Q: "Cue", R: "Are", S: "Ess", T: "Tee", U: "You",
+      V: "Vee", W: "Double you", X: "Ex", Y: "Why", Z: "Zee"
+    };
+
+    let preferredVoice = null;
+    function pickVoice() {
+      if (!("speechSynthesis" in window)) return;
+      const voices = window.speechSynthesis.getVoices() || [];
+      preferredVoice =
+        voices.find(function (v) { return /google us english/i.test(v.name); }) ||
+        voices.find(function (v) { return v.lang === "en-US"; }) ||
+        voices.find(function (v) { return /^en/i.test(v.lang); }) ||
+        null;
+    }
+    if ("speechSynthesis" in window) {
+      pickVoice();
+      window.speechSynthesis.onvoiceschanged = pickVoice;
+    }
+
+    function speakText(text, isSingleLetter) {
+      if (!("speechSynthesis" in window)) return;
+      window.speechSynthesis.cancel();
+      const key = String(text).toUpperCase();
+      const spoken = isSingleLetter && LETTER_SPOKEN[key] ? LETTER_SPOKEN[key] : String(text);
+      const u = new SpeechSynthesisUtterance(spoken);
+      if (preferredVoice) u.voice = preferredVoice;
+      u.lang = "en-US";
+      u.rate = 0.78;
+      u.pitch = 1.05;
+      window.speechSynthesis.speak(u);
+    }
+
+    const ALPHABET_PARTS = [
+      { id: "cap1", caseType: "capital", title: "Part 1", letters: ["A", "B", "C", "D", "E"] },
+      { id: "cap2", caseType: "capital", title: "Part 2", letters: ["F", "G", "H", "I", "J"] },
+      { id: "cap3", caseType: "capital", title: "Part 3", letters: ["K", "L", "M", "N", "O"] },
+      { id: "cap4", caseType: "capital", title: "Part 4", letters: ["P", "Q", "R", "S", "T"] },
+      { id: "cap5", caseType: "capital", title: "Part 5", letters: ["U", "V", "W", "X", "Y", "Z"] },
+      { id: "sm1", caseType: "small", title: "Part 1", letters: ["a", "b", "c", "d", "e"] },
+      { id: "sm2", caseType: "small", title: "Part 2", letters: ["f", "g", "h", "i", "j"] },
+      { id: "sm3", caseType: "small", title: "Part 3", letters: ["k", "l", "m", "n", "o"] },
+      { id: "sm4", caseType: "small", title: "Part 4", letters: ["p", "q", "r", "s", "t"] },
+      { id: "sm5", caseType: "small", title: "Part 5", letters: ["u", "v", "w", "x", "y", "z"] }
+    ];
+
+    const TRACE_PATHS = {
+      A: [[[0.5,0.14],[0.24,0.86]],[[0.5,0.14],[0.76,0.86]],[[0.33,0.6],[0.67,0.6]]],
+      B: [[[0.28,0.14],[0.28,0.86]],[[0.28,0.14],[0.66,0.22],[0.66,0.44],[0.28,0.5]],[[0.28,0.5],[0.7,0.58],[0.7,0.8],[0.28,0.86]]],
+      C: [[[0.74,0.26],[0.52,0.14],[0.28,0.32],[0.28,0.68],[0.52,0.86],[0.74,0.74]]],
+      D: [[[0.28,0.14],[0.28,0.86]],[[0.28,0.14],[0.68,0.28],[0.72,0.5],[0.68,0.72],[0.28,0.86]]],
+      E: [[[0.28,0.14],[0.28,0.86]],[[0.28,0.14],[0.72,0.14]],[[0.28,0.5],[0.64,0.5]],[[0.28,0.86],[0.72,0.86]]],
+      F: [[[0.28,0.14],[0.28,0.86]],[[0.28,0.14],[0.72,0.14]],[[0.28,0.5],[0.64,0.5]]],
+      G: [[[0.74,0.26],[0.5,0.14],[0.26,0.34],[0.26,0.68],[0.52,0.86],[0.74,0.74],[0.74,0.52],[0.52,0.52]]],
+      H: [[[0.28,0.14],[0.28,0.86]],[[0.72,0.14],[0.72,0.86]],[[0.28,0.5],[0.72,0.5]]],
+      I: [[[0.34,0.14],[0.66,0.14]],[[0.5,0.14],[0.5,0.86]],[[0.34,0.86],[0.66,0.86]]],
+      J: [[[0.34,0.14],[0.7,0.14]],[[0.62,0.14],[0.62,0.7],[0.48,0.86],[0.3,0.78]]],
+      K: [[[0.28,0.14],[0.28,0.86]],[[0.72,0.16],[0.28,0.52]],[[0.4,0.44],[0.74,0.86]]],
+      L: [[[0.3,0.14],[0.3,0.86]],[[0.3,0.86],[0.72,0.86]]],
+      M: [[[0.22,0.86],[0.22,0.14]],[[0.22,0.14],[0.5,0.58]],[[0.5,0.58],[0.78,0.14]],[[0.78,0.14],[0.78,0.86]]],
+      N: [[[0.26,0.86],[0.26,0.14]],[[0.26,0.14],[0.74,0.86]],[[0.74,0.86],[0.74,0.14]]],
+      O: [[[0.5,0.14],[0.24,0.34],[0.24,0.66],[0.5,0.86],[0.76,0.66],[0.76,0.34],[0.5,0.14]]],
+      P: [[[0.28,0.14],[0.28,0.86]],[[0.28,0.14],[0.7,0.22],[0.7,0.46],[0.28,0.52]]],
+      Q: [[[0.5,0.14],[0.24,0.34],[0.24,0.66],[0.5,0.86],[0.76,0.66],[0.76,0.34],[0.5,0.14]],[[0.56,0.66],[0.78,0.88]]],
+      R: [[[0.28,0.14],[0.28,0.86]],[[0.28,0.14],[0.68,0.22],[0.68,0.46],[0.28,0.5]],[[0.44,0.5],[0.72,0.86]]],
+      S: [[[0.72,0.24],[0.5,0.14],[0.28,0.26],[0.34,0.46],[0.68,0.56],[0.72,0.74],[0.5,0.86],[0.26,0.76]]],
+      T: [[[0.22,0.14],[0.78,0.14]],[[0.5,0.14],[0.5,0.86]]],
+      U: [[[0.26,0.14],[0.26,0.64],[0.5,0.86],[0.74,0.64],[0.74,0.14]]],
+      V: [[[0.24,0.14],[0.5,0.86]],[[0.5,0.86],[0.76,0.14]]],
+      W: [[[0.18,0.14],[0.34,0.86]],[[0.34,0.86],[0.5,0.42]],[[0.5,0.42],[0.66,0.86]],[[0.66,0.86],[0.82,0.14]]],
+      X: [[[0.26,0.14],[0.74,0.86]],[[0.74,0.14],[0.26,0.86]]],
+      Y: [[[0.24,0.14],[0.5,0.5]],[[0.76,0.14],[0.5,0.5]],[[0.5,0.5],[0.5,0.86]]],
+      Z: [[[0.26,0.14],[0.74,0.14]],[[0.74,0.14],[0.26,0.86]],[[0.26,0.86],[0.74,0.86]]],
+      a: [[[0.66,0.46],[0.46,0.38],[0.28,0.52],[0.28,0.76],[0.48,0.84],[0.66,0.7]],[[0.66,0.38],[0.66,0.84]]],
+      b: [[[0.3,0.14],[0.3,0.84]],[[0.3,0.48],[0.54,0.38],[0.72,0.54],[0.72,0.74],[0.52,0.84],[0.3,0.74]]],
+      c: [[[0.7,0.48],[0.5,0.38],[0.3,0.52],[0.3,0.72],[0.5,0.84],[0.7,0.74]]],
+      d: [[[0.68,0.14],[0.68,0.84]],[[0.68,0.48],[0.46,0.38],[0.28,0.54],[0.28,0.74],[0.48,0.84],[0.68,0.74]]],
+      e: [[[0.28,0.62],[0.72,0.62],[0.66,0.42],[0.48,0.38],[0.28,0.54],[0.28,0.74],[0.5,0.84],[0.7,0.76]]],
+      f: [[[0.66,0.22],[0.52,0.14],[0.44,0.28],[0.44,0.86]],[[0.3,0.42],[0.64,0.42]]],
+      g: [[[0.68,0.46],[0.46,0.38],[0.28,0.52],[0.28,0.72],[0.48,0.8],[0.68,0.68]],[[0.68,0.38],[0.68,0.84],[0.5,0.92],[0.32,0.88]]],
+      h: [[[0.3,0.14],[0.3,0.84]],[[0.3,0.52],[0.52,0.38],[0.7,0.52],[0.7,0.84]]],
+      i: [[[0.5,0.4],[0.5,0.84]],[[0.5,0.22],[0.5,0.27]]],
+      j: [[[0.56,0.4],[0.56,0.82],[0.42,0.92],[0.3,0.86]],[[0.56,0.22],[0.56,0.27]]],
+      k: [[[0.32,0.14],[0.32,0.84]],[[0.68,0.42],[0.32,0.64]],[[0.44,0.58],[0.7,0.84]]],
+      l: [[[0.5,0.14],[0.5,0.84]]],
+      m: [[[0.2,0.4],[0.2,0.84]],[[0.2,0.5],[0.35,0.38],[0.5,0.5],[0.5,0.84]],[[0.5,0.5],[0.65,0.38],[0.8,0.5],[0.8,0.84]]],
+      n: [[[0.3,0.4],[0.3,0.84]],[[0.3,0.52],[0.52,0.38],[0.7,0.52],[0.7,0.84]]],
+      o: [[[0.5,0.38],[0.28,0.52],[0.28,0.72],[0.5,0.84],[0.72,0.72],[0.72,0.52],[0.5,0.38]]],
+      p: [[[0.3,0.38],[0.3,0.92]],[[0.3,0.46],[0.54,0.38],[0.72,0.52],[0.72,0.7],[0.52,0.8],[0.3,0.7]]],
+      q: [[[0.68,0.38],[0.68,0.92]],[[0.68,0.46],[0.46,0.38],[0.28,0.52],[0.28,0.7],[0.48,0.8],[0.68,0.7]]],
+      r: [[[0.34,0.4],[0.34,0.84]],[[0.34,0.52],[0.52,0.38],[0.68,0.44]]],
+      s: [[[0.68,0.44],[0.48,0.38],[0.3,0.46],[0.36,0.6],[0.66,0.66],[0.68,0.78],[0.48,0.84],[0.28,0.78]]],
+      t: [[[0.48,0.18],[0.48,0.76],[0.62,0.84]],[[0.32,0.42],[0.66,0.42]]],
+      u: [[[0.3,0.4],[0.3,0.7],[0.5,0.84],[0.7,0.7]],[[0.7,0.4],[0.7,0.84]]],
+      v: [[[0.28,0.4],[0.5,0.84]],[[0.5,0.84],[0.72,0.4]]],
+      w: [[[0.2,0.4],[0.35,0.84]],[[0.35,0.84],[0.5,0.54]],[[0.5,0.54],[0.65,0.84]],[[0.65,0.84],[0.8,0.4]]],
+      x: [[[0.28,0.4],[0.72,0.84]],[[0.72,0.4],[0.28,0.84]]],
+      y: [[[0.3,0.4],[0.5,0.76]],[[0.72,0.4],[0.44,0.92]]],
+      z: [[[0.28,0.4],[0.72,0.4]],[[0.72,0.4],[0.28,0.84]],[[0.28,0.84],[0.72,0.84]]]
+    };
+
+    const MODULES = [
+      {
+        id: "animals",
+        title: "Animals",
+        emoji: "🦁",
+        items: [
+          { w: "Lion", e: "🦁" }, { w: "Camel", e: "🐪" }, { w: "Cat", e: "🐱" },
+          { w: "Sheep", e: "🐑" }, { w: "Elephant", e: "🐘" }, { w: "Cow", e: "🐮" },
+          { w: "Horse", e: "🐴" }, { w: "Rabbit", e: "🐰" }, { w: "Monkey", e: "🐵" },
+          { w: "Giraffe", e: "🦒" }, { w: "Zebra", e: "🦓" }, { w: "Tiger", e: "🐯" },
+          { w: "Bear", e: "🐻" }, { w: "Deer", e: "🦌" }, { w: "Fox", e: "🦊" }
+        ]
+      },
+      {
+        id: "colors",
+        title: "Colors",
+        emoji: "🎨",
+        isColor: true,
+        items: [
+          { w: "Red", e: "🔴", hex: "#ef4444" },
+          { w: "Blue", e: "🔵", hex: "#3b82f6" },
+          { w: "Green", e: "🟢", hex: "#22c55e" },
+          { w: "Yellow", e: "🟡", hex: "#eab308" },
+          { w: "Orange", e: "🟠", hex: "#f97316" }
+        ]
+      },
+      {
+        id: "body",
+        title: "Body Parts",
+        emoji: "👋",
+        items: [
+          { w: "Eyes", e: "👀" }, { w: "Nose", e: "👃" }, { w: "Mouth", e: "👄" },
+          { w: "Ear", e: "👂" }, { w: "Hair", e: "💇" }, { w: "Head", e: "🧑" },
+          { w: "Face", e: "😊" }, { w: "Hands", e: "👐" }, { w: "Finger", e: "☝️" },
+          { w: "Arm", e: "💪" }, { w: "Shoulders", e: "🤷" }, { w: "Neck", e: "🧣" },
+          { w: "Chest", e: "👕" }, { w: "Stomach", e: "🫃" }, { w: "Leg", e: "🦵" },
+          { w: "Knee", e: "🧎" }, { w: "Foot", e: "🦶" }, { w: "Toes", e: "🦶" },
+          { w: "Tooth", e: "🦷" }, { w: "Tongue", e: "👅" }
+        ]
+      },
+      {
+        id: "furniture",
+        title: "Furniture",
+        emoji: "🪑",
+        items: [
+          { w: "Chair", e: "🪑" }, { w: "Table", e: "🪵" }, { w: "Bed", e: "🛏️" },
+          { w: "Door", e: "🚪" }, { w: "Window", e: "🪟" }, { w: "Desk", e: "🖥️" },
+          { w: "Wardrobe", e: "🚪" }, { w: "Sofa", e: "🛋️" }, { w: "Cupboard", e: "🗄️" },
+          { w: "Shelf", e: "📚" }, { w: "Mirror", e: "🪞" }, { w: "Lamp", e: "💡" },
+          { w: "Carpet", e: "🧶" }, { w: "Curtain", e: "🪟" }, { w: "Clock", e: "⏰" },
+          { w: "Pillow", e: "🛌" }, { w: "Blanket", e: "🛏️" }, { w: "Drawer", e: "🗃️" },
+          { w: "Cabinet", e: "🗄️" }, { w: "Cushion", e: "🛋️" }
+        ]
+      },
+      {
+        id: "verbs",
+        title: "Action Verbs",
+        emoji: "🏃",
+        items: [
+          { w: "Run", e: "🏃" }, { w: "Walk", e: "🚶" }, { w: "Jump", e: "🤸" },
+          { w: "Sleep", e: "😴" }, { w: "Eat", e: "🍽️" }, { w: "Drink", e: "🥤" },
+          { w: "Read", e: "📖" }, { w: "Write", e: "✍️" }, { w: "Sit", e: "🪑" },
+          { w: "Stand", e: "🧍" }, { w: "Laugh", e: "😄" }, { w: "Cry", e: "😢" },
+          { w: "Wash", e: "🧼" }, { w: "Climb", e: "🧗" }, { w: "Fly", e: "🕊️" }
+        ]
+      },
+      {
+        id: "fruits",
+        title: "Fruits & Veggies",
+        emoji: "🍎",
+        items: [
+          { w: "Apple", e: "🍎" }, { w: "Banana", e: "🍌" }, { w: "Orange", e: "🍊" },
+          { w: "Grapes", e: "🍇" }, { w: "Strawberry", e: "🍓" }, { w: "Mango", e: "🥭" },
+          { w: "Watermelon", e: "🍉" }, { w: "Carrot", e: "🥕" }, { w: "Potato", e: "🥔" },
+          { w: "Tomato", e: "🍅" }, { w: "Onion", e: "🧅" }, { w: "Cucumber", e: "🥒" },
+          { w: "Corn", e: "🌽" }, { w: "Peas", e: "🫛" }, { w: "Broccoli", e: "🥦" }
+        ]
+      },
+      {
+        id: "vehicles",
+        title: "Vehicles & Shapes",
+        emoji: "🚗",
+        items: [
+          { w: "Car", e: "🚗" }, { w: "Bus", e: "🚌" }, { w: "Train", e: "🚆" },
+          { w: "Airplane", e: "✈️" }, { w: "Bicycle", e: "🚲" }, { w: "Motorcycle", e: "🏍️" },
+          { w: "Boat", e: "⛵" }, { w: "Rocket", e: "🚀" }, { w: "Circle", e: "⭕" },
+          { w: "Square", e: "🟦" }, { w: "Triangle", e: "🔺" }, { w: "Star", e: "⭐" },
+          { w: "Heart", e: "❤️" }, { w: "Rectangle", e: "▬" }, { w: "Oval", e: "🥚" }
+        ]
+      }
+    ];
+
+    const appView = document.getElementById("appView");
+    const backBtn = document.getElementById("backBtn");
+    let backAction = null;
+    let activeRec = null;
+
+    function stopRecognition() {
+      if (activeRec) {
+        try { activeRec.abort(); } catch (e) {}
+        activeRec = null;
+      }
+    }
+
+    function setBack(label, fn) {
+      backAction = fn;
+      if (fn) {
+        backBtn.textContent = label;
+        backBtn.classList.add("visible");
+      } else {
+        backBtn.classList.remove("visible");
+      }
+    }
+
+    function handleBack() {
+      stopRecognition();
+      if (backAction) backAction();
+    }
+
+    function shuffle(arr) {
+      const copy = arr.slice();
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        const tmp = copy[i];
+        copy[i] = copy[j];
+        copy[j] = tmp;
+      }
+      return copy;
+    }
+
+    function buildTenRoundQueue(items) {
+      let pool = [];
+      while (pool.length < 10) {
+        pool = pool.concat(shuffle(items));
+      }
+      return pool.slice(0, 10);
+    }
+
+    function showResultScreen(title, score, replayFn, menuFn) {
+      stopRecognition();
+      const perfect = score === 10;
+      const headline = perfect ? "🌟 Masha'Allah! 10 / 10!" : ("Marks: " + score + " / 10");
+      const tip = perfect ? "Perfect score!" : "Play again to reach 10 / 10!";
+      appView.innerHTML =
+        '<div class="panel">' +
+          '<div class="progress-pill">' + title + '</div>' +
+          '<h2 style="margin:6px 0;">' + headline + '</h2>' +
+          '<p style="font-size:15px;font-weight:700;color:#475569;">' + tip + '</p>' +
+          '<div class="btn-row">' +
+            '<button class="action-btn green" onclick="replayCurrentGame()">Play Again</button>' +
+            '<button class="action-btn slate" onclick="returnCurrentMenu()">Back to Options</button>' +
+          '</div>' +
+        '</div>';
       window.replayCurrentGame = replayFn;
       window.returnCurrentMenu = menuFn;
-      speakText(perfect ? "Masha Allah" : "Wrong");
+      speakText(perfect ? "Masha Allah" : "Wrong", false);
     }
 
     function goHome() {
       stopRecognition();
       setBack("", null);
-      const capParts = ALPHABET_PARTS.filter(p => p.caseType === "capital");
-      const smParts = ALPHABET_PARTS.filter(p => p.caseType === "small");
+      const capParts = ALPHABET_PARTS.filter(function (p) { return p.caseType === "capital"; });
+      const smParts = ALPHABET_PARTS.filter(function (p) { return p.caseType === "small"; });
 
-      appView.innerHTML = `
-        <div class="section-title">Alphabet</div>
-        <div class="sub-title">Capital Letters</div>
-        <div class="part-grid">
-          \${capParts.map(p => `
-            <div class="module-card" onclick="openAlphabetMenu('${p.id}')">
-              <div class="part-heading">${p.title}</div>
-            </div>
-          `).join("")}
-        </div>
+      const capHtml = capParts.map(function (p) {
+        return '<div class="module-card" onclick="openAlphabetMenu(\'' + p.id + '\')">' +
+          '<div class="part-heading">' + p.title + '</div>' +
+        '</div>';
+      }).join("");
 
-        <div class="sub-title">Small Letters</div>
-        <div class="part-grid">
-          \${smParts.map(p => `
-            <div class="module-card small-card" onclick="openAlphabetMenu('${p.id}')">
-              <div class="part-heading">${p.title}</div>
-            </div>
-          `).join("")}
-        </div>
+      const smHtml = smParts.map(function (p) {
+        return '<div class="module-card small-card" onclick="openAlphabetMenu(\'' + p.id + '\')">' +
+          '<div class="part-heading">' + p.title + '</div>' +
+        '</div>';
+      }).join("");
 
-        <div class="section-title">Vocabulary</div>
-        <div class="menu-grid">
-          \${MODULES.map(m => `
-            <div class="module-card" onclick="openModuleMenu('${m.id}')">
-              <span class="module-emoji">${m.emoji}</span>
-              <div class="module-title">${m.title}</div>
-            </div>
-          `).join("")}
-        </div>
-      `;
+      const modHtml = MODULES.map(function (m) {
+        return '<div class="module-card" onclick="openModuleMenu(\'' + m.id + '\')">' +
+          '<span class="module-emoji">' + m.emoji + '</span>' +
+          '<div class="module-title">' + m.title + '</div>' +
+        '</div>';
+      }).join("");
+
+      appView.innerHTML =
+        '<div class="section-title">Alphabet</div>' +
+        '<div class="sub-title">Capital Letters</div>' +
+        '<div class="part-grid">' + capHtml + '</div>' +
+        '<div class="sub-title">Small Letters</div>' +
+        '<div class="part-grid">' + smHtml + '</div>' +
+        '<div class="section-title">Vocabulary</div>' +
+        '<div class="menu-grid">' + modHtml + '</div>';
     }
 
     function openAlphabetMenu(partId) {
       stopRecognition();
-      const part = ALPHABET_PARTS.find(p => p.id === partId);
+      const part = ALPHABET_PARTS.find(function (p) { return p.id === partId; });
       if (!part) return;
       const caseLabel = part.caseType === "capital" ? "Capital Letters" : "Small Letters";
       setBack("⬅ Home", goHome);
 
-      appView.innerHTML = `
-        <div class="progress-pill">Alphabet • caseLabel — {part.title}</div>
-        <div class="menu-grid">
-          <div class="module-card" onclick="openAlphabetPart('\${part.id}', 'learn')">
-            <span class="module-emoji">📚</span>
-            <div class="module-title">Learn</div>
-          </div>
-          <div class="module-card" onclick="openAlphabetPart('\${part.id}', 'trace')">
-            <span class="module-emoji">✏️</span>
-            <div class="module-title">Trace</div>
-          </div>
-          <div class="module-card" onclick="openAlphabetPart('\${part.id}', 'match')">
-            <span class="module-emoji">🧩</span>
-            <div class="module-title">Match</div>
-          </div>
-          <div class="module-card" onclick="openAlphabetPart('\${part.id}', 'listen')">
-            <span class="module-emoji">🔊</span>
-            <div class="module-title">Listen</div>
-          </div>
-          <div class="module-card" onclick="openAlphabetPart('\${part.id}', 'memory')">
-            <span class="module-emoji">🃏</span>
-            <div class="module-title">Memory Flip</div>
-          </div>
-          <div class="module-card" onclick="openAlphabetPart('\${part.id}', 'spell')">
-            <span class="module-emoji">🔤</span>
-            <div class="module-title">Spell It</div>
-          </div>
-          <div class="module-card" onclick="openAlphabetPart('\${part.id}', 'voice')">
-            <span class="module-emoji">🎤</span>
-            <div class="module-title">Voice Repeat</div>
-          </div>
-        </div>
-      `;
+      const opts = [
+        ["learn", "📚", "Learn"],
+        ["trace", "✏️", "Trace"],
+        ["match", "🧩", "Match"],
+        ["listen", "🔊", "Listen"],
+        ["memory", "🃏", "Memory Flip"],
+        ["spell", "🔤", "Spell It"],
+        ["voice", "🎤", "Voice Repeat"]
+      ];
+      appView.innerHTML =
+        '<div class="progress-pill">Alphabet • ' + caseLabel + ' — ' + part.title + '</div>' +
+        '<div class="menu-grid">' +
+          opts.map(function (o) {
+            return '<div class="module-card" onclick="openAlphabetPart(\'' + part.id + '\', \'' + o[0] + '\')">' +
+              '<span class="module-emoji">' + o[1] + '</span>' +
+              '<div class="module-title">' + o[2] + '</div>' +
+            '</div>';
+          }).join("") +
+        '</div>';
     }
 
     function partToEntry(ch) {
@@ -615,49 +897,76 @@
         key: it.w,
         label: it.w,
         display: mod.isColor
-          ? `<div class="color-swatch" style="background:\${it.hex};margin:0 auto;"></div>`
-          : `<span style="font-size:44px;">\({it.e}</span>`, spoken: it.w, isLetter: false }; }  let activePartId = "cap1";  function openAlphabetPart(partId, mode) { stopRecognition(); activePartId = partId; const part = ALPHABET_PARTS.find(p => p.id === partId); if (!part) return; const caseLabel = part.caseType === "capital" ? "Capital Letters" : "Small Letters"; const title = `\){caseLabel} — \({part.title}`; const entries = part.letters.map(partToEntry); setBack(`⬅ \){part.title}`, () => openAlphabetMenu(part.id));
+          ? '<div class="color-swatch" style="background:' + it.hex + ';margin:0 auto;"></div>'
+          : '<span style="font-size:44px;">' + it.e + '</span>',
+        spoken: it.w,
+        isLetter: false
+      };
+    }
+
+    function openAlphabetPart(partId, mode) {
+      stopRecognition();
+      const part = ALPHABET_PARTS.find(function (p) { return p.id === partId; });
+      if (!part) return;
+      const caseLabel = part.caseType === "capital" ? "Capital Letters" : "Small Letters";
+      const title = caseLabel + " — " + part.title;
+      const entries = part.letters.map(partToEntry);
+      setBack("⬅ " + part.title, function () { openAlphabetMenu(part.id); });
 
       if (mode === "learn") {
-        appView.innerHTML = `<div class="progress-pill">\${title} • Learn</div>
-          <div class="alpha-grid">
-            \${part.letters.map(ch => `
-              <button class="letter-btn" onclick="speakText('${ch}', true)">${ch}</button>
-            `).join("")}
-          </div>
-        `;
+        appView.innerHTML =
+          '<div class="progress-pill">' + title + ' • Learn</div>' +
+          '<div class="alpha-grid">' +
+            part.letters.map(function (ch) {
+              return '<button class="letter-btn" onclick="speakText(\'' + ch + '\', true)">' + ch + '</button>';
+            }).join("") +
+          '</div>';
       } else if (mode === "trace") {
         startTraceTenGame(
-          `\({title} • Trace`, part.letters, () => openAlphabetPart(part.id, "trace"), () => openAlphabetMenu(part.id) ); } else if (mode === "match") { startMatchTenGame( `\){title} • Match`,
+          title + " • Trace",
+          part.letters,
+          function () { openAlphabetPart(part.id, "trace"); },
+          function () { openAlphabetMenu(part.id); }
+        );
+      } else if (mode === "match") {
+        startMatchTenGame(
+          title + " • Match",
           entries,
-          () => openAlphabetPart(part.id, "match"),
-          () => openAlphabetMenu(part.id)
+          function () { openAlphabetPart(part.id, "match"); },
+          function () { openAlphabetMenu(part.id); }
         );
       } else if (mode === "listen") {
         startListenTenGame(
-          `\({title} • Listen`, entries, true, () => openAlphabetPart(part.id, "listen"), () => openAlphabetMenu(part.id) ); } else if (mode === "memory") { startMemoryTenGame( `\){title} • Memory Flip`,
+          title + " • Listen",
           entries,
-          () => openAlphabetPart(part.id, "memory"),
-          () => openAlphabetMenu(part.id)
+          true,
+          function () { openAlphabetPart(part.id, "listen"); },
+          function () { openAlphabetMenu(part.id); }
+        );
+      } else if (mode === "memory") {
+        startMemoryTenGame(
+          title + " • Memory Flip",
+          entries,
+          function () { openAlphabetPart(part.id, "memory"); },
+          function () { openAlphabetMenu(part.id); }
         );
       } else if (mode === "spell") {
         startSpellTenGame(
-          `\${title} • Spell It`,
+          title + " • Spell It",
           entries,
-          () => openAlphabetPart(part.id, "spell"),
-          () => openAlphabetMenu(part.id)
+          function () { openAlphabetPart(part.id, "spell"); },
+          function () { openAlphabetMenu(part.id); }
         );
       } else if (mode === "voice") {
         startVoiceTenGame(
-          `\${title} • Voice Repeat`,
+          title + " • Voice Repeat",
           entries,
-          () => openAlphabetPart(part.id, "voice"),
-          () => openAlphabetMenu(part.id)
+          function () { openAlphabetPart(part.id, "voice"); },
+          function () { openAlphabetMenu(part.id); }
         );
       }
     }
 
-    // Guided Trace Game with dashed lines, numbered directional arrows & path check (10 rounds)
     function startTraceTenGame(title, letters, replayFn, menuFn) {
       const queue = buildTenRoundQueue(letters);
       let idx = 0;
@@ -665,12 +974,14 @@
 
       function sampleStrokePoints(ch, w, h) {
         const raw = TRACE_PATHS[ch] || [[[0.5, 0.16], [0.5, 0.84]]];
-        const strokes = raw.map(st => st.map(([x, y]) => [x * w, y * h]));
+        const strokes = raw.map(function (st) {
+          return st.map(function (pt) { return [pt[0] * w, pt[1] * h]; });
+        });
         const guidePts = [];
-        strokes.forEach(st => {
+        strokes.forEach(function (st) {
           for (let i = 0; i < st.length - 1; i++) {
-            const [x1, y1] = st[i];
-            const [x2, y2] = st[i + 1];
+            const x1 = st[i][0], y1 = st[i][1];
+            const x2 = st[i + 1][0], y2 = st[i + 1][1];
             const dist = Math.hypot(x2 - x1, y2 - y1);
             const steps = Math.max(4, Math.ceil(dist / 8));
             for (let s = 0; s <= steps; s++) {
@@ -679,7 +990,7 @@
             }
           }
         });
-        return { strokes, guidePts };
+        return { strokes: strokes, guidePts: guidePts };
       }
 
       function drawArrowHead(ctx, x1, y1, x2, y2) {
@@ -702,53 +1013,53 @@
           return;
         }
         const ch = queue[idx];
-        appView.innerHTML = `
-          <div class="panel">
-            <div id="traceFb" class="feedback"></div>
-            <div class="progress-pill">\${title} • idx + 1 / 10 • Marks: {score} / 10</div>
-            <canvas id="traceCanvas" width="300" height="260"></canvas>
-            <div class="btn-row">
-              <button id="traceHear" class="action-btn">🔊 Hear</button>
-              <button id="traceClear" class="action-btn slate">Clear</button>
-              <button id="traceCheck" class="action-btn green">Check</button>
-            </div>
-          </div>
-        `;
+        appView.innerHTML =
+          '<div class="panel">' +
+            '<div id="traceFb" class="feedback"></div>' +
+            '<div class="progress-pill">' + title + ' • ' + (idx + 1) + ' / 10 • Marks: ' + score + ' / 10</div>' +
+            '<canvas id="traceCanvas" width="300" height="260"></canvas>' +
+            '<div class="btn-row">' +
+              '<button id="traceHear" class="action-btn">🔊 Hear</button>' +
+              '<button id="traceClear" class="action-btn slate">Clear</button>' +
+              '<button id="traceCheck" class="action-btn green">Check</button>' +
+            '</div>' +
+          '</div>';
 
         const c = document.getElementById("traceCanvas");
         const ctx = c.getContext("2d");
         const fb = document.getElementById("traceFb");
-        const { strokes, guidePts } = sampleStrokePoints(ch, c.width, c.height);
+        const sampled = sampleStrokePoints(ch, c.width, c.height);
+        const strokes = sampled.strokes;
+        const guidePts = sampled.guidePts;
         let userPts = [];
         let drawing = false;
         let roundDone = false;
 
         function drawGuideLayer() {
           ctx.clearRect(0, 0, c.width, c.height);
-          // Soft silhouette underneath
           ctx.fillStyle = "#e2e8f0";
           ctx.font = "900 178px system-ui, sans-serif";
           ctx.textAlign = "center";
           ctx.textBaseline = "middle";
           ctx.fillText(ch, c.width / 2, c.height / 2 + 8);
 
-          // Dashed centerlines + numbered start dots + arrows
-          strokes.forEach((st, sIdx) => {
+          strokes.forEach(function (st, sIdx) {
             ctx.save();
             ctx.strokeStyle = "#0284c7";
             ctx.lineWidth = 3;
             ctx.setLineDash([7, 6]);
             ctx.beginPath();
-            st.forEach(([x, y], pi) => (pi === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y)));
+            st.forEach(function (pt, pi) {
+              if (pi === 0) ctx.moveTo(pt[0], pt[1]);
+              else ctx.lineTo(pt[0], pt[1]);
+            });
             ctx.stroke();
             ctx.restore();
 
             if (st.length >= 2) {
-              const [sx, sy] = st[0];
-              const [nx, ny] = st[1];
-              const ax = sx + (nx - sx) * 0.55;
-              const ay = sy + (ny - sy) * 0.55;
-              drawArrowHead(ctx, sx, sy, ax, ay);
+              const sx = st[0][0], sy = st[0][1];
+              const nx = st[1][0], ny = st[1][1];
+              drawArrowHead(ctx, sx, sy, sx + (nx - sx) * 0.55, sy + (ny - sy) * 0.55);
 
               ctx.save();
               ctx.fillStyle = "#0284c7";
@@ -768,59 +1079,63 @@
         drawGuideLayer();
         speakText(ch, true);
 
-        const getPos = (e) => {
+        function getPos(e) {
           const r = c.getBoundingClientRect();
           const pt = e.touches ? e.touches[0] : e;
           return [
             (pt.clientX - r.left) * (c.width / r.width),
             (pt.clientY - r.top) * (c.height / r.height)
           ];
-        };
+        }
 
-        c.addEventListener("pointerdown", (e) => {
+        c.addEventListener("pointerdown", function (e) {
           if (roundDone) return;
           e.preventDefault();
           drawing = true;
-          const [x, y] = getPos(e);
-          userPts.push([x, y]);
+          const p = getPos(e);
+          userPts.push(p);
           ctx.strokeStyle = "#16a34a";
           ctx.lineWidth = 14;
           ctx.lineCap = "round";
           ctx.lineJoin = "round";
           ctx.beginPath();
-          ctx.moveTo(x, y);
+          ctx.moveTo(p[0], p[1]);
         });
 
-        c.addEventListener("pointermove", (e) => {
+        c.addEventListener("pointermove", function (e) {
           if (!drawing || roundDone) return;
           e.preventDefault();
-          const [x, y] = getPos(e);
-          userPts.push([x, y]);
-          ctx.lineTo(x, y);
+          const p = getPos(e);
+          userPts.push(p);
+          ctx.lineTo(p[0], p[1]);
           ctx.stroke();
         });
 
-        window.addEventListener("pointerup", () => { drawing = false; });
+        window.addEventListener("pointerup", function () { drawing = false; });
 
-        document.getElementById("traceHear").onclick = () => speakText(ch, true);
-        document.getElementById("traceClear").onclick = () => {
+        document.getElementById("traceHear").onclick = function () { speakText(ch, true); };
+        document.getElementById("traceClear").onclick = function () {
           if (roundDone) return;
           userPts = [];
           drawGuideLayer();
         };
 
-        document.getElementById("traceCheck").onclick = () => {
+        document.getElementById("traceCheck").onclick = function () {
           if (roundDone) return;
           roundDone = true;
           let insideCount = 0;
-          userPts.forEach(([ux, uy]) => {
-            const minD = Math.min(...guidePts.map(([gx, gy]) => Math.hypot(ux - gx, uy - gy)));
+          userPts.forEach(function (u) {
+            const minD = Math.min.apply(null, guidePts.map(function (g) {
+              return Math.hypot(u[0] - g[0], u[1] - g[1]);
+            }));
             if (minD <= 32) insideCount++;
           });
           let coveredCount = 0;
-          guidePts.forEach(([gx, gy]) => {
+          guidePts.forEach(function (g) {
             const minD = userPts.length
-              ? Math.min(...userPts.map(([ux, uy]) => Math.hypot(ux - gx, uy - gy)))
+              ? Math.min.apply(null, userPts.map(function (u) {
+                  return Math.hypot(u[0] - g[0], u[1] - g[1]);
+                }))
               : 999;
             if (minD <= 34) coveredCount++;
           });
@@ -834,11 +1149,11 @@
             addStar(1);
             fb.className = "feedback win";
             fb.textContent = "🌟 Masha'Allah!";
-            speakText("Masha Allah");
+            speakText("Masha Allah", false);
           } else {
             fb.className = "feedback wrong";
             fb.textContent = "Wrong";
-            speakText("Wrong");
+            speakText("Wrong", false);
           }
           setTimeout(renderTraceRound, 1000);
         };
@@ -847,7 +1162,6 @@
       renderTraceRound();
     }
 
-    // Scored 10-pair Match Game (first try recorded per pair; 5 rounds x 2 pairs = 10 marks)
     function startMatchTenGame(title, entries, replayFn, menuFn) {
       let round = 0;
       let score = 0;
@@ -862,10 +1176,448 @@
         let selectedLeft = null;
         let resolved = 0;
 
-        appView.innerHTML = `
-          <div class="panel">
-            <div id="matchFb" class="feedback"></div>
-            <div class="progress-pill">\${title} • Round round + 1 / 5 • Marks: {score} / 10</div>
-            <div class="match-cols">
-              <div class="match-col">
-                \${pairItems.map(it =>
+        appView.innerHTML =
+          '<div class="panel">' +
+            '<div id="matchFb" class="feedback"></div>' +
+            '<div class="progress-pill">' + title + ' • Round ' + (round + 1) + ' / 5 • Marks: ' + score + ' / 10</div>' +
+            '<div class="match-cols">' +
+              '<div class="match-col">' +
+                pairItems.map(function (it) {
+                  return '<button class="match-btn" data-l="' + it.key + '">' + it.display + '</button>';
+                }).join("") +
+              '</div>' +
+              '<div class="match-col">' +
+                rightItems.map(function (it) {
+                  return '<button class="match-btn" data-r="' + it.key + '">' + it.display + '</button>';
+                }).join("") +
+              '</div>' +
+            '</div>' +
+          '</div>';
+        const fb = document.getElementById("matchFb");
+
+        document.querySelectorAll("[data-l]").forEach(function (btn) {
+          btn.onclick = function () {
+            if (btn.classList.contains("matched")) return;
+            document.querySelectorAll("[data-l]").forEach(function (b) { b.classList.remove("selected"); });
+            btn.classList.add("selected");
+            selectedLeft = btn;
+            speakText(btn.dataset.l, true);
+          };
+        });
+
+        document.querySelectorAll("[data-r]").forEach(function (btn) {
+          btn.onclick = function () {
+            if (!selectedLeft || btn.classList.contains("matched")) return;
+            const lBtn = selectedLeft;
+            const lKey = lBtn.dataset.l;
+            const rKey = btn.dataset.r;
+            const trueRightBtn = document.querySelector('[data-r="' + lKey + '"]');
+
+            lBtn.classList.remove("selected");
+            lBtn.classList.add("matched");
+            if (trueRightBtn) trueRightBtn.classList.add("matched");
+            selectedLeft = null;
+            resolved++;
+
+            if (lKey === rKey) {
+              score++;
+              addStar(1);
+              fb.className = "feedback win";
+              fb.textContent = "🌟 Masha'Allah!";
+              speakText("Masha Allah", false);
+            } else {
+              fb.className = "feedback wrong";
+              fb.textContent = "Wrong";
+              speakText("Wrong", false);
+            }
+            if (resolved === 2) {
+              round++;
+              setTimeout(renderRound, 950);
+            }
+          };
+        });
+      }
+      renderRound();
+    }
+
+    function startListenTenGame(title, entries, showTextChoices, replayFn, menuFn) {
+      const queue = buildTenRoundQueue(entries);
+      let idx = 0;
+      let score = 0;
+
+      function renderQ() {
+        if (idx >= 10) {
+          showResultScreen(title, score, replayFn, menuFn);
+          return;
+        }
+        const target = queue[idx];
+        const distractors = shuffle(entries.filter(function (x) { return x.key !== target.key; })).slice(0, 3);
+        const opts = shuffle([target].concat(distractors));
+        let answered = false;
+
+        appView.innerHTML =
+          '<div class="panel">' +
+            '<div id="qFb" class="feedback"></div>' +
+            '<div class="progress-pill">' + title + ' • ' + (idx + 1) + ' / 10 • Marks: ' + score + ' / 10</div>' +
+            '<button id="playTargetBtn" class="action-btn">🔊 Listen &amp; Tap</button>' +
+            '<div class="quiz-options">' +
+              opts.map(function (o, i) {
+                return '<button class="opt-btn" data-idx="' + i + '" aria-label="Option">' +
+                  (showTextChoices ? o.label : o.display) +
+                '</button>';
+              }).join("") +
+            '</div>' +
+          '</div>';
+        document.getElementById("playTargetBtn").onclick = function () { speakText(target.spoken, target.isLetter); };
+        setTimeout(function () { speakText(target.spoken, target.isLetter); }, 200);
+
+        const fb = document.getElementById("qFb");
+        document.querySelectorAll("[data-idx]").forEach(function (btn) {
+          btn.onclick = function () {
+            if (answered) return;
+            answered = true;
+            const chosen = opts[Number(btn.dataset.idx)];
+            idx++;
+            if (chosen.key === target.key) {
+              score++;
+              addStar(1);
+              fb.className = "feedback win";
+              fb.textContent = "🌟 Masha'Allah!";
+              speakText("Masha Allah", false);
+            } else {
+              fb.className = "feedback wrong";
+              fb.textContent = "Wrong";
+              speakText("Wrong", false);
+            }
+            setTimeout(renderQ, 950);
+          };
+        });
+      }
+      renderQ();
+    }
+
+    function startMemoryTenGame(title, entries, replayFn, menuFn) {
+      let round = 0;
+      let score = 0;
+
+      function renderBoard() {
+        if (round >= 5) {
+          showResultScreen(title, score, replayFn, menuFn);
+          return;
+        }
+        const pairItems = shuffle(entries).slice(0, 2);
+        const cards = shuffle([
+          { pairKey: pairItems[0].key, entry: pairItems[0] },
+          { pairKey: pairItems[0].key, entry: pairItems[0] },
+          { pairKey: pairItems[1].key, entry: pairItems[1] },
+          { pairKey: pairItems[1].key, entry: pairItems[1] }
+        ]);
+        let flipped = [];
+        let resolved = 0;
+        let locked = false;
+
+        appView.innerHTML =
+          '<div class="panel">' +
+            '<div id="memFb" class="feedback"></div>' +
+            '<div class="progress-pill">' + title + ' • Round ' + (round + 1) + ' / 5 • Marks: ' + score + ' / 10</div>' +
+            '<div class="flip-grid">' +
+              cards.map(function (_, i) {
+                return '<button class="flip-card" data-ci="' + i + '">❓</button>';
+              }).join("") +
+            '</div>' +
+          '</div>';
+        const fb = document.getElementById("memFb");
+
+        document.querySelectorAll("[data-ci]").forEach(function (btn) {
+          btn.onclick = function () {
+            if (locked || btn.classList.contains("revealed") || btn.classList.contains("done")) return;
+            const ci = Number(btn.dataset.ci);
+            const card = cards[ci];
+            btn.classList.add("revealed");
+            btn.innerHTML = card.entry.display;
+            speakText(card.entry.spoken, card.entry.isLetter);
+            flipped.push({ idx: ci, btn: btn, card: card });
+
+            if (flipped.length === 2) {
+              locked = true;
+              const a = flipped[0];
+              const b = flipped[1];
+              if (a.card.pairKey === b.card.pairKey) {
+                a.btn.classList.add("done");
+                b.btn.classList.add("done");
+                resolved++;
+                score++;
+                addStar(1);
+                flipped = [];
+                locked = false;
+                fb.className = "feedback win";
+                fb.textContent = "🌟 Masha'Allah!";
+                speakText("Masha Allah", false);
+                if (resolved === 2) {
+                  round++;
+                  setTimeout(renderBoard, 950);
+                }
+              } else {
+                fb.className = "feedback wrong";
+                fb.textContent = "Wrong";
+                speakText("Wrong", false);
+                round++;
+                setTimeout(renderBoard, 950);
+              }
+            }
+          };
+        });
+      }
+      renderBoard();
+    }
+
+    function startSpellTenGame(title, entries, replayFn, menuFn) {
+      const queue = buildTenRoundQueue(entries);
+      let idx = 0;
+      let score = 0;
+
+      function renderRound() {
+        if (idx >= 10) {
+          showResultScreen(title, score, replayFn, menuFn);
+          return;
+        }
+        const target = queue[idx];
+        const wordChars = target.label.split("");
+        const distractors = shuffle(entries.filter(function (x) { return x.key !== target.key; }))
+          .slice(0, wordChars.length === 1 ? 3 : 2)
+          .map(function (x) { return x.label[0]; });
+        const pool = shuffle(wordChars.concat(distractors));
+        let pos = 0;
+        let roundEnded = false;
+
+        appView.innerHTML =
+          '<div class="panel">' +
+            '<div id="spellFb" class="feedback"></div>' +
+            '<div class="progress-pill">' + title + ' • ' + (idx + 1) + ' / 10 • Marks: ' + score + ' / 10</div>' +
+            (target.isLetter ? "" : '<div style="margin:6px 0;">' + target.display + '</div>') +
+            '<button id="spellHear" class="action-btn">🔊 Hear</button>' +
+            '<div class="spell-slots">' +
+              wordChars.map(function (_, i) { return '<div class="spell-slot" id="slot_' + i + '"></div>'; }).join("") +
+            '</div>' +
+            '<div class="tile-pool">' +
+              pool.map(function (ch, i) { return '<button class="tile-btn" id="tile_' + i + '" data-ch="' + ch + '">' + ch + '</button>'; }).join("") +
+            '</div>' +
+          '</div>';
+        document.getElementById("spellHear").onclick = function () { speakText(target.spoken, target.isLetter); };
+        setTimeout(function () { speakText(target.spoken, target.isLetter); }, 200);
+
+        const fb = document.getElementById("spellFb");
+        document.querySelectorAll(".tile-btn").forEach(function (btn) {
+          btn.onclick = function () {
+            if (roundEnded || pos >= wordChars.length) return;
+            const ch = btn.dataset.ch;
+            if (ch === wordChars[pos]) {
+              const slot = document.getElementById("slot_" + pos);
+              slot.textContent = ch;
+              slot.classList.add("filled");
+              btn.disabled = true;
+              pos++;
+              if (pos === wordChars.length) {
+                roundEnded = true;
+                score++;
+                addStar(1);
+                idx++;
+                fb.className = "feedback win";
+                fb.textContent = "🌟 Masha'Allah!";
+                speakText("Masha Allah", false);
+                setTimeout(renderRound, 950);
+              }
+            } else {
+              roundEnded = true;
+              idx++;
+              fb.className = "feedback wrong";
+              fb.textContent = "Wrong";
+              speakText("Wrong", false);
+              setTimeout(renderRound, 950);
+            }
+          };
+        });
+      }
+      renderRound();
+    }
+
+    function startVoiceTenGame(title, entries, replayFn, menuFn) {
+      const queue = buildTenRoundQueue(entries);
+      const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+      let idx = 0;
+      let score = 0;
+
+      function renderRound() {
+        stopRecognition();
+        if (idx >= 10) {
+          showResultScreen(title, score, replayFn, menuFn);
+          return;
+        }
+        const target = queue[idx];
+        let answered = false;
+
+        appView.innerHTML =
+          '<div class="panel">' +
+            '<div id="vrFb" class="feedback"></div>' +
+            '<div class="progress-pill">' + title + ' • ' + (idx + 1) + ' / 10 • Marks: ' + score + ' / 10</div>' +
+            '<div class="big-display">' + target.display + '</div>' +
+            '<div class="btn-row">' +
+              '<button id="vrHear" class="action-btn">🔊 Listen</button>' +
+              '<button id="vrMic" class="action-btn green">🎤 Speak</button>' +
+              '<button id="vrSelf" class="action-btn gold">✅ I Said It</button>' +
+            '</div>' +
+            '<div id="vrHeard" style="margin-top:8px;font-size:13px;color:#475569;font-weight:700;"></div>' +
+          '</div>';
+        const fb = document.getElementById("vrFb");
+        const heardEl = document.getElementById("vrHeard");
+        document.getElementById("vrHear").onclick = function () { speakText(target.spoken, target.isLetter); };
+        setTimeout(function () { speakText(target.spoken, target.isLetter); }, 200);
+
+        function passRound() {
+          if (answered) return;
+          answered = true;
+          score++;
+          addStar(1);
+          idx++;
+          fb.className = "feedback win";
+          fb.textContent = "🌟 Masha'Allah!";
+          speakText("Masha Allah", false);
+          setTimeout(renderRound, 950);
+        }
+
+        function failRound() {
+          if (answered) return;
+          answered = true;
+          idx++;
+          fb.className = "feedback wrong";
+          fb.textContent = "Wrong";
+          speakText("Wrong", false);
+          setTimeout(renderRound, 950);
+        }
+
+        document.getElementById("vrSelf").onclick = passRound;
+
+        document.getElementById("vrMic").onclick = function () {
+          if (answered) return;
+          if (!SpeechRec) {
+            heardEl.textContent = "Mic check not supported here — tap 'I Said It' after speaking.";
+            return;
+          }
+          stopRecognition();
+          const rec = new SpeechRec();
+          activeRec = rec;
+          rec.lang = "en-US";
+          rec.interimResults = false;
+          rec.maxAlternatives = 3;
+          heardEl.textContent = "Listening...";
+
+          rec.onresult = function (event) {
+            const transcripts = Array.from(event.results[0] || [])
+              .map(function (r) { return r.transcript.toLowerCase().trim(); });
+            const wanted = [
+              target.label.toLowerCase(),
+              target.spoken.toLowerCase()
+            ];
+            const matched = transcripts.some(function (t) {
+              return wanted.some(function (w) {
+                return t === w || t.indexOf(w) !== -1 || w.indexOf(t) !== -1;
+              });
+            });
+            heardEl.textContent = transcripts[0] ? ('Heard: "' + transcripts[0] + '"') : "";
+            if (matched) {
+              passRound();
+            } else {
+              failRound();
+            }
+          };
+          rec.onerror = function () {
+            heardEl.textContent = "Could not hear clearly — tap 'I Said It' after speaking.";
+          };
+          rec.start();
+        };
+      }
+      renderRound();
+    }
+
+    function openModuleMenu(modId) {
+      stopRecognition();
+      const mod = MODULES.find(function (m) { return m.id === modId; });
+      if (!mod) return;
+      setBack("⬅ Home", goHome);
+
+      const opts = [
+        ["learn", "📚", "Learn"],
+        ["test", "🎯", "Test"],
+        ["memory", "🃏", "Memory Flip"],
+        ["spell", "🔤", "Spell It"],
+        ["voice", "🎤", "Voice Repeat"]
+      ];
+      appView.innerHTML =
+        '<div class="progress-pill">' + mod.emoji + ' ' + mod.title + '</div>' +
+        '<div class="menu-grid">' +
+          opts.map(function (o) {
+            return '<div class="module-card" onclick="openModule(\'' + mod.id + '\', \'' + o[0] + '\')">' +
+              '<span class="module-emoji">' + o[1] + '</span>' +
+              '<div class="module-title">' + o[2] + '</div>' +
+            '</div>';
+          }).join("") +
+        '</div>';
+    }
+
+    function openModule(modId, mode) {
+      stopRecognition();
+      const mod = MODULES.find(function (m) { return m.id === modId; });
+      if (!mod) return;
+      const entries = mod.items.map(function (it) { return vocabToEntry(mod, it); });
+      setBack("⬅ " + mod.title, function () { openModuleMenu(mod.id); });
+
+      if (mode === "learn") {
+        appView.innerHTML =
+          '<div class="progress-pill">' + mod.emoji + ' ' + mod.title + ' • Learn</div>' +
+          '<div class="vocab-grid">' +
+            mod.items.map(function (it) {
+              const visual = mod.isColor
+                ? '<div class="color-swatch" style="background:' + it.hex + '"></div>'
+                : '<span class="word-emoji">' + it.e + '</span>';
+              return '<div class="word-card" onclick="speakText(\'' + it.w + '\', false)">' +
+                visual +
+                '<div class="word-label">' + it.w + '</div>' +
+              '</div>';
+            }).join("") +
+          '</div>';
+      } else if (mode === "test") {
+        startListenTenGame(
+          mod.title + " • Test",
+          entries,
+          false,
+          function () { openModule(mod.id, "test"); },
+          function () { openModuleMenu(mod.id); }
+        );
+      } else if (mode === "memory") {
+        startMemoryTenGame(
+          mod.title + " • Memory Flip",
+          entries,
+          function () { openModule(mod.id, "memory"); },
+          function () { openModuleMenu(mod.id); }
+        );
+      } else if (mode === "spell") {
+        startSpellTenGame(
+          mod.title + " • Spell It",
+          entries,
+          function () { openModule(mod.id, "spell"); },
+          function () { openModuleMenu(mod.id); }
+        );
+      } else if (mode === "voice") {
+        startVoiceTenGame(
+          mod.title + " • Voice Repeat",
+          entries,
+          function () { openModule(mod.id, "voice"); },
+          function () { openModuleMenu(mod.id); }
+        );
+      }
+    }
+
+    goHome();
+  </script>
+</body>
+</html>
