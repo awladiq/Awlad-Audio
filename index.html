@@ -123,10 +123,10 @@
       border-color: #fdba74;
     }
     .section-title {
-      font-size: 15px;
+      font-size: 14px;
       font-weight: 800;
       color: var(--primary-dark);
-      margin: 14px 4px 8px;
+      margin: 16px 4px 8px;
       text-transform: uppercase;
       letter-spacing: 0.5px;
     }
@@ -135,33 +135,52 @@
       grid-template-columns: repeat(2, 1fr);
       gap: 12px;
     }
+    .part-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
     .module-card {
       background: var(--card);
       border: 2px solid var(--border);
       border-radius: 18px;
-      padding: 16px 10px;
+      padding: 14px 10px;
       text-align: center;
       cursor: pointer;
       box-shadow: 0 3px 0 #bae6fd;
       transition: transform 0.08s ease;
     }
+    .module-card.small-card {
+      border-color: #a7f3d0;
+      box-shadow: 0 3px 0 #a7f3d0;
+    }
     .module-card:active { transform: translateY(2px); }
+    .part-letters {
+      font-size: 20px;
+      font-weight: 900;
+      color: var(--primary-dark);
+      letter-spacing: 1px;
+      margin-bottom: 4px;
+    }
+    .module-card.small-card .part-letters {
+      color: #047857;
+    }
     .module-emoji { font-size: 36px; display: block; margin-bottom: 6px; }
-    .module-title { font-size: 15px; font-weight: 800; color: var(--text); }
+    .module-title { font-size: 14px; font-weight: 800; color: var(--text); }
     .module-sub { font-size: 11px; color: var(--muted); margin-top: 2px; font-weight: 600; }
     .tabs {
       display: flex;
-      gap: 8px;
+      gap: 6px;
       margin-bottom: 14px;
     }
     .tab-btn {
       flex: 1;
-      padding: 11px;
+      padding: 10px 6px;
       border-radius: 12px;
       border: 2px solid var(--border);
       background: var(--card);
       color: var(--primary-dark);
-      font-size: 14px;
+      font-size: 13px;
       font-weight: 800;
       cursor: pointer;
     }
@@ -172,25 +191,19 @@
     }
     .alpha-grid {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 10px;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
     }
     .letter-btn {
       background: var(--card);
       border: 2px solid var(--border);
-      border-radius: 16px;
-      padding: 14px 6px;
-      font-size: 26px;
+      border-radius: 18px;
+      padding: 20px 8px;
+      font-size: 38px;
       font-weight: 900;
       color: var(--primary-dark);
       box-shadow: 0 3px 0 #bae6fd;
       cursor: pointer;
-    }
-    .letter-btn small {
-      display: block;
-      font-size: 14px;
-      color: var(--muted);
-      font-weight: 700;
     }
     .letter-btn:active { transform: translateY(2px); background: #e0f2fe; }
     .vocab-grid {
@@ -211,8 +224,8 @@
     .word-emoji { font-size: 40px; display: block; margin-bottom: 6px; }
     .word-label { font-size: 17px; font-weight: 800; color: var(--text); }
     .color-swatch {
-      width: 48px;
-      height: 48px;
+      width: 52px;
+      height: 52px;
       border-radius: 50%;
       margin: 0 auto 8px;
       border: 3px solid rgba(15, 23, 42, 0.15);
@@ -248,8 +261,8 @@
       color: #ffffff;
       border: none;
       border-radius: 12px;
-      padding: 11px 16px;
-      font-size: 14px;
+      padding: 12px 18px;
+      font-size: 15px;
       font-weight: 800;
       cursor: pointer;
     }
@@ -258,19 +271,23 @@
     .quiz-options {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
+      gap: 12px;
       margin-top: 14px;
     }
     .opt-btn {
       background: #f8fafc;
       border: 2px solid var(--border);
-      border-radius: 16px;
-      padding: 16px 10px;
-      font-size: 20px;
-      font-weight: 800;
+      border-radius: 18px;
+      padding: 20px 10px;
+      font-size: 28px;
+      font-weight: 900;
       color: var(--text);
       cursor: pointer;
       box-shadow: 0 3px 0 #bae6fd;
+      min-height: 92px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
     .opt-btn:active { transform: translateY(2px); }
     .feedback {
@@ -302,7 +319,7 @@
     .match-col { display: flex; flex-direction: column; gap: 10px; }
     .match-btn {
       padding: 14px;
-      font-size: 22px;
+      font-size: 24px;
       font-weight: 900;
       border-radius: 14px;
       border: 2px solid var(--border);
@@ -315,7 +332,7 @@
       font-size: 13px;
       font-weight: 800;
       color: var(--primary-dark);
-      margin-bottom: 8px;
+      margin-bottom: 10px;
     }
   </style>
 </head>
@@ -385,7 +402,7 @@
 
     // Built-in Natural Android / Chrome Voice (Slow Toddler Speed, 100% Offline & Music-Free)
     const LETTER_SPOKEN = {
-      A: "Ay", B: "Bee", C: "See", D: "Dee", E: "Eee", F: "Eff", G: "Jee",
+      A: "Eh", B: "Bee", C: "See", D: "Dee", E: "Eee", F: "Eff", G: "Jee",
       H: "Aitch", I: "Eye", J: "Jay", K: "Kay", L: "Ell", M: "Em", N: "En",
       O: "Oh", P: "Pee", Q: "Cue", R: "Are", S: "Ess", T: "Tee", U: "You",
       V: "Vee", W: "Double you", X: "Ex", Y: "Why", Z: "Zee"
@@ -409,9 +426,8 @@
     function speakText(text, isSingleLetter = false) {
       if (!("speechSynthesis" in window)) return;
       window.speechSynthesis.cancel();
-      const spoken = isSingleLetter && LETTER_SPOKEN[text.toUpperCase()]
-        ? LETTER_SPOKEN[text.toUpperCase()]
-        : text;
+      const key = text.toUpperCase();
+      const spoken = isSingleLetter && LETTER_SPOKEN[key] ? LETTER_SPOKEN[key] : text;
       const u = new SpeechSynthesisUtterance(spoken);
       if (preferredVoice) u.voice = preferredVoice;
       u.lang = "en-US";
@@ -420,8 +436,19 @@
       window.speechSynthesis.speak(u);
     }
 
-    // Curriculum Data
-    const ALPHABET = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
+    // 10 Separate Alphabet Parts: 5 Capital + 5 Small
+    const ALPHABET_PARTS = [
+      { id: "cap1", caseType: "capital", title: "Capital Part 1", letters: ["A", "B", "C", "D", "E"] },
+      { id: "cap2", caseType: "capital", title: "Capital Part 2", letters: ["F", "G", "H", "I", "J"] },
+      { id: "cap3", caseType: "capital", title: "Capital Part 3", letters: ["K", "L", "M", "N", "O"] },
+      { id: "cap4", caseType: "capital", title: "Capital Part 4", letters: ["P", "Q", "R", "S", "T"] },
+      { id: "cap5", caseType: "capital", title: "Capital Part 5", letters: ["U", "V", "W", "X", "Y", "Z"] },
+      { id: "sm1", caseType: "small", title: "Small Part 1", letters: ["a", "b", "c", "d", "e"] },
+      { id: "sm2", caseType: "small", title: "Small Part 2", letters: ["f", "g", "h", "i", "j"] },
+      { id: "sm3", caseType: "small", title: "Small Part 3", letters: ["k", "l", "m", "n", "o"] },
+      { id: "sm4", caseType: "small", title: "Small Part 4", letters: ["p", "q", "r", "s", "t"] },
+      { id: "sm5", caseType: "small", title: "Small Part 5", letters: ["u", "v", "w", "x", "y", "z"] }
+    ];
 
     const MODULES = [
       {
@@ -529,29 +556,30 @@
 
     function goHome() {
       backBtn.classList.remove("visible");
+      const capParts = ALPHABET_PARTS.filter(p => p.caseType === "capital");
+      const smParts = ALPHABET_PARTS.filter(p => p.caseType === "small");
+
       appView.innerHTML = `
-        <div class="section-title">Alphabet (A – Z)</div>
-        <div class="menu-grid">
-          <div class="module-card" onclick="openAlphabet('learn')">
-            <span class="module-emoji">📚</span>
-            <div class="module-title">Learn the Alphabet</div>
-            <div class="module-sub">Tap &amp; listen A–Z</div>
-          </div>
-          <div class="module-card" onclick="openAlphabet('trace')">
-            <span class="module-emoji">✏️</span>
-            <div class="module-title">Trace the Alphabet</div>
-            <div class="module-sub">Draw with finger</div>
-          </div>
-          <div class="module-card" onclick="openAlphabet('match')">
-            <span class="module-emoji">🧩</span>
-            <div class="module-title">Match the Alphabet</div>
-            <div class="module-sub">Big &amp; small letters</div>
-          </div>
-          <div class="module-card" onclick="openAlphabet('listen')">
-            <span class="module-emoji">🔊</span>
-            <div class="module-title">Listen and Tap</div>
-            <div class="module-sub">Find the letter</div>
-          </div>
+        <div class="section-title">Capital Letters (5 Parts)</div>
+        <div class="part-grid">
+          ${capParts.map(p => `
+            <div class="module-card" onclick="openAlphabetPart('${p.id}', 'learn')">
+              <div class="part-letters">${p.letters.join(" ")}</div>
+              <div class="module-title">${p.title}</div>
+              <div class="module-sub">Learn • Trace • Match • Listen</div>
+            </div>
+          `).join("")}
+        </div>
+
+        <div class="section-title">Small Letters (5 Parts)</div>
+        <div class="part-grid">
+          ${smParts.map(p => `
+            <div class="module-card small-card" onclick="openAlphabetPart('${p.id}', 'learn')">
+              <div class="part-letters">${p.letters.join(" ")}</div>
+              <div class="module-title">${p.title}</div>
+              <div class="module-sub">Learn • Trace • Match • Listen</div>
+            </div>
+          `).join("")}
         </div>
 
         <div class="section-title">Vocabulary Modules</div>
@@ -567,48 +595,57 @@
       `;
     }
 
-    // Alphabet Views
+    // Scoped Alphabet Part Views (Learn, Trace, Match, Listen)
+    let activePartId = "cap1";
     let traceIdx = 0;
-    function openAlphabet(mode) {
+
+    function openAlphabetPart(partId, mode, resetTrace = true) {
       backBtn.classList.add("visible");
+      if (partId !== activePartId || resetTrace) {
+        traceIdx = 0;
+      }
+      activePartId = partId;
+      const part = ALPHABET_PARTS.find(p => p.id === partId);
+      if (!part) return;
+
       const tabs = `
+        <div class="progress-pill" style="text-align:center;">${part.title}: ${part.letters.join(" ")}</div>
         <div class="tabs">
-          <button class="tab-btn ${mode === 'learn' ? 'active' : ''}" onclick="openAlphabet('learn')">Learn</button>
-          <button class="tab-btn ${mode === 'trace' ? 'active' : ''}" onclick="openAlphabet('trace')">Trace</button>
-          <button class="tab-btn ${mode === 'match' ? 'active' : ''}" onclick="openAlphabet('match')">Match</button>
-          <button class="tab-btn ${mode === 'listen' ? 'active' : ''}" onclick="openAlphabet('listen')">Listen</button>
+          <button class="tab-btn ${mode === 'learn' ? 'active' : ''}" onclick="openAlphabetPart('${part.id}', 'learn')">Learn</button>
+          <button class="tab-btn ${mode === 'trace' ? 'active' : ''}" onclick="openAlphabetPart('${part.id}', 'trace')">Trace</button>
+          <button class="tab-btn ${mode === 'match' ? 'active' : ''}" onclick="openAlphabetPart('${part.id}', 'match')">Match</button>
+          <button class="tab-btn ${mode === 'listen' ? 'active' : ''}" onclick="openAlphabetPart('${part.id}', 'listen')">Listen</button>
         </div>
       `;
 
       if (mode === "learn") {
         appView.innerHTML = tabs + `
           <div class="alpha-grid">
-            ${ALPHABET.map(ch => `
-              <button class="letter-btn" onclick="speakText('${ch}', true)">
-                ${ch}<small>${ch.toLowerCase()}</small>
-              </button>
+            ${part.letters.map(ch => `
+              <button class="letter-btn" onclick="speakText('${ch}', true)">${ch}</button>
             `).join("")}
           </div>
         `;
       } else if (mode === "trace") {
-        const ch = ALPHABET[traceIdx];
+        const len = part.letters.length;
+        const ch = part.letters[traceIdx % len];
         appView.innerHTML = tabs + `
           <div class="panel">
-            <div class="progress-pill">Trace Letter: ${ch} ${ch.toLowerCase()} (${traceIdx + 1} / 26)</div>
+            <div class="progress-pill">Trace Letter: ${ch} (${(traceIdx % len) + 1} / ${len})</div>
             <canvas id="traceCanvas" width="300" height="260"></canvas>
             <div class="btn-row">
-              <button class="action-btn slate" onclick="traceIdx=(traceIdx+25)%26; openAlphabet('trace')">⬅ Prev</button>
-              <button class="action-btn" onclick="speakText('${ch}', true)">🔊 Hear ${ch}</button>
+              <button class="action-btn slate" onclick="traceIdx=(traceIdx+${len - 1})%${len}; openAlphabetPart('${part.id}', 'trace', false)">⬅ Prev</button>
+              <button class="action-btn" onclick="speakText('${ch}', true)">🔊 Hear</button>
               <button class="action-btn slate" onclick="drawGuide('${ch}')">Clear</button>
-              <button class="action-btn green" onclick="addStar(1); speakText('Masha Allah'); traceIdx=(traceIdx+1)%26; openAlphabet('trace')">Next ➔</button>
+              <button class="action-btn green" onclick="addStar(1); speakText('Masha Allah'); traceIdx=(traceIdx+1)%${len}; openAlphabetPart('${part.id}', 'trace', false)">Next ➔</button>
             </div>
           </div>
         `;
         setupCanvas(ch);
       } else if (mode === "match") {
-        renderMatchGame(tabs);
+        renderPartMatchGame(part, tabs);
       } else if (mode === "listen") {
-        renderListenGame(tabs);
+        renderPartListenGame(part, tabs);
       }
     }
 
@@ -662,56 +699,56 @@
       window.addEventListener("pointerup", end, { once: false });
     }
 
-    function renderMatchGame(tabs) {
-      const set = shuffle(ALPHABET).slice(0, 4);
-      const lowers = shuffle(set.map(x => x.toLowerCase()));
-      let selectedUpper = null;
+    function renderPartMatchGame(part, tabs) {
+      const leftSet = shuffle(part.letters).slice(0, 4);
+      const rightSet = shuffle(leftSet);
+      let selectedLeft = null;
       let matchedCount = 0;
 
       appView.innerHTML = tabs + `
         <div class="panel">
-          <div class="progress-pill">Match Capital &amp; Small Letters</div>
+          <div class="progress-pill">Match the Same Letters</div>
           <div class="match-cols">
-            <div class="match-col" id="upperCol">
-              ${set.map(u => `<button class="match-btn" data-u="${u}">${u}</button>`).join("")}
+            <div class="match-col">
+              ${leftSet.map(ch => `<button class="match-btn" data-left="${ch}">${ch}</button>`).join("")}
             </div>
-            <div class="match-col" id="lowerCol">
-              ${lowers.map(l => `<button class="match-btn" data-l="${l}">${l}</button>`).join("")}
+            <div class="match-col">
+              ${rightSet.map(ch => `<button class="match-btn" data-right="${ch}">${ch}</button>`).join("")}
             </div>
           </div>
           <div id="matchFb" class="feedback"></div>
           <div class="btn-row">
-            <button class="action-btn" onclick="openAlphabet('match')">New Letters</button>
+            <button class="action-btn" onclick="openAlphabetPart('${part.id}', 'match', false)">Shuffle</button>
           </div>
         </div>
       `;
 
       const fb = document.getElementById("matchFb");
-      document.querySelectorAll("[data-u]").forEach(btn => {
+      document.querySelectorAll("[data-left]").forEach(btn => {
         btn.onclick = () => {
           if (btn.classList.contains("matched")) return;
-          document.querySelectorAll("[data-u]").forEach(b => b.classList.remove("selected"));
+          document.querySelectorAll("[data-left]").forEach(b => b.classList.remove("selected"));
           btn.classList.add("selected");
-          selectedUpper = btn;
-          speakText(btn.dataset.u, true);
+          selectedLeft = btn;
+          speakText(btn.dataset.left, true);
         };
       });
 
-      document.querySelectorAll("[data-l]").forEach(btn => {
+      document.querySelectorAll("[data-right]").forEach(btn => {
         btn.onclick = () => {
-          if (!selectedUpper || btn.classList.contains("matched")) return;
-          if (selectedUpper.dataset.u.toLowerCase() === btn.dataset.l) {
-            selectedUpper.classList.remove("selected");
-            selectedUpper.classList.add("matched");
+          if (!selectedLeft || btn.classList.contains("matched")) return;
+          if (selectedLeft.dataset.left === btn.dataset.right) {
+            selectedLeft.classList.remove("selected");
+            selectedLeft.classList.add("matched");
             btn.classList.add("matched");
-            selectedUpper = null;
+            selectedLeft = null;
             matchedCount++;
             addStar(1);
             fb.className = "feedback win";
             fb.textContent = "🌟 Masha'Allah!";
             speakText("Masha Allah");
-            if (matchedCount === set.length) {
-              setTimeout(() => openAlphabet("match"), 1200);
+            if (matchedCount === leftSet.length) {
+              setTimeout(() => openAlphabetPart(part.id, "match", false), 1200);
             }
           } else {
             fb.className = "feedback wrong";
@@ -722,15 +759,15 @@
       });
     }
 
-    function renderListenGame(tabs) {
-      const target = ALPHABET[Math.floor(Math.random() * ALPHABET.length)];
-      const choices = shuffle([target, ...shuffle(ALPHABET.filter(x => x !== target)).slice(0, 3)]);
+    function renderPartListenGame(part, tabs) {
+      const target = part.letters[Math.floor(Math.random() * part.letters.length)];
+      const choices = shuffle([target, ...shuffle(part.letters.filter(x => x !== target)).slice(0, 3)]);
       appView.innerHTML = tabs + `
         <div class="panel">
           <div class="progress-pill">Listen and Tap the Letter</div>
-          <button class="action-btn" onclick="speakText('${target}', true)">🔊 Play Sound Again</button>
+          <button class="action-btn" onclick="speakText('${target}', true)">🔊 Play Sound</button>
           <div class="quiz-options">
-            ${choices.map(c => `<button class="opt-btn" onclick="checkListen('${c}', '${target}')">${c}</button>`).join("")}
+            ${choices.map(c => `<button class="opt-btn" onclick="checkListen('${part.id}', '${c}', '${target}')">${c}</button>`).join("")}
           </div>
           <div id="listenFb" class="feedback"></div>
         </div>
@@ -738,14 +775,14 @@
       setTimeout(() => speakText(target, true), 200);
     }
 
-    function checkListen(picked, target) {
+    function checkListen(partId, picked, target) {
       const fb = document.getElementById("listenFb");
       if (picked === target) {
         addStar(1);
         fb.className = "feedback win";
         fb.textContent = "🌟 Masha'Allah!";
         speakText("Masha Allah");
-        setTimeout(() => openAlphabet("listen"), 1100);
+        setTimeout(() => openAlphabetPart(partId, "listen", false), 1100);
       } else {
         fb.className = "feedback wrong";
         fb.textContent = "Try again";
@@ -753,7 +790,7 @@
       }
     }
 
-    // Vocabulary Modules (Learn + 10-Question Test)
+    // Vocabulary Modules (Learn + Audio-Only 10-Question Test with Word Hidden)
     let quizState = null;
 
     function openModule(modId, mode) {
@@ -812,14 +849,13 @@
       appView.innerHTML = tabs + `
         <div class="panel">
           <div class="progress-pill">Question ${idx + 1} / 10 • Stars: ${score}</div>
-          <button class="action-btn" onclick="speakText('${q.w}')">🔊 Listen: Tap "${q.w}"</button>
+          <button class="action-btn" onclick="speakText('${q.w}')">🔊 Listen &amp; Tap</button>
           <div class="quiz-options">
             ${opts.map(o => `
-              <button class="opt-btn" onclick="answerQuiz('${o.w}', '${q.w}')">
+              <button class="opt-btn" aria-label="Option" onclick="answerQuiz('${o.w}', '${q.w}')">
                 ${mod.isColor
-                  ? `<div class="color-swatch" style="background:${o.hex};width:36px;height:36px;margin-bottom:4px;"></div>`
-                  : `<div style="font-size:34px;">${o.e}</div>`}
-                <div style="font-size:14px;">${o.w}</div>
+                  ? `<div class="color-swatch" style="background:${o.hex};width:52px;height:52px;margin:0;"></div>`
+                  : `<span style="font-size:44px;">${o.e}</span>`}
               </button>
             `).join("")}
           </div>
