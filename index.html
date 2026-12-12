@@ -606,61 +606,6 @@
       { id: "sm5", caseType: "small", title: "Part 5", letters: ["u", "v", "w", "x", "y", "z"] }
     ];
 
-    const TRACE_PATHS = {
-      A: [[[0.5,0.14],[0.24,0.86]],[[0.5,0.14],[0.76,0.86]],[[0.33,0.6],[0.67,0.6]]],
-      B: [[[0.28,0.14],[0.28,0.86]],[[0.28,0.14],[0.66,0.22],[0.66,0.44],[0.28,0.5]],[[0.28,0.5],[0.7,0.58],[0.7,0.8],[0.28,0.86]]],
-      C: [[[0.74,0.26],[0.52,0.14],[0.28,0.32],[0.28,0.68],[0.52,0.86],[0.74,0.74]]],
-      D: [[[0.28,0.14],[0.28,0.86]],[[0.28,0.14],[0.68,0.28],[0.72,0.5],[0.68,0.72],[0.28,0.86]]],
-      E: [[[0.28,0.14],[0.28,0.86]],[[0.28,0.14],[0.72,0.14]],[[0.28,0.5],[0.64,0.5]],[[0.28,0.86],[0.72,0.86]]],
-      F: [[[0.28,0.14],[0.28,0.86]],[[0.28,0.14],[0.72,0.14]],[[0.28,0.5],[0.64,0.5]]],
-      G: [[[0.74,0.26],[0.5,0.14],[0.26,0.34],[0.26,0.68],[0.52,0.86],[0.74,0.74],[0.74,0.52],[0.52,0.52]]],
-      H: [[[0.28,0.14],[0.28,0.86]],[[0.72,0.14],[0.72,0.86]],[[0.28,0.5],[0.72,0.5]]],
-      I: [[[0.34,0.14],[0.66,0.14]],[[0.5,0.14],[0.5,0.86]],[[0.34,0.86],[0.66,0.86]]],
-      J: [[[0.34,0.14],[0.7,0.14]],[[0.62,0.14],[0.62,0.7],[0.48,0.86],[0.3,0.78]]],
-      K: [[[0.28,0.14],[0.28,0.86]],[[0.72,0.16],[0.28,0.52]],[[0.4,0.44],[0.74,0.86]]],
-      L: [[[0.3,0.14],[0.3,0.86]],[[0.3,0.86],[0.72,0.86]]],
-      M: [[[0.22,0.86],[0.22,0.14]],[[0.22,0.14],[0.5,0.58]],[[0.5,0.58],[0.78,0.14]],[[0.78,0.14],[0.78,0.86]]],
-      N: [[[0.26,0.86],[0.26,0.14]],[[0.26,0.14],[0.74,0.86]],[[0.74,0.86],[0.74,0.14]]],
-      O: [[[0.5,0.14],[0.24,0.34],[0.24,0.66],[0.5,0.86],[0.76,0.66],[0.76,0.34],[0.5,0.14]]],
-      P: [[[0.28,0.14],[0.28,0.86]],[[0.28,0.14],[0.7,0.22],[0.7,0.46],[0.28,0.52]]],
-      Q: [[[0.5,0.14],[0.24,0.34],[0.24,0.66],[0.5,0.86],[0.76,0.66],[0.76,0.34],[0.5,0.14]],[[0.56,0.66],[0.78,0.88]]],
-      R: [[[0.28,0.14],[0.28,0.86]],[[0.28,0.14],[0.68,0.22],[0.68,0.46],[0.28,0.5]],[[0.44,0.5],[0.72,0.86]]],
-      S: [[[0.72,0.24],[0.5,0.14],[0.28,0.26],[0.34,0.46],[0.68,0.56],[0.72,0.74],[0.5,0.86],[0.26,0.76]]],
-      T: [[[0.22,0.14],[0.78,0.14]],[[0.5,0.14],[0.5,0.86]]],
-      U: [[[0.26,0.14],[0.26,0.64],[0.5,0.86],[0.74,0.64],[0.74,0.14]]],
-      V: [[[0.24,0.14],[0.5,0.86]],[[0.5,0.86],[0.76,0.14]]],
-      W: [[[0.18,0.14],[0.34,0.86]],[[0.34,0.86],[0.5,0.42]],[[0.5,0.42],[0.66,0.86]],[[0.66,0.86],[0.82,0.14]]],
-      X: [[[0.26,0.14],[0.74,0.86]],[[0.74,0.14],[0.26,0.86]]],
-      Y: [[[0.24,0.14],[0.5,0.5]],[[0.76,0.14],[0.5,0.5]],[[0.5,0.5],[0.5,0.86]]],
-      Z: [[[0.26,0.14],[0.74,0.14]],[[0.74,0.14],[0.26,0.86]],[[0.26,0.86],[0.74,0.86]]],
-      a: [[[0.66,0.46],[0.46,0.38],[0.28,0.52],[0.28,0.76],[0.48,0.84],[0.66,0.7]],[[0.66,0.38],[0.66,0.84]]],
-      b: [[[0.3,0.14],[0.3,0.84]],[[0.3,0.48],[0.54,0.38],[0.72,0.54],[0.72,0.74],[0.52,0.84],[0.3,0.74]]],
-      c: [[[0.7,0.48],[0.5,0.38],[0.3,0.52],[0.3,0.72],[0.5,0.84],[0.7,0.74]]],
-      d: [[[0.68,0.14],[0.68,0.84]],[[0.68,0.48],[0.46,0.38],[0.28,0.54],[0.28,0.74],[0.48,0.84],[0.68,0.74]]],
-      e: [[[0.28,0.62],[0.72,0.62],[0.66,0.42],[0.48,0.38],[0.28,0.54],[0.28,0.74],[0.5,0.84],[0.7,0.76]]],
-      f: [[[0.66,0.22],[0.52,0.14],[0.44,0.28],[0.44,0.86]],[[0.3,0.42],[0.64,0.42]]],
-      g: [[[0.68,0.46],[0.46,0.38],[0.28,0.52],[0.28,0.72],[0.48,0.8],[0.68,0.68]],[[0.68,0.38],[0.68,0.84],[0.5,0.92],[0.32,0.88]]],
-      h: [[[0.3,0.14],[0.3,0.84]],[[0.3,0.52],[0.52,0.38],[0.7,0.52],[0.7,0.84]]],
-      i: [[[0.5,0.4],[0.5,0.84]],[[0.5,0.22],[0.5,0.27]]],
-      j: [[[0.56,0.4],[0.56,0.82],[0.42,0.92],[0.3,0.86]],[[0.56,0.22],[0.56,0.27]]],
-      k: [[[0.32,0.14],[0.32,0.84]],[[0.68,0.42],[0.32,0.64]],[[0.44,0.58],[0.7,0.84]]],
-      l: [[[0.5,0.14],[0.5,0.84]]],
-      m: [[[0.2,0.4],[0.2,0.84]],[[0.2,0.5],[0.35,0.38],[0.5,0.5],[0.5,0.84]],[[0.5,0.5],[0.65,0.38],[0.8,0.5],[0.8,0.84]]],
-      n: [[[0.3,0.4],[0.3,0.84]],[[0.3,0.52],[0.52,0.38],[0.7,0.52],[0.7,0.84]]],
-      o: [[[0.5,0.38],[0.28,0.52],[0.28,0.72],[0.5,0.84],[0.72,0.72],[0.72,0.52],[0.5,0.38]]],
-      p: [[[0.3,0.38],[0.3,0.92]],[[0.3,0.46],[0.54,0.38],[0.72,0.52],[0.72,0.7],[0.52,0.8],[0.3,0.7]]],
-      q: [[[0.68,0.38],[0.68,0.92]],[[0.68,0.46],[0.46,0.38],[0.28,0.52],[0.28,0.7],[0.48,0.8],[0.68,0.7]]],
-      r: [[[0.34,0.4],[0.34,0.84]],[[0.34,0.52],[0.52,0.38],[0.68,0.44]]],
-      s: [[[0.68,0.44],[0.48,0.38],[0.3,0.46],[0.36,0.6],[0.66,0.66],[0.68,0.78],[0.48,0.84],[0.28,0.78]]],
-      t: [[[0.48,0.18],[0.48,0.76],[0.62,0.84]],[[0.32,0.42],[0.66,0.42]]],
-      u: [[[0.3,0.4],[0.3,0.7],[0.5,0.84],[0.7,0.7]],[[0.7,0.4],[0.7,0.84]]],
-      v: [[[0.28,0.4],[0.5,0.84]],[[0.5,0.84],[0.72,0.4]]],
-      w: [[[0.2,0.4],[0.35,0.84]],[[0.35,0.84],[0.5,0.54]],[[0.5,0.54],[0.65,0.84]],[[0.65,0.84],[0.8,0.4]]],
-      x: [[[0.28,0.4],[0.72,0.84]],[[0.72,0.4],[0.28,0.84]]],
-      y: [[[0.3,0.4],[0.5,0.76]],[[0.72,0.4],[0.44,0.92]]],
-      z: [[[0.28,0.4],[0.72,0.4]],[[0.72,0.4],[0.28,0.84]],[[0.28,0.84],[0.72,0.84]]]
-    };
-
     const MODULES = [
       {
         id: "animals",
@@ -757,8 +702,18 @@
     const backBtn = document.getElementById("backBtn");
     let backAction = null;
     let activeRec = null;
+    let activeTimer = null;
+
+    function clearTimers() {
+      if (activeTimer) {
+        clearInterval(activeTimer);
+        clearTimeout(activeTimer);
+        activeTimer = null;
+      }
+    }
 
     function stopRecognition() {
+      clearTimers();
       if (activeRec) {
         try { activeRec.abort(); } catch (e) {}
         activeRec = null;
@@ -922,16 +877,16 @@
             }).join("") +
           '</div>';
       } else if (mode === "trace") {
-        startTraceTenGame(
+        startFreeTrace(
           title + " • Trace",
           part.letters,
-          function () { openAlphabetPart(part.id, "trace"); },
           function () { openAlphabetMenu(part.id); }
         );
       } else if (mode === "match") {
         startMatchTenGame(
           title + " • Match",
           entries,
+          part.caseType === "small",
           function () { openAlphabetPart(part.id, "match"); },
           function () { openAlphabetMenu(part.id); }
         );
@@ -967,116 +922,40 @@
       }
     }
 
-    function startTraceTenGame(title, letters, replayFn, menuFn) {
-      const queue = buildTenRoundQueue(letters);
+    function startFreeTrace(title, letters, menuFn) {
       let idx = 0;
-      let score = 0;
 
-      function sampleStrokePoints(ch, w, h) {
-        const raw = TRACE_PATHS[ch] || [[[0.5, 0.16], [0.5, 0.84]]];
-        const strokes = raw.map(function (st) {
-          return st.map(function (pt) { return [pt[0] * w, pt[1] * h]; });
-        });
-        const guidePts = [];
-        strokes.forEach(function (st) {
-          for (let i = 0; i < st.length - 1; i++) {
-            const x1 = st[i][0], y1 = st[i][1];
-            const x2 = st[i + 1][0], y2 = st[i + 1][1];
-            const dist = Math.hypot(x2 - x1, y2 - y1);
-            const steps = Math.max(4, Math.ceil(dist / 8));
-            for (let s = 0; s <= steps; s++) {
-              const t = s / steps;
-              guidePts.push([x1 + (x2 - x1) * t, y1 + (y2 - y1) * t]);
-            }
-          }
-        });
-        return { strokes: strokes, guidePts: guidePts };
-      }
-
-      function drawArrowHead(ctx, x1, y1, x2, y2) {
-        const ang = Math.atan2(y2 - y1, x2 - x1);
-        const len = 11;
-        ctx.save();
-        ctx.fillStyle = "#0284c7";
-        ctx.beginPath();
-        ctx.moveTo(x2, y2);
-        ctx.lineTo(x2 - len * Math.cos(ang - 0.5), y2 - len * Math.sin(ang - 0.5));
-        ctx.lineTo(x2 - len * Math.cos(ang + 0.5), y2 - len * Math.sin(ang + 0.5));
-        ctx.closePath();
-        ctx.fill();
-        ctx.restore();
-      }
-
-      function renderTraceRound() {
-        if (idx >= 10) {
-          showResultScreen(title, score, replayFn, menuFn);
+      function renderLetter() {
+        if (idx >= letters.length) {
+          menuFn();
           return;
         }
-        const ch = queue[idx];
+        const ch = letters[idx];
         appView.innerHTML =
           '<div class="panel">' +
-            '<div id="traceFb" class="feedback"></div>' +
-            '<div class="progress-pill">' + title + ' • ' + (idx + 1) + ' / 10 • Marks: ' + score + ' / 10</div>' +
+            '<div class="progress-pill">' + title + ' • ' + (idx + 1) + ' / ' + letters.length + '</div>' +
             '<canvas id="traceCanvas" width="300" height="260"></canvas>' +
             '<div class="btn-row">' +
               '<button id="traceHear" class="action-btn">🔊 Hear</button>' +
               '<button id="traceClear" class="action-btn slate">Clear</button>' +
-              '<button id="traceCheck" class="action-btn green">Check</button>' +
+              '<button id="traceNext" class="action-btn green">Next ➔</button>' +
             '</div>' +
           '</div>';
 
         const c = document.getElementById("traceCanvas");
         const ctx = c.getContext("2d");
-        const fb = document.getElementById("traceFb");
-        const sampled = sampleStrokePoints(ch, c.width, c.height);
-        const strokes = sampled.strokes;
-        const guidePts = sampled.guidePts;
-        let userPts = [];
         let drawing = false;
-        let roundDone = false;
 
-        function drawGuideLayer() {
+        function drawLetterBase() {
           ctx.clearRect(0, 0, c.width, c.height);
-          ctx.fillStyle = "#e2e8f0";
-          ctx.font = "900 178px system-ui, sans-serif";
+          ctx.fillStyle = "#cbd5e1";
+          ctx.font = "900 185px system-ui, sans-serif";
           ctx.textAlign = "center";
           ctx.textBaseline = "middle";
           ctx.fillText(ch, c.width / 2, c.height / 2 + 8);
-
-          strokes.forEach(function (st, sIdx) {
-            ctx.save();
-            ctx.strokeStyle = "#0284c7";
-            ctx.lineWidth = 3;
-            ctx.setLineDash([7, 6]);
-            ctx.beginPath();
-            st.forEach(function (pt, pi) {
-              if (pi === 0) ctx.moveTo(pt[0], pt[1]);
-              else ctx.lineTo(pt[0], pt[1]);
-            });
-            ctx.stroke();
-            ctx.restore();
-
-            if (st.length >= 2) {
-              const sx = st[0][0], sy = st[0][1];
-              const nx = st[1][0], ny = st[1][1];
-              drawArrowHead(ctx, sx, sy, sx + (nx - sx) * 0.55, sy + (ny - sy) * 0.55);
-
-              ctx.save();
-              ctx.fillStyle = "#0284c7";
-              ctx.beginPath();
-              ctx.arc(sx, sy, 10, 0, Math.PI * 2);
-              ctx.fill();
-              ctx.fillStyle = "#ffffff";
-              ctx.font = "800 11px system-ui, sans-serif";
-              ctx.textAlign = "center";
-              ctx.textBaseline = "middle";
-              ctx.fillText(String(sIdx + 1), sx, sy + 0.5);
-              ctx.restore();
-            }
-          });
         }
 
-        drawGuideLayer();
+        drawLetterBase();
         speakText(ch, true);
 
         function getPos(e) {
@@ -1089,12 +968,10 @@
         }
 
         c.addEventListener("pointerdown", function (e) {
-          if (roundDone) return;
           e.preventDefault();
           drawing = true;
           const p = getPos(e);
-          userPts.push(p);
-          ctx.strokeStyle = "#16a34a";
+          ctx.strokeStyle = "#0284c7";
           ctx.lineWidth = 14;
           ctx.lineCap = "round";
           ctx.lineJoin = "round";
@@ -1103,10 +980,9 @@
         });
 
         c.addEventListener("pointermove", function (e) {
-          if (!drawing || roundDone) return;
+          if (!drawing) return;
           e.preventDefault();
           const p = getPos(e);
-          userPts.push(p);
           ctx.lineTo(p[0], p[1]);
           ctx.stroke();
         });
@@ -1114,81 +990,49 @@
         window.addEventListener("pointerup", function () { drawing = false; });
 
         document.getElementById("traceHear").onclick = function () { speakText(ch, true); };
-        document.getElementById("traceClear").onclick = function () {
-          if (roundDone) return;
-          userPts = [];
-          drawGuideLayer();
-        };
-
-        document.getElementById("traceCheck").onclick = function () {
-          if (roundDone) return;
-          roundDone = true;
-          let insideCount = 0;
-          userPts.forEach(function (u) {
-            const minD = Math.min.apply(null, guidePts.map(function (g) {
-              return Math.hypot(u[0] - g[0], u[1] - g[1]);
-            }));
-            if (minD <= 32) insideCount++;
-          });
-          let coveredCount = 0;
-          guidePts.forEach(function (g) {
-            const minD = userPts.length
-              ? Math.min.apply(null, userPts.map(function (u) {
-                  return Math.hypot(u[0] - g[0], u[1] - g[1]);
-                }))
-              : 999;
-            if (minD <= 34) coveredCount++;
-          });
-          const insideRatio = userPts.length ? insideCount / userPts.length : 0;
-          const coverRatio = guidePts.length ? coveredCount / guidePts.length : 0;
-          const isCorrect = userPts.length >= 10 && insideRatio >= 0.65 && coverRatio >= 0.55;
-
+        document.getElementById("traceClear").onclick = drawLetterBase;
+        document.getElementById("traceNext").onclick = function () {
+          addStar(1);
           idx++;
-          if (isCorrect) {
-            score++;
-            addStar(1);
-            fb.className = "feedback win";
-            fb.textContent = "🌟 Masha'Allah!";
-            speakText("Masha Allah", false);
-          } else {
-            fb.className = "feedback wrong";
-            fb.textContent = "Wrong";
-            speakText("Wrong", false);
-          }
-          setTimeout(renderTraceRound, 1000);
+          renderLetter();
         };
       }
 
-      renderTraceRound();
+      renderLetter();
     }
 
-    function startMatchTenGame(title, entries, replayFn, menuFn) {
-      let round = 0;
+    function startMatchTenGame(title, entries, matchCapToSmall, replayFn, menuFn) {
+      const targetTotal = 10;
+      let attempts = 0;
       let score = 0;
 
-      function renderRound() {
-        if (round >= 5) {
+      function renderBoard() {
+        if (attempts >= targetTotal) {
           showResultScreen(title, score, replayFn, menuFn);
           return;
         }
-        const pairItems = shuffle(entries).slice(0, 2);
+        const remaining = targetTotal - attempts;
+        const boardSize = Math.min(6, entries.length, remaining);
+        const pairItems = shuffle(entries).slice(0, boardSize);
         const rightItems = shuffle(pairItems);
         let selectedLeft = null;
-        let resolved = 0;
+        let resolvedOnBoard = 0;
 
         appView.innerHTML =
           '<div class="panel">' +
             '<div id="matchFb" class="feedback"></div>' +
-            '<div class="progress-pill">' + title + ' • Round ' + (round + 1) + ' / 5 • Marks: ' + score + ' / 10</div>' +
+            '<div class="progress-pill">' + title + ' • ' + attempts + ' / 10 • Marks: ' + score + ' / 10</div>' +
             '<div class="match-cols">' +
               '<div class="match-col">' +
                 pairItems.map(function (it) {
-                  return '<button class="match-btn" data-l="' + it.key + '">' + it.display + '</button>';
+                  const leftShow = matchCapToSmall ? it.key.toUpperCase() : it.display;
+                  return '<button class="match-btn" data-l="' + it.key + '">' + leftShow + '</button>';
                 }).join("") +
               '</div>' +
               '<div class="match-col">' +
                 rightItems.map(function (it) {
-                  return '<button class="match-btn" data-r="' + it.key + '">' + it.display + '</button>';
+                  const rightShow = matchCapToSmall ? it.key.toLowerCase() : it.display;
+                  return '<button class="match-btn" data-r="' + it.key + '">' + rightShow + '</button>';
                 }).join("") +
               '</div>' +
             '</div>' +
@@ -1217,7 +1061,8 @@
             lBtn.classList.add("matched");
             if (trueRightBtn) trueRightBtn.classList.add("matched");
             selectedLeft = null;
-            resolved++;
+            attempts++;
+            resolvedOnBoard++;
 
             if (lKey === rKey) {
               score++;
@@ -1230,14 +1075,13 @@
               fb.textContent = "Wrong";
               speakText("Wrong", false);
             }
-            if (resolved === 2) {
-              round++;
-              setTimeout(renderRound, 950);
+            if (resolvedOnBoard === boardSize || attempts >= targetTotal) {
+              activeTimer = setTimeout(renderBoard, 950);
             }
           };
         });
       }
-      renderRound();
+      renderBoard();
     }
 
     function startListenTenGame(title, entries, showTextChoices, replayFn, menuFn) {
@@ -1251,7 +1095,8 @@
           return;
         }
         const target = queue[idx];
-        const distractors = shuffle(entries.filter(function (x) { return x.key !== target.key; })).slice(0, 3);
+        const distractorCount = Math.min(5, entries.length - 1);
+        const distractors = shuffle(entries.filter(function (x) { return x.key !== target.key; })).slice(0, distractorCount);
         const opts = shuffle([target].concat(distractors));
         let answered = false;
 
@@ -1269,7 +1114,7 @@
             '</div>' +
           '</div>';
         document.getElementById("playTargetBtn").onclick = function () { speakText(target.spoken, target.isLetter); };
-        setTimeout(function () { speakText(target.spoken, target.isLetter); }, 200);
+        activeTimer = setTimeout(function () { speakText(target.spoken, target.isLetter); }, 200);
 
         const fb = document.getElementById("qFb");
         document.querySelectorAll("[data-idx]").forEach(function (btn) {
@@ -1289,7 +1134,7 @@
               fb.textContent = "Wrong";
               speakText("Wrong", false);
             }
-            setTimeout(renderQ, 950);
+            activeTimer = setTimeout(renderQ, 950);
           };
         });
       }
@@ -1297,42 +1142,68 @@
     }
 
     function startMemoryTenGame(title, entries, replayFn, menuFn) {
-      let round = 0;
+      const targetTotal = 10;
+      let attempts = 0;
       let score = 0;
 
       function renderBoard() {
-        if (round >= 5) {
+        clearTimers();
+        if (attempts >= targetTotal) {
           showResultScreen(title, score, replayFn, menuFn);
           return;
         }
-        const pairItems = shuffle(entries).slice(0, 2);
-        const cards = shuffle([
-          { pairKey: pairItems[0].key, entry: pairItems[0] },
-          { pairKey: pairItems[0].key, entry: pairItems[0] },
-          { pairKey: pairItems[1].key, entry: pairItems[1] },
-          { pairKey: pairItems[1].key, entry: pairItems[1] }
-        ]);
+        const pairCount = Math.min(3, entries.length, targetTotal - attempts);
+        const picked = shuffle(entries).slice(0, pairCount);
+        const cards = [];
+        picked.forEach(function (item) {
+          cards.push({ pairKey: item.key, entry: item });
+          cards.push({ pairKey: item.key, entry: item });
+        });
+        const deck = shuffle(cards);
         let flipped = [];
-        let resolved = 0;
-        let locked = false;
+        let resolvedOnBoard = 0;
+        let locked = true;
+        let secsLeft = 5;
 
         appView.innerHTML =
           '<div class="panel">' +
             '<div id="memFb" class="feedback"></div>' +
-            '<div class="progress-pill">' + title + ' • Round ' + (round + 1) + ' / 5 • Marks: ' + score + ' / 10</div>' +
+            '<div id="memStatus" class="progress-pill">' + title + ' • Memorize: ' + secsLeft + 's • Marks: ' + score + ' / 10</div>' +
             '<div class="flip-grid">' +
-              cards.map(function (_, i) {
-                return '<button class="flip-card" data-ci="' + i + '">❓</button>';
+              deck.map(function (c, i) {
+                return '<button class="flip-card revealed" data-ci="' + i + '">' + c.entry.display + '</button>';
               }).join("") +
             '</div>' +
           '</div>';
+
         const fb = document.getElementById("memFb");
+        const statusEl = document.getElementById("memStatus");
+
+        activeTimer = setInterval(function () {
+          secsLeft--;
+          if (secsLeft > 0) {
+            if (statusEl) {
+              statusEl.textContent = title + " • Memorize: " + secsLeft + "s • Marks: " + score + " / 10";
+            }
+          } else {
+            clearInterval(activeTimer);
+            activeTimer = null;
+            document.querySelectorAll("[data-ci]").forEach(function (b) {
+              b.classList.remove("revealed");
+              b.textContent = "❓";
+            });
+            locked = false;
+            if (statusEl) {
+              statusEl.textContent = title + " • " + attempts + " / 10 • Marks: " + score + " / 10";
+            }
+          }
+        }, 1000);
 
         document.querySelectorAll("[data-ci]").forEach(function (btn) {
           btn.onclick = function () {
             if (locked || btn.classList.contains("revealed") || btn.classList.contains("done")) return;
             const ci = Number(btn.dataset.ci);
-            const card = cards[ci];
+            const card = deck[ci];
             btn.classList.add("revealed");
             btn.innerHTML = card.entry.display;
             speakText(card.entry.spoken, card.entry.isLetter);
@@ -1340,29 +1211,31 @@
 
             if (flipped.length === 2) {
               locked = true;
+              attempts++;
               const a = flipped[0];
               const b = flipped[1];
               if (a.card.pairKey === b.card.pairKey) {
                 a.btn.classList.add("done");
                 b.btn.classList.add("done");
-                resolved++;
+                resolvedOnBoard++;
                 score++;
                 addStar(1);
                 flipped = [];
                 locked = false;
+                if (statusEl) {
+                  statusEl.textContent = title + " • " + attempts + " / 10 • Marks: " + score + " / 10";
+                }
                 fb.className = "feedback win";
                 fb.textContent = "🌟 Masha'Allah!";
                 speakText("Masha Allah", false);
-                if (resolved === 2) {
-                  round++;
-                  setTimeout(renderBoard, 950);
+                if (resolvedOnBoard === pairCount || attempts >= targetTotal) {
+                  activeTimer = setTimeout(renderBoard, 950);
                 }
               } else {
                 fb.className = "feedback wrong";
                 fb.textContent = "Wrong";
                 speakText("Wrong", false);
-                round++;
-                setTimeout(renderBoard, 950);
+                activeTimer = setTimeout(renderBoard, 950);
               }
             }
           };
@@ -1404,7 +1277,7 @@
             '</div>' +
           '</div>';
         document.getElementById("spellHear").onclick = function () { speakText(target.spoken, target.isLetter); };
-        setTimeout(function () { speakText(target.spoken, target.isLetter); }, 200);
+        activeTimer = setTimeout(function () { speakText(target.spoken, target.isLetter); }, 200);
 
         const fb = document.getElementById("spellFb");
         document.querySelectorAll(".tile-btn").forEach(function (btn) {
@@ -1425,7 +1298,7 @@
                 fb.className = "feedback win";
                 fb.textContent = "🌟 Masha'Allah!";
                 speakText("Masha Allah", false);
-                setTimeout(renderRound, 950);
+                activeTimer = setTimeout(renderRound, 950);
               }
             } else {
               roundEnded = true;
@@ -1433,7 +1306,7 @@
               fb.className = "feedback wrong";
               fb.textContent = "Wrong";
               speakText("Wrong", false);
-              setTimeout(renderRound, 950);
+              activeTimer = setTimeout(renderRound, 950);
             }
           };
         });
@@ -1471,7 +1344,7 @@
         const fb = document.getElementById("vrFb");
         const heardEl = document.getElementById("vrHeard");
         document.getElementById("vrHear").onclick = function () { speakText(target.spoken, target.isLetter); };
-        setTimeout(function () { speakText(target.spoken, target.isLetter); }, 200);
+        activeTimer = setTimeout(function () { speakText(target.spoken, target.isLetter); }, 200);
 
         function passRound() {
           if (answered) return;
@@ -1482,7 +1355,7 @@
           fb.className = "feedback win";
           fb.textContent = "🌟 Masha'Allah!";
           speakText("Masha Allah", false);
-          setTimeout(renderRound, 950);
+          activeTimer = setTimeout(renderRound, 950);
         }
 
         function failRound() {
@@ -1492,7 +1365,7 @@
           fb.className = "feedback wrong";
           fb.textContent = "Wrong";
           speakText("Wrong", false);
-          setTimeout(renderRound, 950);
+          activeTimer = setTimeout(renderRound, 950);
         }
 
         document.getElementById("vrSelf").onclick = passRound;
