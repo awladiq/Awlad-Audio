@@ -96,12 +96,30 @@
       display: block;
     }
     .profile-info { flex: 1; min-width: 0; }
+    .greeting-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 6px;
+    }
     .greeting {
       font-size: 17px;
       font-weight: 800;
-      margin: 0 0 6px 0;
+      margin: 0;
       color: var(--text);
       word-wrap: break-word;
+    }
+    .edit-name-btn {
+      background: #e0f2fe;
+      color: var(--primary-dark);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 4px 8px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      flex-shrink: 0;
     }
     .badges {
       display: flex;
@@ -123,22 +141,24 @@
       border-color: #fdba74;
     }
     .section-title {
-      font-size: 14px;
-      font-weight: 800;
+      font-size: 16px;
+      font-weight: 900;
       color: var(--primary-dark);
-      margin: 16px 4px 8px;
+      margin: 16px 4px 6px;
       text-transform: uppercase;
-      letter-spacing: 0.5px;
+      letter-spacing: 0.6px;
     }
-    .menu-grid {
+    .sub-title {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--muted);
+      margin: 10px 4px 8px;
+      letter-spacing: 0.3px;
+    }
+    .menu-grid, .part-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       gap: 12px;
-    }
-    .part-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
     }
     .module-card {
       background: var(--card);
@@ -165,29 +185,7 @@
       color: #047857;
     }
     .module-emoji { font-size: 36px; display: block; margin-bottom: 6px; }
-    .module-title { font-size: 14px; font-weight: 800; color: var(--text); }
-    .module-sub { font-size: 11px; color: var(--muted); margin-top: 2px; font-weight: 600; }
-    .tabs {
-      display: flex;
-      gap: 6px;
-      margin-bottom: 14px;
-    }
-    .tab-btn {
-      flex: 1;
-      padding: 10px 6px;
-      border-radius: 12px;
-      border: 2px solid var(--border);
-      background: var(--card);
-      color: var(--primary-dark);
-      font-size: 13px;
-      font-weight: 800;
-      cursor: pointer;
-    }
-    .tab-btn.active {
-      background: var(--primary);
-      color: #ffffff;
-      border-color: var(--primary);
-    }
+    .module-title { font-size: 15px; font-weight: 800; color: var(--text); }
     .alpha-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -241,11 +239,11 @@
       width: 100%;
       max-width: 300px;
       height: 260px;
-      border: 2px dashed #7dd3fc;
+      border: none;
       border-radius: 16px;
       background: #f8fafc;
       touch-action: none;
-      margin: 10px auto;
+      margin: 8px auto;
       display: block;
     }
     .btn-row {
@@ -267,6 +265,7 @@
     }
     .action-btn.green { background: var(--accent); }
     .action-btn.slate { background: #475569; }
+    .action-btn.gold { background: var(--gold); color: #0f172a; }
     .quiz-options {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -290,7 +289,7 @@
     }
     .opt-btn:active { transform: translateY(2px); }
     .feedback {
-      margin-top: 14px;
+      margin: 0 0 12px;
       padding: 12px;
       border-radius: 14px;
       font-size: 18px;
@@ -327,17 +326,137 @@
     }
     .match-btn.selected { background: #bae6fd; border-color: var(--primary); }
     .match-btn.matched { background: #dcfce7; border-color: var(--accent); color: #166534; opacity: 0.7; }
+    .flip-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-top: 12px;
+    }
+    .flip-card {
+      height: 96px;
+      border-radius: 16px;
+      border: 2px solid var(--border);
+      background: #e0f2fe;
+      font-size: 28px;
+      font-weight: 900;
+      color: var(--primary-dark);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 3px 0 #bae6fd;
+    }
+    .flip-card.revealed {
+      background: #ffffff;
+      border-color: var(--primary);
+    }
+    .flip-card.done {
+      background: #dcfce7;
+      border-color: var(--accent);
+      color: #166534;
+    }
+    .spell-slots {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 14px 0;
+    }
+    .spell-slot {
+      min-width: 40px;
+      height: 46px;
+      border-radius: 10px;
+      border: 2px dashed #7dd3fc;
+      background: #f8fafc;
+      font-size: 24px;
+      font-weight: 900;
+      color: var(--primary-dark);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 8px;
+    }
+    .spell-slot.filled {
+      border-style: solid;
+      border-color: var(--accent);
+      background: #dcfce7;
+      color: #166534;
+    }
+    .tile-pool {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .tile-btn {
+      min-width: 46px;
+      height: 48px;
+      border-radius: 12px;
+      border: 2px solid var(--border);
+      background: #ffffff;
+      font-size: 22px;
+      font-weight: 900;
+      color: var(--text);
+      cursor: pointer;
+      box-shadow: 0 3px 0 #bae6fd;
+      padding: 0 10px;
+    }
+    .tile-btn:disabled { opacity: 0.35; }
+    .big-display {
+      font-size: 56px;
+      font-weight: 900;
+      color: var(--primary-dark);
+      margin: 10px 0;
+    }
     .progress-pill {
-      font-size: 13px;
+      font-size: 14px;
       font-weight: 800;
       color: var(--primary-dark);
-      margin-bottom: 10px;
+      margin-bottom: 12px;
+      text-align: center;
+    }
+    .name-modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      z-index: 50;
+    }
+    .name-modal.open { display: flex; }
+    .modal-card {
+      background: var(--card);
+      border: 2px solid var(--border);
+      border-radius: 20px;
+      padding: 20px;
+      width: 100%;
+      max-width: 360px;
+      text-align: center;
+      box-shadow: 0 12px 30px rgba(15, 23, 42, 0.25);
+    }
+    .modal-card h2 {
+      margin: 0 0 8px;
+      font-size: 19px;
+      color: var(--primary-dark);
+    }
+    .modal-card input {
+      width: 100%;
+      padding: 12px 14px;
+      font-size: 16px;
+      font-weight: 700;
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      margin: 10px 0 14px;
+      user-select: text;
     }
   </style>
 </head>
 <body>
   <header>
-    <button id="backBtn" class="back-btn" onclick="goHome()">⬅ Home</button>
+    <button id="backBtn" class="back-btn" onclick="handleBack()">⬅ Back</button>
     <h1>Learn English</h1>
   </header>
 
@@ -345,7 +464,10 @@
     <div class="profile-card">
       <div class="avatar-ring" id="avatarBox">🌟</div>
       <div class="profile-info">
-        <div class="greeting" id="greetingText">Asalamu Alaykum, Little Learner!</div>
+        <div class="greeting-row">
+          <div class="greeting" id="greetingText">Asalamu Alaykum!</div>
+          <button class="edit-name-btn" onclick="openNameModal()">Edit</button>
+        </div>
         <div class="badges">
           <span class="badge">⭐ Star Student</span>
           <span class="badge">⭐ Total Stars: <span id="starCount">0</span></span>
@@ -357,536 +479,393 @@
     <div id="appView"></div>
   </main>
 
+  <div id="nameModal" class="name-modal">
+    <div class="modal-card">
+      <h2>Enter Child's Name</h2>
+      <input id="childNameInput" type="text" placeholder="e.g. Amina" maxlength="30" />
+      <button class="action-btn green" style="width:100%;" onclick="saveChildName()">Save Name</button>
+    </div>
+  </div>
+
   <script>
-    // URL Personalization: ?name=Amina&img=https://...
+    const NAME_KEY = "awladiq_child_name_v1";
     const params = new URLSearchParams(window.location.search);
-    const childName = (params.get("name") || "").trim() || "Little Learner";
+    const urlName = (params.get("name") || "").trim();
     const childImg = (params.get("img") || "").trim();
-    document.getElementById("greetingText").textContent = `Asalamu Alaykum, ${childName}!`;
-    if (childImg) {
-      const box = document.getElementById("avatarBox");
-      const im = document.createElement("img");
-      im.src = childImg;
-      im.alt = childName;
-      im.onerror = () => { box.textContent = "🌟"; };
-      box.innerHTML = "";
-      box.appendChild(im);
+
+    if (urlName) {
+      localStorage.setItem(NAME_KEY, urlName);
     }
 
-    // Stars & Daily Streak (localStorage)
-    const STAR_KEY = "awladiq_stars_v1";
-    const STREAK_KEY = "awladiq_streak_v1";
-    const LAST_DAY_KEY = "awladiq_lastday_v1";
-
-    let totalStars = parseInt(localStorage.getItem(STAR_KEY) || "0", 10) || 0;
-    function addStar(n = 1) {
-      totalStars += n;
-      localStorage.setItem(STAR_KEY, String(totalStars));
-      document.getElementById("starCount").textContent = totalStars;
-    }
-    document.getElementById("starCount").textContent = totalStars;
-
-    (function updateStreak() {
-      const today = new Date().toISOString().slice(0, 10);
-      const last = localStorage.getItem(LAST_DAY_KEY);
-      let streak = parseInt(localStorage.getItem(STREAK_KEY) || "1", 10) || 1;
-      if (last && last !== today) {
-        const diffDays = Math.round((new Date(today) - new Date(last)) / 86400000);
-        streak = diffDays === 1 ? streak + 1 : 1;
-      }
-      localStorage.setItem(STREAK_KEY, String(streak));
-      localStorage.setItem(LAST_DAY_KEY, today);
-      document.getElementById("streakCount").textContent = streak;
-    })();
-
-    // Built-in Natural Android / Chrome Voice (Slow Toddler Speed, 100% Offline & Music-Free)
-    const LETTER_SPOKEN = {
-      A: "Eh", B: "Bee", C: "See", D: "Dee", E: "Eee", F: "Eff", G: "Jee",
-      H: "Aitch", I: "Eye", J: "Jay", K: "Kay", L: "Ell", M: "Em", N: "En",
-      O: "Oh", P: "Pee", Q: "Cue", R: "Are", S: "Ess", T: "Tee", U: "You",
-      V: "Vee", W: "Double you", X: "Ex", Y: "Why", Z: "Zee"
-    };
-
-    let preferredVoice = null;
-    function pickVoice() {
-      if (!("speechSynthesis" in window)) return;
-      const voices = window.speechSynthesis.getVoices() || [];
-      preferredVoice =
-        voices.find(v => /google us english/i.test(v.name)) ||
-        voices.find(v => v.lang === "en-US") ||
-        voices.find(v => /^en/i.test(v.lang)) ||
-        null;
-    }
-    if ("speechSynthesis" in window) {
-      pickVoice();
-      window.speechSynthesis.onvoiceschanged = pickVoice;
-    }
-
-    function speakText(text, isSingleLetter = false) {
-      if (!("speechSynthesis" in window)) return;
-      window.speechSynthesis.cancel();
-      const key = text.toUpperCase();
-      const spoken = isSingleLetter && LETTER_SPOKEN[key] ? LETTER_SPOKEN[key] : text;
-      const u = new SpeechSynthesisUtterance(spoken);
-      if (preferredVoice) u.voice = preferredVoice;
-      u.lang = "en-US";
-      u.rate = 0.78;
-      u.pitch = 1.05;
-      window.speechSynthesis.speak(u);
-    }
-
-    // 10 Separate Alphabet Parts: 5 Capital + 5 Small (Titled Part 1 - Part 5)
-    const ALPHABET_PARTS = [
-      { id: "cap1", caseType: "capital", title: "Part 1", letters: ["A", "B", "C", "D", "E"] },
-      { id: "cap2", caseType: "capital", title: "Part 2", letters: ["F", "G", "H", "I", "J"] },
-      { id: "cap3", caseType: "capital", title: "Part 3", letters: ["K", "L", "M", "N", "O"] },
-      { id: "cap4", caseType: "capital", title: "Part 4", letters: ["P", "Q", "R", "S", "T"] },
-      { id: "cap5", caseType: "capital", title: "Part 5", letters: ["U", "V", "W", "X", "Y", "Z"] },
-      { id: "sm1", caseType: "small", title: "Part 1", letters: ["a", "b", "c", "d", "e"] },
-      { id: "sm2", caseType: "small", title: "Part 2", letters: ["f", "g", "h", "i", "j"] },
-      { id: "sm3", caseType: "small", title: "Part 3", letters: ["k", "l", "m", "n", "o"] },
-      { id: "sm4", caseType: "small", title: "Part 4", letters: ["p", "q", "r", "s", "t"] },
-      { id: "sm5", caseType: "small", title: "Part 5", letters: ["u", "v", "w", "x", "y", "z"] }
-    ];
-
-    const MODULES = [
-      {
-        id: "animals",
-        title: "Animals",
-        emoji: "🦁",
-        items: [
-          { w: "Lion", e: "🦁" }, { w: "Camel", e: "🐪" }, { w: "Cat", e: "🐱" },
-          { w: "Sheep", e: "🐑" }, { w: "Elephant", e: "🐘" }, { w: "Cow", e: "🐮" },
-          { w: "Horse", e: "🐴" }, { w: "Rabbit", e: "🐰" }, { w: "Monkey", e: "🐵" },
-          { w: "Giraffe", e: "🦒" }, { w: "Zebra", e: "🦓" }, { w: "Tiger", e: "🐯" },
-          { w: "Bear", e: "🐻" }, { w: "Deer", e: "🦌" }, { w: "Fox", e: "🦊" }
-        ]
-      },
-      {
-        id: "colors",
-        title: "Colors",
-        emoji: "🎨",
-        isColor: true,
-        items: [
-          { w: "Red", e: "🔴", hex: "#ef4444" },
-          { w: "Blue", e: "🔵", hex: "#3b82f6" },
-          { w: "Green", e: "🟢", hex: "#22c55e" },
-          { w: "Yellow", e: "🟡", hex: "#eab308" },
-          { w: "Orange", e: "🟠", hex: "#f97316" }
-        ]
-      },
-      {
-        id: "body",
-        title: "Body Parts",
-        emoji: "👋",
-        items: [
-          { w: "Eyes", e: "👀" }, { w: "Nose", e: "👃" }, { w: "Mouth", e: "👄" },
-          { w: "Ears", e: "👂" }, { w: "Hair", e: "💇" }, { w: "Head", e: "🧑" },
-          { w: "Face", e: "😊" }, { w: "Hands", e: "👐" }, { w: "Fingers", e: "☝️" },
-          { w: "Arms", e: "💪" }, { w: "Shoulders", e: "🤷" }, { w: "Neck", e: "🧣" },
-          { w: "Chest", e: "👕" }, { w: "Stomach", e: "🫃" }, { w: "Legs", e: "🦵" },
-          { w: "Knees", e: "🧎" }, { w: "Feet", e: "🦶" }, { w: "Toes", e: "👣" },
-          { w: "Teeth", e: "🦷" }, { w: "Tongue", e: "👅" }
-        ]
-      },
-      {
-        id: "furniture",
-        title: "Furniture",
-        emoji: "🪑",
-        items: [
-          { w: "Chair", e: "🪑" }, { w: "Table", e: "🪵" }, { w: "Bed", e: "🛏️" },
-          { w: "Door", e: "🚪" }, { w: "Window", e: "🪟" }, { w: "Desk", e: "🖥️" },
-          { w: "Wardrobe", e: "🚪" }, { w: "Sofa", e: "🛋️" }, { w: "Cupboard", e: "🗄️" },
-          { w: "Shelf", e: "📚" }, { w: "Mirror", e: "🪞" }, { w: "Lamp", e: "💡" },
-          { w: "Carpet", e: "🧶" }, { w: "Curtain", e: "🪟" }, { w: "Clock", e: "⏰" },
-          { w: "Pillow", e: "🛌" }, { w: "Blanket", e: "🛏️" }, { w: "Drawer", e: "🗃️" },
-          { w: "Cabinet", e: "🗄️" }, { w: "Cushion", e: "🛋️" }
-        ]
-      },
-      {
-        id: "verbs",
-        title: "Action Verbs",
-        emoji: "🏃",
-        items: [
-          { w: "Run", e: "🏃" }, { w: "Walk", e: "🚶" }, { w: "Jump", e: "🤸" },
-          { w: "Sleep", e: "😴" }, { w: "Eat", e: "🍽️" }, { w: "Drink", e: "🥤" },
-          { w: "Read", e: "📖" }, { w: "Write", e: "✍️" }, { w: "Sit", e: "🪑" },
-          { w: "Stand", e: "🧍" }, { w: "Laugh", e: "😄" }, { w: "Cry", e: "😢" },
-          { w: "Wash", e: "🧼" }, { w: "Climb", e: "🧗" }, { w: "Fly", e: "🕊️" }
-        ]
-      },
-      {
-        id: "fruits",
-        title: "Fruits & Veggies",
-        emoji: "🍎",
-        items: [
-          { w: "Apple", e: "🍎" }, { w: "Banana", e: "🍌" }, { w: "Orange", e: "🍊" },
-          { w: "Grapes", e: "🍇" }, { w: "Strawberry", e: "🍓" }, { w: "Mango", e: "🥭" },
-          { w: "Watermelon", e: "🍉" }, { w: "Carrot", e: "🥕" }, { w: "Potato", e: "🥔" },
-          { w: "Tomato", e: "🍅" }, { w: "Onion", e: "🧅" }, { w: "Cucumber", e: "🥒" },
-          { w: "Corn", e: "🌽" }, { w: "Peas", e: "🫛" }, { w: "Broccoli", e: "🥦" }
-        ]
-      },
-      {
-        id: "vehicles",
-        title: "Vehicles & Shapes",
-        emoji: "🚗",
-        items: [
-          { w: "Car", e: "🚗" }, { w: "Bus", e: "🚌" }, { w: "Train", e: "🚆" },
-          { w: "Airplane", e: "✈️" }, { w: "Bicycle", e: "🚲" }, { w: "Motorcycle", e: "🏍️" },
-          { w: "Boat", e: "⛵" }, { w: "Rocket", e: "🚀" }, { w: "Circle", e: "⭕" },
-          { w: "Square", e: "🟦" }, { w: "Triangle", e: "🔺" }, { w: "Star", e: "⭐" },
-          { w: "Heart", e: "❤️" }, { w: "Rectangle", e: "▬" }, { w: "Oval", e: "🥚" }
-        ]
-      }
-    ];
-
-    const appView = document.getElementById("appView");
-    const backBtn = document.getElementById("backBtn");
-
-    function shuffle(arr) {
-      const copy = arr.slice();
-      for (let i = copy.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [copy[i], copy[j]] = [copy[j], copy[i]];
-      }
-      return copy;
+    function renderGreeting() {
+      const saved = (localStorage.getItem(NAME_KEY) || "").trim();
+      const displayName = saved || "Little Learner";
+      document.getElementById("greetingText").textContent = `Asalamu Alaykum, \({displayName}!`; }  function openNameModal() { const input = document.getElementById("childNameInput"); input.value = localStorage.getItem(NAME_KEY) \vert{}\vert{} ""; document.getElementById("nameModal").classList.add("open"); setTimeout(() => input.focus(), 80); }  function saveChildName() { const val = document.getElementById("childNameInput").value.trim(); if (val) { localStorage.setItem(NAME_KEY, val); } document.getElementById("nameModal").classList.remove("open"); renderGreeting(); }  renderGreeting(); if (!localStorage.getItem(NAME_KEY)) { openNameModal(); }  if (childImg) { const box = document.getElementById("avatarBox"); const im = document.createElement("img"); im.src = childImg; im.alt = localStorage.getItem(NAME_KEY) \vert{}\vert{} "Student"; im.onerror = () => { box.textContent = "🌟"; }; box.innerHTML = ""; box.appendChild(im); }  const STAR_KEY = "awladiq_stars_v1"; const STREAK_KEY = "awladiq_streak_v1"; const LAST_DAY_KEY = "awladiq_lastday_v1";  let totalStars = parseInt(localStorage.getItem(STAR_KEY) \vert{}\vert{} "0", 10) \vert{}\vert{} 0; function addStar(n = 1) { totalStars += n; localStorage.setItem(STAR_KEY, String(totalStars)); document.getElementById("starCount").textContent = totalStars; } document.getElementById("starCount").textContent = totalStars;  (function updateStreak() { const today = new Date().toISOString().slice(0, 10); const last = localStorage.getItem(LAST_DAY_KEY); let streak = parseInt(localStorage.getItem(STREAK_KEY) \vert{}\vert{} "1", 10) \vert{}\vert{} 1; if (last && last !== today) { const diffDays = Math.round((new Date(today) - new Date(last)) / 86400000); streak = diffDays === 1 ? streak + 1 : 1; } localStorage.setItem(STREAK_KEY, String(streak)); localStorage.setItem(LAST_DAY_KEY, today); document.getElementById("streakCount").textContent = streak; })();  const LETTER_SPOKEN = { A: "Eh", B: "Bee", C: "See", D: "Dee", E: "Eee", F: "Eff", G: "Jee", H: "Aitch", I: "Eye", J: "Jay", K: "Kay", L: "Ell", M: "Em", N: "En", O: "Oh", P: "Pee", Q: "Cue", R: "Are", S: "Ess", T: "Tee", U: "You", V: "Vee", W: "Double you", X: "Ex", Y: "Why", Z: "Zee" };  let preferredVoice = null; function pickVoice() { if (!("speechSynthesis" in window)) return; const voices = window.speechSynthesis.getVoices() \vert{}\vert{} []; preferredVoice = voices.find(v => /google us english/i.test(v.name)) \vert{}\vert{} voices.find(v => v.lang === "en-US") \vert{}\vert{} voices.find(v => /^en/i.test(v.lang)) \vert{}\vert{} null; } if ("speechSynthesis" in window) { pickVoice(); window.speechSynthesis.onvoiceschanged = pickVoice; }  function speakText(text, isSingleLetter = false) { if (!("speechSynthesis" in window)) return; window.speechSynthesis.cancel(); const key = String(text).toUpperCase(); const spoken = isSingleLetter && LETTER_SPOKEN[key] ? LETTER_SPOKEN[key] : String(text); const u = new SpeechSynthesisUtterance(spoken); if (preferredVoice) u.voice = preferredVoice; u.lang = "en-US"; u.rate = 0.78; u.pitch = 1.05; window.speechSynthesis.speak(u); }  const ALPHABET_PARTS = [ { id: "cap1", caseType: "capital", title: "Part 1", letters: ["A", "B", "C", "D", "E"] }, { id: "cap2", caseType: "capital", title: "Part 2", letters: ["F", "G", "H", "I", "J"] }, { id: "cap3", caseType: "capital", title: "Part 3", letters: ["K", "L", "M", "N", "O"] }, { id: "cap4", caseType: "capital", title: "Part 4", letters: ["P", "Q", "R", "S", "T"] }, { id: "cap5", caseType: "capital", title: "Part 5", letters: ["U", "V", "W", "X", "Y", "Z"] }, { id: "sm1", caseType: "small", title: "Part 1", letters: ["a", "b", "c", "d", "e"] }, { id: "sm2", caseType: "small", title: "Part 2", letters: ["f", "g", "h", "i", "j"] }, { id: "sm3", caseType: "small", title: "Part 3", letters: ["k", "l", "m", "n", "o"] }, { id: "sm4", caseType: "small", title: "Part 4", letters: ["p", "q", "r", "s", "t"] }, { id: "sm5", caseType: "small", title: "Part 5", letters: ["u", "v", "w", "x", "y", "z"] } ];  // Normalized stroke paths [0..1] for dashed lines & directional arrows const TRACE_PATHS = { A: [[[0.5,0.14],[0.24,0.86]],[[0.5,0.14],[0.76,0.86]],[[0.33,0.6],[0.67,0.6]]], B: [[[0.28,0.14],[0.28,0.86]],[[0.28,0.14],[0.66,0.22],[0.66,0.44],[0.28,0.5]],[[0.28,0.5],[0.7,0.58],[0.7,0.8],[0.28,0.86]]], C: [[[0.74,0.26],[0.52,0.14],[0.28,0.32],[0.28,0.68],[0.52,0.86],[0.74,0.74]]], D: [[[0.28,0.14],[0.28,0.86]],[[0.28,0.14],[0.68,0.28],[0.72,0.5],[0.68,0.72],[0.28,0.86]]], E: [[[0.28,0.14],[0.28,0.86]],[[0.28,0.14],[0.72,0.14]],[[0.28,0.5],[0.64,0.5]],[[0.28,0.86],[0.72,0.86]]], F: [[[0.28,0.14],[0.28,0.86]],[[0.28,0.14],[0.72,0.14]],[[0.28,0.5],[0.64,0.5]]], G: [[[0.74,0.26],[0.5,0.14],[0.26,0.34],[0.26,0.68],[0.52,0.86],[0.74,0.74],[0.74,0.52],[0.52,0.52]]], H: [[[0.28,0.14],[0.28,0.86]],[[0.72,0.14],[0.72,0.86]],[[0.28,0.5],[0.72,0.5]]], I: [[[0.34,0.14],[0.66,0.14]],[[0.5,0.14],[0.5,0.86]],[[0.34,0.86],[0.66,0.86]]], J: [[[0.34,0.14],[0.7,0.14]],[[0.62,0.14],[0.62,0.7],[0.48,0.86],[0.3,0.78]]], K: [[[0.28,0.14],[0.28,0.86]],[[0.72,0.16],[0.28,0.52]],[[0.4,0.44],[0.74,0.86]]], L: [[[0.3,0.14],[0.3,0.86]],[[0.3,0.86],[0.72,0.86]]], M: [[[0.22,0.86],[0.22,0.14]],[[0.22,0.14],[0.5,0.58]],[[0.5,0.58],[0.78,0.14]],[[0.78,0.14],[0.78,0.86]]], N: [[[0.26,0.86],[0.26,0.14]],[[0.26,0.14],[0.74,0.86]],[[0.74,0.86],[0.74,0.14]]], O: [[[0.5,0.14],[0.24,0.34],[0.24,0.66],[0.5,0.86],[0.76,0.66],[0.76,0.34],[0.5,0.14]]], P: [[[0.28,0.14],[0.28,0.86]],[[0.28,0.14],[0.7,0.22],[0.7,0.46],[0.28,0.52]]], Q: [[[0.5,0.14],[0.24,0.34],[0.24,0.66],[0.5,0.86],[0.76,0.66],[0.76,0.34],[0.5,0.14]],[[0.56,0.66],[0.78,0.88]]], R: [[[0.28,0.14],[0.28,0.86]],[[0.28,0.14],[0.68,0.22],[0.68,0.46],[0.28,0.5]],[[0.44,0.5],[0.72,0.86]]], S: [[[0.72,0.24],[0.5,0.14],[0.28,0.26],[0.34,0.46],[0.68,0.56],[0.72,0.74],[0.5,0.86],[0.26,0.76]]], T: [[[0.22,0.14],[0.78,0.14]],[[0.5,0.14],[0.5,0.86]]], U: [[[0.26,0.14],[0.26,0.64],[0.5,0.86],[0.74,0.64],[0.74,0.14]]], V: [[[0.24,0.14],[0.5,0.86]],[[0.5,0.86],[0.76,0.14]]], W: [[[0.18,0.14],[0.34,0.86]],[[0.34,0.86],[0.5,0.42]],[[0.5,0.42],[0.66,0.86]],[[0.66,0.86],[0.82,0.14]]], X: [[[0.26,0.14],[0.74,0.86]],[[0.74,0.14],[0.26,0.86]]], Y: [[[0.24,0.14],[0.5,0.5]],[[0.76,0.14],[0.5,0.5]],[[0.5,0.5],[0.5,0.86]]], Z: [[[0.26,0.14],[0.74,0.14]],[[0.74,0.14],[0.26,0.86]],[[0.26,0.86],[0.74,0.86]]], a: [[[0.66,0.46],[0.46,0.38],[0.28,0.52],[0.28,0.76],[0.48,0.84],[0.66,0.7]],[[0.66,0.38],[0.66,0.84]]], b: [[[0.3,0.14],[0.3,0.84]],[[0.3,0.48],[0.54,0.38],[0.72,0.54],[0.72,0.74],[0.52,0.84],[0.3,0.74]]], c: [[[0.7,0.48],[0.5,0.38],[0.3,0.52],[0.3,0.72],[0.5,0.84],[0.7,0.74]]], d: [[[0.68,0.14],[0.68,0.84]],[[0.68,0.48],[0.46,0.38],[0.28,0.54],[0.28,0.74],[0.48,0.84],[0.68,0.74]]], e: [[[0.28,0.62],[0.72,0.62],[0.66,0.42],[0.48,0.38],[0.28,0.54],[0.28,0.74],[0.5,0.84],[0.7,0.76]]], f: [[[0.66,0.22],[0.52,0.14],[0.44,0.28],[0.44,0.86]],[[0.3,0.42],[0.64,0.42]]], g: [[[0.68,0.46],[0.46,0.38],[0.28,0.52],[0.28,0.72],[0.48,0.8],[0.68,0.68]],[[0.68,0.38],[0.68,0.84],[0.5,0.92],[0.32,0.88]]], h: [[[0.3,0.14],[0.3,0.84]],[[0.3,0.52],[0.52,0.38],[0.7,0.52],[0.7,0.84]]], i: [[[0.5,0.4],[0.5,0.84]],[[0.5,0.22],[0.5,0.27]]], j: [[[0.56,0.4],[0.56,0.82],[0.42,0.92],[0.3,0.86]],[[0.56,0.22],[0.56,0.27]]], k: [[[0.32,0.14],[0.32,0.84]],[[0.68,0.42],[0.32,0.64]],[[0.44,0.58],[0.7,0.84]]], l: [[[0.5,0.14],[0.5,0.84]]], m: [[[0.2,0.4],[0.2,0.84]],[[0.2,0.5],[0.35,0.38],[0.5,0.5],[0.5,0.84]],[[0.5,0.5],[0.65,0.38],[0.8,0.5],[0.8,0.84]]], n: [[[0.3,0.4],[0.3,0.84]],[[0.3,0.52],[0.52,0.38],[0.7,0.52],[0.7,0.84]]], o: [[[0.5,0.38],[0.28,0.52],[0.28,0.72],[0.5,0.84],[0.72,0.72],[0.72,0.52],[0.5,0.38]]], p: [[[0.3,0.38],[0.3,0.92]],[[0.3,0.46],[0.54,0.38],[0.72,0.52],[0.72,0.7],[0.52,0.8],[0.3,0.7]]], q: [[[0.68,0.38],[0.68,0.92]],[[0.68,0.46],[0.46,0.38],[0.28,0.52],[0.28,0.7],[0.48,0.8],[0.68,0.7]]], r: [[[0.34,0.4],[0.34,0.84]],[[0.34,0.52],[0.52,0.38],[0.68,0.44]]], s: [[[0.68,0.44],[0.48,0.38],[0.3,0.46],[0.36,0.6],[0.66,0.66],[0.68,0.78],[0.48,0.84],[0.28,0.78]]], t: [[[0.48,0.18],[0.48,0.76],[0.62,0.84]],[[0.32,0.42],[0.66,0.42]]], u: [[[0.3,0.4],[0.3,0.7],[0.5,0.84],[0.7,0.7]],[[0.7,0.4],[0.7,0.84]]], v: [[[0.28,0.4],[0.5,0.84]],[[0.5,0.84],[0.72,0.4]]], w: [[[0.2,0.4],[0.35,0.84]],[[0.35,0.84],[0.5,0.54]],[[0.5,0.54],[0.65,0.84]],[[0.65,0.84],[0.8,0.4]]], x: [[[0.28,0.4],[0.72,0.84]],[[0.72,0.4],[0.28,0.84]]], y: [[[0.3,0.4],[0.5,0.76]],[[0.72,0.4],[0.44,0.92]]], z: [[[0.28,0.4],[0.72,0.4]],[[0.72,0.4],[0.28,0.84]],[[0.28,0.84],[0.72,0.84]]] };  const MODULES = [ { id: "animals", title: "Animals", emoji: "🦁", items: [ { w: "Lion", e: "🦁" }, { w: "Camel", e: "🐪" }, { w: "Cat", e: "🐱" }, { w: "Sheep", e: "🐑" }, { w: "Elephant", e: "🐘" }, { w: "Cow", e: "🐮" }, { w: "Horse", e: "🐴" }, { w: "Rabbit", e: "🐰" }, { w: "Monkey", e: "🐵" }, { w: "Giraffe", e: "🦒" }, { w: "Zebra", e: "🦓" }, { w: "Tiger", e: "🐯" }, { w: "Bear", e: "🐻" }, { w: "Deer", e: "🦌" }, { w: "Fox", e: "🦊" } ] }, { id: "colors", title: "Colors", emoji: "🎨", isColor: true, items: [ { w: "Red", e: "🔴", hex: "#ef4444" }, { w: "Blue", e: "🔵", hex: "#3b82f6" }, { w: "Green", e: "🟢", hex: "#22c55e" }, { w: "Yellow", e: "🟡", hex: "#eab308" }, { w: "Orange", e: "🟠", hex: "#f97316" } ] }, { id: "body", title: "Body Parts", emoji: "👋", items: [ { w: "Eyes", e: "👀" }, { w: "Nose", e: "👃" }, { w: "Mouth", e: "👄" }, { w: "Ear", e: "👂" }, { w: "Hair", e: "💇" }, { w: "Head", e: "🧑" }, { w: "Face", e: "😊" }, { w: "Hands", e: "👐" }, { w: "Finger", e: "☝️" }, { w: "Arm", e: "💪" }, { w: "Shoulders", e: "🤷" }, { w: "Neck", e: "🧣" }, { w: "Chest", e: "👕" }, { w: "Stomach", e: "🫃" }, { w: "Leg", e: "🦵" }, { w: "Knee", e: "🧎" }, { w: "Foot", e: "🦶" }, { w: "Toes", e: "🦶" }, { w: "Tooth", e: "🦷" }, { w: "Tongue", e: "👅" } ] }, { id: "furniture", title: "Furniture", emoji: "🪑", items: [ { w: "Chair", e: "🪑" }, { w: "Table", e: "🪵" }, { w: "Bed", e: "🛏️" }, { w: "Door", e: "🚪" }, { w: "Window", e: "🪟" }, { w: "Desk", e: "🖥️" }, { w: "Wardrobe", e: "🚪" }, { w: "Sofa", e: "🛋️" }, { w: "Cupboard", e: "🗄️" }, { w: "Shelf", e: "📚" }, { w: "Mirror", e: "🪞" }, { w: "Lamp", e: "💡" }, { w: "Carpet", e: "🧶" }, { w: "Curtain", e: "🪟" }, { w: "Clock", e: "⏰" }, { w: "Pillow", e: "🛌" }, { w: "Blanket", e: "🛏️" }, { w: "Drawer", e: "🗃️" }, { w: "Cabinet", e: "🗄️" }, { w: "Cushion", e: "🛋️" } ] }, { id: "verbs", title: "Action Verbs", emoji: "🏃", items: [ { w: "Run", e: "🏃" }, { w: "Walk", e: "🚶" }, { w: "Jump", e: "🤸" }, { w: "Sleep", e: "😴" }, { w: "Eat", e: "🍽️" }, { w: "Drink", e: "🥤" }, { w: "Read", e: "📖" }, { w: "Write", e: "✍️" }, { w: "Sit", e: "🪑" }, { w: "Stand", e: "🧍" }, { w: "Laugh", e: "😄" }, { w: "Cry", e: "😢" }, { w: "Wash", e: "🧼" }, { w: "Climb", e: "🧗" }, { w: "Fly", e: "🕊️" } ] }, { id: "fruits", title: "Fruits & Veggies", emoji: "🍎", items: [ { w: "Apple", e: "🍎" }, { w: "Banana", e: "🍌" }, { w: "Orange", e: "🍊" }, { w: "Grapes", e: "🍇" }, { w: "Strawberry", e: "🍓" }, { w: "Mango", e: "🥭" }, { w: "Watermelon", e: "🍉" }, { w: "Carrot", e: "🥕" }, { w: "Potato", e: "🥔" }, { w: "Tomato", e: "🍅" }, { w: "Onion", e: "🧅" }, { w: "Cucumber", e: "🥒" }, { w: "Corn", e: "🌽" }, { w: "Peas", e: "🫛" }, { w: "Broccoli", e: "🥦" } ] }, { id: "vehicles", title: "Vehicles & Shapes", emoji: "🚗", items: [ { w: "Car", e: "🚗" }, { w: "Bus", e: "🚌" }, { w: "Train", e: "🚆" }, { w: "Airplane", e: "✈️" }, { w: "Bicycle", e: "🚲" }, { w: "Motorcycle", e: "🏍️" }, { w: "Boat", e: "⛵" }, { w: "Rocket", e: "🚀" }, { w: "Circle", e: "⭕" }, { w: "Square", e: "🟦" }, { w: "Triangle", e: "🔺" }, { w: "Star", e: "⭐" }, { w: "Heart", e: "❤️" }, { w: "Rectangle", e: "▬" }, { w: "Oval", e: "🥚" } ] } ];  const appView = document.getElementById("appView"); const backBtn = document.getElementById("backBtn"); let backAction = null; let activeRec = null;  function stopRecognition() { if (activeRec) { try { activeRec.abort(); } catch (e) {} activeRec = null; } }  function setBack(label, fn) { backAction = fn; if (fn) { backBtn.textContent = label; backBtn.classList.add("visible"); } else { backBtn.classList.remove("visible"); } }  function handleBack() { stopRecognition(); if (backAction) backAction(); }  function shuffle(arr) { const copy = arr.slice(); for (let i = copy.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [copy[i], copy[j]] = [copy[j], copy[i]]; } return copy; }  function buildTenRoundQueue(items) { const pool = []; while (pool.length < 10) { pool.push(...shuffle(items)); } return pool.slice(0, 10); }  function showResultScreen(title, score, replayFn, menuFn) { stopRecognition(); const perfect = score === 10; const headline = perfect ? "🌟 Masha'Allah! 10 / 10!" : `Marks: \){score} / 10`;
+      const tip = perfect
+        ? "Perfect score!"
+        : "Play again to reach 10 / 10!";
+      appView.innerHTML = `
+        <div class="panel">
+          <div class="progress-pill">\${title}</div>
+          <h2 style="margin:6px 0;">\${headline}</h2>
+          <p style="font-size:15px;font-weight:700;color:#475569;">\${tip}</p>
+          <div class="btn-row">
+            <button class="action-btn green" onclick="replayCurrentGame()">Play Again</button>
+            <button class="action-btn slate" onclick="returnCurrentMenu()">Back to Options</button>
+          </div>
+        </div>
+      `;
+      window.replayCurrentGame = replayFn;
+      window.returnCurrentMenu = menuFn;
+      speakText(perfect ? "Masha Allah" : "Wrong");
     }
 
     function goHome() {
-      backBtn.classList.remove("visible");
+      stopRecognition();
+      setBack("", null);
       const capParts = ALPHABET_PARTS.filter(p => p.caseType === "capital");
       const smParts = ALPHABET_PARTS.filter(p => p.caseType === "small");
 
       appView.innerHTML = `
-        <div class="section-title">Capital Letters</div>
+        <div class="section-title">Alphabet</div>
+        <div class="sub-title">Capital Letters</div>
         <div class="part-grid">
-          ${capParts.map(p => `
-            <div class="module-card" onclick="openAlphabetPart('${p.id}', 'learn')">
+          \${capParts.map(p => `
+            <div class="module-card" onclick="openAlphabetMenu('${p.id}')">
               <div class="part-heading">${p.title}</div>
-              <div class="module-sub">Learn • Trace • Match • Listen</div>
             </div>
           `).join("")}
         </div>
 
-        <div class="section-title">Small Letters</div>
+        <div class="sub-title">Small Letters</div>
         <div class="part-grid">
-          ${smParts.map(p => `
-            <div class="module-card small-card" onclick="openAlphabetPart('${p.id}', 'learn')">
+          \${smParts.map(p => `
+            <div class="module-card small-card" onclick="openAlphabetMenu('${p.id}')">
               <div class="part-heading">${p.title}</div>
-              <div class="module-sub">Learn • Trace • Match • Listen</div>
             </div>
           `).join("")}
         </div>
 
-        <div class="section-title">Vocabulary Modules</div>
+        <div class="section-title">Vocabulary</div>
         <div class="menu-grid">
-          ${MODULES.map(m => `
-            <div class="module-card" onclick="openModule('${m.id}', 'learn')">
+          \${MODULES.map(m => `
+            <div class="module-card" onclick="openModuleMenu('${m.id}')">
               <span class="module-emoji">${m.emoji}</span>
               <div class="module-title">${m.title}</div>
-              <div class="module-sub">${m.items.length} words + Test</div>
             </div>
           `).join("")}
         </div>
       `;
     }
 
-    // Scoped Alphabet Part Views (Learn, Trace, Match, Listen)
-    let activePartId = "cap1";
-    let traceIdx = 0;
-
-    function openAlphabetPart(partId, mode, resetTrace = true) {
-      backBtn.classList.add("visible");
-      if (partId !== activePartId || resetTrace) {
-        traceIdx = 0;
-      }
-      activePartId = partId;
+    function openAlphabetMenu(partId) {
+      stopRecognition();
       const part = ALPHABET_PARTS.find(p => p.id === partId);
       if (!part) return;
-
       const caseLabel = part.caseType === "capital" ? "Capital Letters" : "Small Letters";
-      const tabs = `
-        <div class="progress-pill" style="text-align:center;">${caseLabel} — ${part.title}</div>
-        <div class="tabs">
-          <button class="tab-btn ${mode === 'learn' ? 'active' : ''}" onclick="openAlphabetPart('${part.id}', 'learn')">Learn</button>
-          <button class="tab-btn ${mode === 'trace' ? 'active' : ''}" onclick="openAlphabetPart('${part.id}', 'trace')">Trace</button>
-          <button class="tab-btn ${mode === 'match' ? 'active' : ''}" onclick="openAlphabetPart('${part.id}', 'match')">Match</button>
-          <button class="tab-btn ${mode === 'listen' ? 'active' : ''}" onclick="openAlphabetPart('${part.id}', 'listen')">Listen</button>
+      setBack("⬅ Home", goHome);
+
+      appView.innerHTML = `
+        <div class="progress-pill">Alphabet • caseLabel — {part.title}</div>
+        <div class="menu-grid">
+          <div class="module-card" onclick="openAlphabetPart('\${part.id}', 'learn')">
+            <span class="module-emoji">📚</span>
+            <div class="module-title">Learn</div>
+          </div>
+          <div class="module-card" onclick="openAlphabetPart('\${part.id}', 'trace')">
+            <span class="module-emoji">✏️</span>
+            <div class="module-title">Trace</div>
+          </div>
+          <div class="module-card" onclick="openAlphabetPart('\${part.id}', 'match')">
+            <span class="module-emoji">🧩</span>
+            <div class="module-title">Match</div>
+          </div>
+          <div class="module-card" onclick="openAlphabetPart('\${part.id}', 'listen')">
+            <span class="module-emoji">🔊</span>
+            <div class="module-title">Listen</div>
+          </div>
+          <div class="module-card" onclick="openAlphabetPart('\${part.id}', 'memory')">
+            <span class="module-emoji">🃏</span>
+            <div class="module-title">Memory Flip</div>
+          </div>
+          <div class="module-card" onclick="openAlphabetPart('\${part.id}', 'spell')">
+            <span class="module-emoji">🔤</span>
+            <div class="module-title">Spell It</div>
+          </div>
+          <div class="module-card" onclick="openAlphabetPart('\${part.id}', 'voice')">
+            <span class="module-emoji">🎤</span>
+            <div class="module-title">Voice Repeat</div>
+          </div>
         </div>
       `;
+    }
+
+    function partToEntry(ch) {
+      return {
+        key: ch,
+        label: ch,
+        display: ch,
+        spoken: ch,
+        isLetter: true
+      };
+    }
+
+    function vocabToEntry(mod, it) {
+      return {
+        key: it.w,
+        label: it.w,
+        display: mod.isColor
+          ? `<div class="color-swatch" style="background:\${it.hex};margin:0 auto;"></div>`
+          : `<span style="font-size:44px;">\({it.e}</span>`, spoken: it.w, isLetter: false }; }  let activePartId = "cap1";  function openAlphabetPart(partId, mode) { stopRecognition(); activePartId = partId; const part = ALPHABET_PARTS.find(p => p.id === partId); if (!part) return; const caseLabel = part.caseType === "capital" ? "Capital Letters" : "Small Letters"; const title = `\){caseLabel} — \({part.title}`; const entries = part.letters.map(partToEntry); setBack(`⬅ \){part.title}`, () => openAlphabetMenu(part.id));
 
       if (mode === "learn") {
-        appView.innerHTML = tabs + `
+        appView.innerHTML = `<div class="progress-pill">\${title} • Learn</div>
           <div class="alpha-grid">
-            ${part.letters.map(ch => `
+            \${part.letters.map(ch => `
               <button class="letter-btn" onclick="speakText('${ch}', true)">${ch}</button>
             `).join("")}
           </div>
         `;
       } else if (mode === "trace") {
-        const len = part.letters.length;
-        const ch = part.letters[traceIdx % len];
-        appView.innerHTML = tabs + `
-          <div class="panel">
-            <div class="progress-pill">Trace Letter (${(traceIdx % len) + 1} / ${len})</div>
-            <canvas id="traceCanvas" width="300" height="260"></canvas>
-            <div class="btn-row">
-              <button class="action-btn slate" onclick="traceIdx=(traceIdx+${len - 1})%${len}; openAlphabetPart('${part.id}', 'trace', false)">⬅ Prev</button>
-              <button class="action-btn" onclick="speakText('${ch}', true)">🔊 Hear</button>
-              <button class="action-btn slate" onclick="drawGuide('${ch}')">Clear</button>
-              <button class="action-btn green" onclick="addStar(1); speakText('Masha Allah'); traceIdx=(traceIdx+1)%${len}; openAlphabetPart('${part.id}', 'trace', false)">Next ➔</button>
-            </div>
-          </div>
-        `;
-        setupCanvas(ch);
-      } else if (mode === "match") {
-        renderPartMatchGame(part, tabs);
+        startTraceTenGame(
+          `\({title} • Trace`, part.letters, () => openAlphabetPart(part.id, "trace"), () => openAlphabetMenu(part.id) ); } else if (mode === "match") { startMatchTenGame( `\){title} • Match`,
+          entries,
+          () => openAlphabetPart(part.id, "match"),
+          () => openAlphabetMenu(part.id)
+        );
       } else if (mode === "listen") {
-        renderPartListenGame(part, tabs);
+        startListenTenGame(
+          `\({title} • Listen`, entries, true, () => openAlphabetPart(part.id, "listen"), () => openAlphabetMenu(part.id) ); } else if (mode === "memory") { startMemoryTenGame( `\){title} • Memory Flip`,
+          entries,
+          () => openAlphabetPart(part.id, "memory"),
+          () => openAlphabetMenu(part.id)
+        );
+      } else if (mode === "spell") {
+        startSpellTenGame(
+          `\${title} • Spell It`,
+          entries,
+          () => openAlphabetPart(part.id, "spell"),
+          () => openAlphabetMenu(part.id)
+        );
+      } else if (mode === "voice") {
+        startVoiceTenGame(
+          `\${title} • Voice Repeat`,
+          entries,
+          () => openAlphabetPart(part.id, "voice"),
+          () => openAlphabetMenu(part.id)
+        );
       }
     }
 
-    function drawGuide(ch) {
-      const c = document.getElementById("traceCanvas");
-      if (!c) return;
-      const ctx = c.getContext("2d");
-      ctx.clearRect(0, 0, c.width, c.height);
-      ctx.fillStyle = "#cbd5e1";
-      ctx.font = "900 175px system-ui, sans-serif";
-      ctx.textAlign = "center";
-      ctx.textBaseline = "middle";
-      ctx.fillText(ch, c.width / 2, c.height / 2 + 8);
-    }
+    // Guided Trace Game with dashed lines, numbered directional arrows & path check (10 rounds)
+    function startTraceTenGame(title, letters, replayFn, menuFn) {
+      const queue = buildTenRoundQueue(letters);
+      let idx = 0;
+      let score = 0;
 
-    function setupCanvas(ch) {
-      drawGuide(ch);
-      speakText(ch, true);
-      const c = document.getElementById("traceCanvas");
-      const ctx = c.getContext("2d");
-      let drawing = false;
-      const getPos = (e) => {
-        const r = c.getBoundingClientRect();
-        const pt = e.touches ? e.touches[0] : e;
-        return {
-          x: (pt.clientX - r.left) * (c.width / r.width),
-          y: (pt.clientY - r.top) * (c.height / r.height)
-        };
-      };
-      const start = (e) => {
-        e.preventDefault();
-        drawing = true;
-        const p = getPos(e);
-        ctx.strokeStyle = "#0284c7";
-        ctx.lineWidth = 14;
-        ctx.lineCap = "round";
-        ctx.lineJoin = "round";
+      function sampleStrokePoints(ch, w, h) {
+        const raw = TRACE_PATHS[ch] || [[[0.5, 0.16], [0.5, 0.84]]];
+        const strokes = raw.map(st => st.map(([x, y]) => [x * w, y * h]));
+        const guidePts = [];
+        strokes.forEach(st => {
+          for (let i = 0; i < st.length - 1; i++) {
+            const [x1, y1] = st[i];
+            const [x2, y2] = st[i + 1];
+            const dist = Math.hypot(x2 - x1, y2 - y1);
+            const steps = Math.max(4, Math.ceil(dist / 8));
+            for (let s = 0; s <= steps; s++) {
+              const t = s / steps;
+              guidePts.push([x1 + (x2 - x1) * t, y1 + (y2 - y1) * t]);
+            }
+          }
+        });
+        return { strokes, guidePts };
+      }
+
+      function drawArrowHead(ctx, x1, y1, x2, y2) {
+        const ang = Math.atan2(y2 - y1, x2 - x1);
+        const len = 11;
+        ctx.save();
+        ctx.fillStyle = "#0284c7";
         ctx.beginPath();
-        ctx.moveTo(p.x, p.y);
-      };
-      const move = (e) => {
-        if (!drawing) return;
-        e.preventDefault();
-        const p = getPos(e);
-        ctx.lineTo(p.x, p.y);
-        ctx.stroke();
-      };
-      const end = () => { drawing = false; };
-      c.addEventListener("pointerdown", start);
-      c.addEventListener("pointermove", move);
-      window.addEventListener("pointerup", end, { once: false });
-    }
+        ctx.moveTo(x2, y2);
+        ctx.lineTo(x2 - len * Math.cos(ang - 0.5), y2 - len * Math.sin(ang - 0.5));
+        ctx.lineTo(x2 - len * Math.cos(ang + 0.5), y2 - len * Math.sin(ang + 0.5));
+        ctx.closePath();
+        ctx.fill();
+        ctx.restore();
+      }
 
-    function renderPartMatchGame(part, tabs) {
-      const leftSet = shuffle(part.letters).slice(0, 4);
-      const rightSet = shuffle(leftSet);
-      let selectedLeft = null;
-      let matchedCount = 0;
-
-      appView.innerHTML = tabs + `
-        <div class="panel">
-          <div class="progress-pill">Match the Same Letters</div>
-          <div class="match-cols">
-            <div class="match-col">
-              ${leftSet.map(ch => `<button class="match-btn" data-left="${ch}">${ch}</button>`).join("")}
-            </div>
-            <div class="match-col">
-              ${rightSet.map(ch => `<button class="match-btn" data-right="${ch}">${ch}</button>`).join("")}
+      function renderTraceRound() {
+        if (idx >= 10) {
+          showResultScreen(title, score, replayFn, menuFn);
+          return;
+        }
+        const ch = queue[idx];
+        appView.innerHTML = `
+          <div class="panel">
+            <div id="traceFb" class="feedback"></div>
+            <div class="progress-pill">\${title} • idx + 1 / 10 • Marks: {score} / 10</div>
+            <canvas id="traceCanvas" width="300" height="260"></canvas>
+            <div class="btn-row">
+              <button id="traceHear" class="action-btn">🔊 Hear</button>
+              <button id="traceClear" class="action-btn slate">Clear</button>
+              <button id="traceCheck" class="action-btn green">Check</button>
             </div>
           </div>
-          <div id="matchFb" class="feedback"></div>
-          <div class="btn-row">
-            <button class="action-btn" onclick="openAlphabetPart('${part.id}', 'match', false)">Shuffle</button>
-          </div>
-        </div>
-      `;
+        `;
 
-      const fb = document.getElementById("matchFb");
-      document.querySelectorAll("[data-left]").forEach(btn => {
-        btn.onclick = () => {
-          if (btn.classList.contains("matched")) return;
-          document.querySelectorAll("[data-left]").forEach(b => b.classList.remove("selected"));
-          btn.classList.add("selected");
-          selectedLeft = btn;
-          speakText(btn.dataset.left, true);
+        const c = document.getElementById("traceCanvas");
+        const ctx = c.getContext("2d");
+        const fb = document.getElementById("traceFb");
+        const { strokes, guidePts } = sampleStrokePoints(ch, c.width, c.height);
+        let userPts = [];
+        let drawing = false;
+        let roundDone = false;
+
+        function drawGuideLayer() {
+          ctx.clearRect(0, 0, c.width, c.height);
+          // Soft silhouette underneath
+          ctx.fillStyle = "#e2e8f0";
+          ctx.font = "900 178px system-ui, sans-serif";
+          ctx.textAlign = "center";
+          ctx.textBaseline = "middle";
+          ctx.fillText(ch, c.width / 2, c.height / 2 + 8);
+
+          // Dashed centerlines + numbered start dots + arrows
+          strokes.forEach((st, sIdx) => {
+            ctx.save();
+            ctx.strokeStyle = "#0284c7";
+            ctx.lineWidth = 3;
+            ctx.setLineDash([7, 6]);
+            ctx.beginPath();
+            st.forEach(([x, y], pi) => (pi === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y)));
+            ctx.stroke();
+            ctx.restore();
+
+            if (st.length >= 2) {
+              const [sx, sy] = st[0];
+              const [nx, ny] = st[1];
+              const ax = sx + (nx - sx) * 0.55;
+              const ay = sy + (ny - sy) * 0.55;
+              drawArrowHead(ctx, sx, sy, ax, ay);
+
+              ctx.save();
+              ctx.fillStyle = "#0284c7";
+              ctx.beginPath();
+              ctx.arc(sx, sy, 10, 0, Math.PI * 2);
+              ctx.fill();
+              ctx.fillStyle = "#ffffff";
+              ctx.font = "800 11px system-ui, sans-serif";
+              ctx.textAlign = "center";
+              ctx.textBaseline = "middle";
+              ctx.fillText(String(sIdx + 1), sx, sy + 0.5);
+              ctx.restore();
+            }
+          });
+        }
+
+        drawGuideLayer();
+        speakText(ch, true);
+
+        const getPos = (e) => {
+          const r = c.getBoundingClientRect();
+          const pt = e.touches ? e.touches[0] : e;
+          return [
+            (pt.clientX - r.left) * (c.width / r.width),
+            (pt.clientY - r.top) * (c.height / r.height)
+          ];
         };
-      });
 
-      document.querySelectorAll("[data-right]").forEach(btn => {
-        btn.onclick = () => {
-          if (!selectedLeft || btn.classList.contains("matched")) return;
-          if (selectedLeft.dataset.left === btn.dataset.right) {
-            selectedLeft.classList.remove("selected");
-            selectedLeft.classList.add("matched");
-            btn.classList.add("matched");
-            selectedLeft = null;
-            matchedCount++;
+        c.addEventListener("pointerdown", (e) => {
+          if (roundDone) return;
+          e.preventDefault();
+          drawing = true;
+          const [x, y] = getPos(e);
+          userPts.push([x, y]);
+          ctx.strokeStyle = "#16a34a";
+          ctx.lineWidth = 14;
+          ctx.lineCap = "round";
+          ctx.lineJoin = "round";
+          ctx.beginPath();
+          ctx.moveTo(x, y);
+        });
+
+        c.addEventListener("pointermove", (e) => {
+          if (!drawing || roundDone) return;
+          e.preventDefault();
+          const [x, y] = getPos(e);
+          userPts.push([x, y]);
+          ctx.lineTo(x, y);
+          ctx.stroke();
+        });
+
+        window.addEventListener("pointerup", () => { drawing = false; });
+
+        document.getElementById("traceHear").onclick = () => speakText(ch, true);
+        document.getElementById("traceClear").onclick = () => {
+          if (roundDone) return;
+          userPts = [];
+          drawGuideLayer();
+        };
+
+        document.getElementById("traceCheck").onclick = () => {
+          if (roundDone) return;
+          roundDone = true;
+          let insideCount = 0;
+          userPts.forEach(([ux, uy]) => {
+            const minD = Math.min(...guidePts.map(([gx, gy]) => Math.hypot(ux - gx, uy - gy)));
+            if (minD <= 32) insideCount++;
+          });
+          let coveredCount = 0;
+          guidePts.forEach(([gx, gy]) => {
+            const minD = userPts.length
+              ? Math.min(...userPts.map(([ux, uy]) => Math.hypot(ux - gx, uy - gy)))
+              : 999;
+            if (minD <= 34) coveredCount++;
+          });
+          const insideRatio = userPts.length ? insideCount / userPts.length : 0;
+          const coverRatio = guidePts.length ? coveredCount / guidePts.length : 0;
+          const isCorrect = userPts.length >= 10 && insideRatio >= 0.65 && coverRatio >= 0.55;
+
+          idx++;
+          if (isCorrect) {
+            score++;
             addStar(1);
             fb.className = "feedback win";
             fb.textContent = "🌟 Masha'Allah!";
             speakText("Masha Allah");
-            if (matchedCount === leftSet.length) {
-              setTimeout(() => openAlphabetPart(part.id, "match", false), 1200);
-            }
           } else {
             fb.className = "feedback wrong";
-            fb.textContent = "Try again";
-            speakText("Try again");
+            fb.textContent = "Wrong";
+            speakText("Wrong");
           }
+          setTimeout(renderTraceRound, 1000);
         };
-      });
-    }
-
-    function renderPartListenGame(part, tabs) {
-      const target = part.letters[Math.floor(Math.random() * part.letters.length)];
-      const choices = shuffle([target, ...shuffle(part.letters.filter(x => x !== target)).slice(0, 3)]);
-      appView.innerHTML = tabs + `
-        <div class="panel">
-          <div class="progress-pill">Listen and Tap the Letter</div>
-          <button class="action-btn" onclick="speakText('${target}', true)">🔊 Play Sound</button>
-          <div class="quiz-options">
-            ${choices.map(c => `<button class="opt-btn" onclick="checkListen('${part.id}', '${c}', '${target}')">${c}</button>`).join("")}
-          </div>
-          <div id="listenFb" class="feedback"></div>
-        </div>
-      `;
-      setTimeout(() => speakText(target, true), 200);
-    }
-
-    function checkListen(partId, picked, target) {
-      const fb = document.getElementById("listenFb");
-      if (picked === target) {
-        addStar(1);
-        fb.className = "feedback win";
-        fb.textContent = "🌟 Masha'Allah!";
-        speakText("Masha Allah");
-        setTimeout(() => openAlphabetPart(partId, "listen", false), 1100);
-      } else {
-        fb.className = "feedback wrong";
-        fb.textContent = "Try again";
-        speakText("Try again");
       }
+
+      renderTraceRound();
     }
 
-    // Vocabulary Modules (Learn + Audio-Only 10-Question Test with Word Hidden)
-    let quizState = null;
+    // Scored 10-pair Match Game (first try recorded per pair; 5 rounds x 2 pairs = 10 marks)
+    function startMatchTenGame(title, entries, replayFn, menuFn) {
+      let round = 0;
+      let score = 0;
 
-    function openModule(modId, mode) {
-      backBtn.classList.add("visible");
-      const mod = MODULES.find(m => m.id === modId);
-      if (!mod) return;
-
-      const tabs = `
-        <div class="tabs">
-          <button class="tab-btn ${mode === 'learn' ? 'active' : ''}" onclick="openModule('${mod.id}', 'learn')">Learn ${mod.title}</button>
-          <button class="tab-btn ${mode === 'test' ? 'active' : ''}" onclick="openModule('${mod.id}', 'test')">10-Question Test</button>
-        </div>
-      `;
-
-      if (mode === "learn") {
-        appView.innerHTML = tabs + `
-          <div class="vocab-grid">
-            ${mod.items.map(it => `
-              <div class="word-card" onclick="speakText('${it.w}')">
-                ${mod.isColor
-                  ? `<div class="color-swatch" style="background:${it.hex}"></div>`
-                  : `<span class="word-emoji">${it.e}</span>`}
-                <div class="word-label">${it.w}</div>
-              </div>
-            `).join("")}
-          </div>
-        `;
-      } else {
-        const pool = [];
-        while (pool.length < 10) {
-          pool.push(...shuffle(mod.items));
+      function renderRound() {
+        if (round >= 5) {
+          showResultScreen(title, score, replayFn, menuFn);
+          return;
         }
-        quizState = { mod, questions: pool.slice(0, 10), idx: 0, score: 0 };
-        renderQuizQuestion(tabs);
-      }
-    }
+        const pairItems = shuffle(entries).slice(0, 2);
+        const rightItems = shuffle(pairItems);
+        let selectedLeft = null;
+        let resolved = 0;
 
-    function renderQuizQuestion(tabs) {
-      const { mod, questions, idx, score } = quizState;
-      if (idx >= questions.length) {
-        appView.innerHTML = tabs + `
+        appView.innerHTML = `
           <div class="panel">
-            <h2>🌟 Masha'Allah!</h2>
-            <p style="font-size:18px;font-weight:800;">Score: ${score} / 10</p>
-            <button class="action-btn green" onclick="openModule('${mod.id}', 'test')">Play Again</button>
-          </div>
-        `;
-        speakText("Masha Allah");
-        return;
-      }
-
-      const q = questions[idx];
-      const distractors = shuffle(mod.items.filter(x => x.w !== q.w)).slice(0, 3);
-      const opts = shuffle([q, ...distractors]);
-
-      appView.innerHTML = tabs + `
-        <div class="panel">
-          <div class="progress-pill">Question ${idx + 1} / 10 • Stars: ${score}</div>
-          <button class="action-btn" onclick="speakText('${q.w}')">🔊 Listen &amp; Tap</button>
-          <div class="quiz-options">
-            ${opts.map(o => `
-              <button class="opt-btn" aria-label="Option" onclick="answerQuiz('${o.w}', '${q.w}')">
-                ${mod.isColor
-                  ? `<div class="color-swatch" style="background:${o.hex};width:52px;height:52px;margin:0;"></div>`
-                  : `<span style="font-size:44px;">${o.e}</span>`}
-              </button>
-            `).join("")}
-          </div>
-          <div id="quizFb" class="feedback"></div>
-        </div>
-      `;
-      setTimeout(() => speakText(q.w), 200);
-    }
-
-    function answerQuiz(picked, target) {
-      const fb = document.getElementById("quizFb");
-      const tabs = `
-        <div class="tabs">
-          <button class="tab-btn" onclick="openModule('${quizState.mod.id}', 'learn')">Learn ${quizState.mod.title}</button>
-          <button class="tab-btn active" onclick="openModule('${quizState.mod.id}', 'test')">10-Question Test</button>
-        </div>
-      `;
-      if (picked === target) {
-        quizState.score++;
-        quizState.idx++;
-        addStar(1);
-        fb.className = "feedback win";
-        fb.textContent = "🌟 Masha'Allah!";
-        speakText("Masha Allah");
-        setTimeout(() => renderQuizQuestion(tabs), 1000);
-      } else {
-        fb.className = "feedback wrong";
-        fb.textContent = "Try again";
-        speakText("Try again");
-      }
-    }
-
-    goHome();
-  </script>
-</body>
-</html>
+            <div id="matchFb" class="feedback"></div>
+            <div class="progress-pill">\${title} • Round round + 1 / 5 • Marks: {score} / 10</div>
+            <div class="match-cols">
+              <div class="match-col">
+                \${pairItems.map(it =>
