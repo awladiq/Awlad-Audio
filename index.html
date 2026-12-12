@@ -701,7 +701,6 @@
     const appView = document.getElementById("appView");
     const backBtn = document.getElementById("backBtn");
     let backAction = null;
-    let activeRec = null;
     let activeTimer = null;
 
     function clearTimers() {
@@ -709,14 +708,6 @@
         clearInterval(activeTimer);
         clearTimeout(activeTimer);
         activeTimer = null;
-      }
-    }
-
-    function stopRecognition() {
-      clearTimers();
-      if (activeRec) {
-        try { activeRec.abort(); } catch (e) {}
-        activeRec = null;
       }
     }
 
@@ -731,7 +722,7 @@
     }
 
     function handleBack() {
-      stopRecognition();
+      clearTimers();
       if (backAction) backAction();
     }
 
@@ -755,7 +746,7 @@
     }
 
     function showResultScreen(title, score, replayFn, menuFn) {
-      stopRecognition();
+      clearTimers();
       const perfect = score === 10;
       const headline = perfect ? "🌟 Masha'Allah! 10 / 10!" : ("Marks: " + score + " / 10");
       const tip = perfect ? "Perfect score!" : "Play again to reach 10 / 10!";
@@ -775,7 +766,7 @@
     }
 
     function goHome() {
-      stopRecognition();
+      clearTimers();
       setBack("", null);
       const capParts = ALPHABET_PARTS.filter(function (p) { return p.caseType === "capital"; });
       const smParts = ALPHABET_PARTS.filter(function (p) { return p.caseType === "small"; });
@@ -810,7 +801,7 @@
     }
 
     function openAlphabetMenu(partId) {
-      stopRecognition();
+      clearTimers();
       const part = ALPHABET_PARTS.find(function (p) { return p.id === partId; });
       if (!part) return;
       const caseLabel = part.caseType === "capital" ? "Capital Letters" : "Small Letters";
@@ -822,8 +813,7 @@
         ["match", "🧩", "Match"],
         ["listen", "🔊", "Listen"],
         ["memory", "🃏", "Memory Flip"],
-        ["spell", "🔤", "Spell It"],
-        ["voice", "🎤", "Voice Repeat"]
+        ["spell", "🔤", "Spell It"]
       ];
       appView.innerHTML =
         '<div class="progress-pill">Alphabet • ' + caseLabel + ' — ' + part.title + '</div>' +
@@ -860,7 +850,7 @@
     }
 
     function openAlphabetPart(partId, mode) {
-      stopRecognition();
+      clearTimers();
       const part = ALPHABET_PARTS.find(function (p) { return p.id === partId; });
       if (!part) return;
       const caseLabel = part.caseType === "capital" ? "Capital Letters" : "Small Letters";
@@ -910,13 +900,6 @@
           title + " • Spell It",
           entries,
           function () { openAlphabetPart(part.id, "spell"); },
-          function () { openAlphabetMenu(part.id); }
-        );
-      } else if (mode === "voice") {
-        startVoiceTenGame(
-          title + " • Voice Repeat",
-          entries,
-          function () { openAlphabetPart(part.id, "voice"); },
           function () { openAlphabetMenu(part.id); }
         );
       }
@@ -1314,106 +1297,8 @@
       renderRound();
     }
 
-    function startVoiceTenGame(title, entries, replayFn, menuFn) {
-      const queue = buildTenRoundQueue(entries);
-      const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
-      let idx = 0;
-      let score = 0;
-
-      function renderRound() {
-        stopRecognition();
-        if (idx >= 10) {
-          showResultScreen(title, score, replayFn, menuFn);
-          return;
-        }
-        const target = queue[idx];
-        let answered = false;
-
-        appView.innerHTML =
-          '<div class="panel">' +
-            '<div id="vrFb" class="feedback"></div>' +
-            '<div class="progress-pill">' + title + ' • ' + (idx + 1) + ' / 10 • Marks: ' + score + ' / 10</div>' +
-            '<div class="big-display">' + target.display + '</div>' +
-            '<div class="btn-row">' +
-              '<button id="vrHear" class="action-btn">🔊 Listen</button>' +
-              '<button id="vrMic" class="action-btn green">🎤 Speak</button>' +
-              '<button id="vrSelf" class="action-btn gold">✅ I Said It</button>' +
-            '</div>' +
-            '<div id="vrHeard" style="margin-top:8px;font-size:13px;color:#475569;font-weight:700;"></div>' +
-          '</div>';
-        const fb = document.getElementById("vrFb");
-        const heardEl = document.getElementById("vrHeard");
-        document.getElementById("vrHear").onclick = function () { speakText(target.spoken, target.isLetter); };
-        activeTimer = setTimeout(function () { speakText(target.spoken, target.isLetter); }, 200);
-
-        function passRound() {
-          if (answered) return;
-          answered = true;
-          score++;
-          addStar(1);
-          idx++;
-          fb.className = "feedback win";
-          fb.textContent = "🌟 Masha'Allah!";
-          speakText("Masha Allah", false);
-          activeTimer = setTimeout(renderRound, 950);
-        }
-
-        function failRound() {
-          if (answered) return;
-          answered = true;
-          idx++;
-          fb.className = "feedback wrong";
-          fb.textContent = "Wrong";
-          speakText("Wrong", false);
-          activeTimer = setTimeout(renderRound, 950);
-        }
-
-        document.getElementById("vrSelf").onclick = passRound;
-
-        document.getElementById("vrMic").onclick = function () {
-          if (answered) return;
-          if (!SpeechRec) {
-            heardEl.textContent = "Mic check not supported here — tap 'I Said It' after speaking.";
-            return;
-          }
-          stopRecognition();
-          const rec = new SpeechRec();
-          activeRec = rec;
-          rec.lang = "en-US";
-          rec.interimResults = false;
-          rec.maxAlternatives = 3;
-          heardEl.textContent = "Listening...";
-
-          rec.onresult = function (event) {
-            const transcripts = Array.from(event.results[0] || [])
-              .map(function (r) { return r.transcript.toLowerCase().trim(); });
-            const wanted = [
-              target.label.toLowerCase(),
-              target.spoken.toLowerCase()
-            ];
-            const matched = transcripts.some(function (t) {
-              return wanted.some(function (w) {
-                return t === w || t.indexOf(w) !== -1 || w.indexOf(t) !== -1;
-              });
-            });
-            heardEl.textContent = transcripts[0] ? ('Heard: "' + transcripts[0] + '"') : "";
-            if (matched) {
-              passRound();
-            } else {
-              failRound();
-            }
-          };
-          rec.onerror = function () {
-            heardEl.textContent = "Could not hear clearly — tap 'I Said It' after speaking.";
-          };
-          rec.start();
-        };
-      }
-      renderRound();
-    }
-
     function openModuleMenu(modId) {
-      stopRecognition();
+      clearTimers();
       const mod = MODULES.find(function (m) { return m.id === modId; });
       if (!mod) return;
       setBack("⬅ Home", goHome);
@@ -1422,8 +1307,7 @@
         ["learn", "📚", "Learn"],
         ["test", "🎯", "Test"],
         ["memory", "🃏", "Memory Flip"],
-        ["spell", "🔤", "Spell It"],
-        ["voice", "🎤", "Voice Repeat"]
+        ["spell", "🔤", "Spell It"]
       ];
       appView.innerHTML =
         '<div class="progress-pill">' + mod.emoji + ' ' + mod.title + '</div>' +
@@ -1438,7 +1322,7 @@
     }
 
     function openModule(modId, mode) {
-      stopRecognition();
+      clearTimers();
       const mod = MODULES.find(function (m) { return m.id === modId; });
       if (!mod) return;
       const entries = mod.items.map(function (it) { return vocabToEntry(mod, it); });
@@ -1478,13 +1362,6 @@
           mod.title + " • Spell It",
           entries,
           function () { openModule(mod.id, "spell"); },
-          function () { openModuleMenu(mod.id); }
-        );
-      } else if (mode === "voice") {
-        startVoiceTenGame(
-          mod.title + " • Voice Repeat",
-          entries,
-          function () { openModule(mod.id, "voice"); },
           function () { openModuleMenu(mod.id); }
         );
       }
