@@ -1,0 +1,858 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Learn English — Awlad IQ</title>
+  <style>
+    :root {
+      --bg: #f0f9ff;
+      --card: #ffffff;
+      --primary: #0284c7;
+      --primary-dark: #0369a1;
+      --accent: #16a34a;
+      --danger: #dc2626;
+      --gold: #f59e0b;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #bae6fd;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding-bottom: 32px;
+      overscroll-behavior-y: none;
+      user-select: none;
+    }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: var(--primary);
+      color: #ffffff;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 8px rgba(2, 132, 199, 0.25);
+    }
+    header h1 {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: 0.2px;
+      text-align: center;
+    }
+    .back-btn {
+      position: absolute;
+      left: 12px;
+      background: rgba(255, 255, 255, 0.2);
+      color: #ffffff;
+      border: none;
+      border-radius: 10px;
+      padding: 7px 12px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      display: none;
+    }
+    .back-btn.visible { display: inline-block; }
+    main {
+      max-width: 540px;
+      margin: 0 auto;
+      padding: 14px;
+    }
+    .profile-card {
+      background: var(--card);
+      border: 2px solid var(--border);
+      border-radius: 20px;
+      padding: 16px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
+      margin-bottom: 16px;
+    }
+    .avatar-ring {
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      border: 3px solid var(--gold);
+      background: #fef3c7;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 32px;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+    .avatar-ring img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .profile-info { flex: 1; min-width: 0; }
+    .greeting {
+      font-size: 17px;
+      font-weight: 800;
+      margin: 0 0 6px 0;
+      color: var(--text);
+      word-wrap: break-word;
+    }
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .badge {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: #fef9c3;
+      color: #854d0e;
+      border: 1px solid #fde047;
+    }
+    .badge.streak {
+      background: #ffedd5;
+      color: #9a3412;
+      border-color: #fdba74;
+    }
+    .section-title {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin: 14px 4px 8px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+    .module-card {
+      background: var(--card);
+      border: 2px solid var(--border);
+      border-radius: 18px;
+      padding: 16px 10px;
+      text-align: center;
+      cursor: pointer;
+      box-shadow: 0 3px 0 #bae6fd;
+      transition: transform 0.08s ease;
+    }
+    .module-card:active { transform: translateY(2px); }
+    .module-emoji { font-size: 36px; display: block; margin-bottom: 6px; }
+    .module-title { font-size: 15px; font-weight: 800; color: var(--text); }
+    .module-sub { font-size: 11px; color: var(--muted); margin-top: 2px; font-weight: 600; }
+    .tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .tab-btn {
+      flex: 1;
+      padding: 11px;
+      border-radius: 12px;
+      border: 2px solid var(--border);
+      background: var(--card);
+      color: var(--primary-dark);
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .tab-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+    .alpha-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+    .letter-btn {
+      background: var(--card);
+      border: 2px solid var(--border);
+      border-radius: 16px;
+      padding: 14px 6px;
+      font-size: 26px;
+      font-weight: 900;
+      color: var(--primary-dark);
+      box-shadow: 0 3px 0 #bae6fd;
+      cursor: pointer;
+    }
+    .letter-btn small {
+      display: block;
+      font-size: 14px;
+      color: var(--muted);
+      font-weight: 700;
+    }
+    .letter-btn:active { transform: translateY(2px); background: #e0f2fe; }
+    .vocab-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+    .word-card {
+      background: var(--card);
+      border: 2px solid var(--border);
+      border-radius: 18px;
+      padding: 14px 10px;
+      text-align: center;
+      box-shadow: 0 3px 0 #bae6fd;
+      cursor: pointer;
+    }
+    .word-card:active { transform: translateY(2px); background: #e0f2fe; }
+    .word-emoji { font-size: 40px; display: block; margin-bottom: 6px; }
+    .word-label { font-size: 17px; font-weight: 800; color: var(--text); }
+    .color-swatch {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      margin: 0 auto 8px;
+      border: 3px solid rgba(15, 23, 42, 0.15);
+    }
+    .panel {
+      background: var(--card);
+      border: 2px solid var(--border);
+      border-radius: 20px;
+      padding: 16px;
+      text-align: center;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
+    }
+    canvas#traceCanvas {
+      width: 100%;
+      max-width: 300px;
+      height: 260px;
+      border: 2px dashed #7dd3fc;
+      border-radius: 16px;
+      background: #f8fafc;
+      touch-action: none;
+      margin: 10px auto;
+      display: block;
+    }
+    .btn-row {
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
+    .action-btn {
+      background: var(--primary);
+      color: #ffffff;
+      border: none;
+      border-radius: 12px;
+      padding: 11px 16px;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .action-btn.green { background: var(--accent); }
+    .action-btn.slate { background: #475569; }
+    .quiz-options {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-top: 14px;
+    }
+    .opt-btn {
+      background: #f8fafc;
+      border: 2px solid var(--border);
+      border-radius: 16px;
+      padding: 16px 10px;
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--text);
+      cursor: pointer;
+      box-shadow: 0 3px 0 #bae6fd;
+    }
+    .opt-btn:active { transform: translateY(2px); }
+    .feedback {
+      margin-top: 14px;
+      padding: 12px;
+      border-radius: 14px;
+      font-size: 18px;
+      font-weight: 900;
+      display: none;
+    }
+    .feedback.win {
+      display: block;
+      background: #dcfce7;
+      color: #166534;
+      border: 2px solid #86efac;
+    }
+    .feedback.wrong {
+      display: block;
+      background: #fee2e2;
+      color: #991b1b;
+      border: 2px solid #fca5a5;
+    }
+    .match-cols {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 12px;
+    }
+    .match-col { display: flex; flex-direction: column; gap: 10px; }
+    .match-btn {
+      padding: 14px;
+      font-size: 22px;
+      font-weight: 900;
+      border-radius: 14px;
+      border: 2px solid var(--border);
+      background: #f8fafc;
+      cursor: pointer;
+    }
+    .match-btn.selected { background: #bae6fd; border-color: var(--primary); }
+    .match-btn.matched { background: #dcfce7; border-color: var(--accent); color: #166534; opacity: 0.7; }
+    .progress-pill {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin-bottom: 8px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <button id="backBtn" class="back-btn" onclick="goHome()">⬅ Home</button>
+    <h1>Learn English</h1>
+  </header>
+
+  <main>
+    <div class="profile-card">
+      <div class="avatar-ring" id="avatarBox">🌟</div>
+      <div class="profile-info">
+        <div class="greeting" id="greetingText">Asalamu Alaykum, Little Learner!</div>
+        <div class="badges">
+          <span class="badge">⭐ Star Student</span>
+          <span class="badge">⭐ Total Stars: <span id="starCount">0</span></span>
+          <span class="badge streak">🔥 Streak: <span id="streakCount">1</span> Day</span>
+        </div>
+      </div>
+    </div>
+
+    <div id="appView"></div>
+  </main>
+
+  <script>
+    // URL Personalization: ?name=Amina&img=https://...
+    const params = new URLSearchParams(window.location.search);
+    const childName = (params.get("name") || "").trim() || "Little Learner";
+    const childImg = (params.get("img") || "").trim();
+    document.getElementById("greetingText").textContent = `Asalamu Alaykum, ${childName}!`;
+    if (childImg) {
+      const box = document.getElementById("avatarBox");
+      const im = document.createElement("img");
+      im.src = childImg;
+      im.alt = childName;
+      im.onerror = () => { box.textContent = "🌟"; };
+      box.innerHTML = "";
+      box.appendChild(im);
+    }
+
+    // Stars & Daily Streak (localStorage)
+    const STAR_KEY = "awladiq_stars_v1";
+    const STREAK_KEY = "awladiq_streak_v1";
+    const LAST_DAY_KEY = "awladiq_lastday_v1";
+
+    let totalStars = parseInt(localStorage.getItem(STAR_KEY) || "0", 10) || 0;
+    function addStar(n = 1) {
+      totalStars += n;
+      localStorage.setItem(STAR_KEY, String(totalStars));
+      document.getElementById("starCount").textContent = totalStars;
+    }
+    document.getElementById("starCount").textContent = totalStars;
+
+    (function updateStreak() {
+      const today = new Date().toISOString().slice(0, 10);
+      const last = localStorage.getItem(LAST_DAY_KEY);
+      let streak = parseInt(localStorage.getItem(STREAK_KEY) || "1", 10) || 1;
+      if (last && last !== today) {
+        const diffDays = Math.round((new Date(today) - new Date(last)) / 86400000);
+        streak = diffDays === 1 ? streak + 1 : 1;
+      }
+      localStorage.setItem(STREAK_KEY, String(streak));
+      localStorage.setItem(LAST_DAY_KEY, today);
+      document.getElementById("streakCount").textContent = streak;
+    })();
+
+    // Built-in Natural Android / Chrome Voice (Slow Toddler Speed, 100% Offline & Music-Free)
+    const LETTER_SPOKEN = {
+      A: "Ay", B: "Bee", C: "See", D: "Dee", E: "Eee", F: "Eff", G: "Jee",
+      H: "Aitch", I: "Eye", J: "Jay", K: "Kay", L: "Ell", M: "Em", N: "En",
+      O: "Oh", P: "Pee", Q: "Cue", R: "Are", S: "Ess", T: "Tee", U: "You",
+      V: "Vee", W: "Double you", X: "Ex", Y: "Why", Z: "Zee"
+    };
+
+    let preferredVoice = null;
+    function pickVoice() {
+      if (!("speechSynthesis" in window)) return;
+      const voices = window.speechSynthesis.getVoices() || [];
+      preferredVoice =
+        voices.find(v => /google us english/i.test(v.name)) ||
+        voices.find(v => v.lang === "en-US") ||
+        voices.find(v => /^en/i.test(v.lang)) ||
+        null;
+    }
+    if ("speechSynthesis" in window) {
+      pickVoice();
+      window.speechSynthesis.onvoiceschanged = pickVoice;
+    }
+
+    function speakText(text, isSingleLetter = false) {
+      if (!("speechSynthesis" in window)) return;
+      window.speechSynthesis.cancel();
+      const spoken = isSingleLetter && LETTER_SPOKEN[text.toUpperCase()]
+        ? LETTER_SPOKEN[text.toUpperCase()]
+        : text;
+      const u = new SpeechSynthesisUtterance(spoken);
+      if (preferredVoice) u.voice = preferredVoice;
+      u.lang = "en-US";
+      u.rate = 0.78;
+      u.pitch = 1.05;
+      window.speechSynthesis.speak(u);
+    }
+
+    // Curriculum Data
+    const ALPHABET = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
+
+    const MODULES = [
+      {
+        id: "animals",
+        title: "Animals",
+        emoji: "🦁",
+        items: [
+          { w: "Lion", e: "🦁" }, { w: "Camel", e: "🐪" }, { w: "Cat", e: "🐱" },
+          { w: "Sheep", e: "🐑" }, { w: "Elephant", e: "🐘" }, { w: "Cow", e: "🐮" },
+          { w: "Horse", e: "🐴" }, { w: "Rabbit", e: "🐰" }, { w: "Monkey", e: "🐵" },
+          { w: "Giraffe", e: "🦒" }, { w: "Zebra", e: "🦓" }, { w: "Tiger", e: "🐯" },
+          { w: "Bear", e: "🐻" }, { w: "Deer", e: "🦌" }, { w: "Fox", e: "🦊" }
+        ]
+      },
+      {
+        id: "colors",
+        title: "Colors",
+        emoji: "🎨",
+        isColor: true,
+        items: [
+          { w: "Red", e: "🔴", hex: "#ef4444" },
+          { w: "Blue", e: "🔵", hex: "#3b82f6" },
+          { w: "Green", e: "🟢", hex: "#22c55e" },
+          { w: "Yellow", e: "🟡", hex: "#eab308" },
+          { w: "Orange", e: "🟠", hex: "#f97316" }
+        ]
+      },
+      {
+        id: "body",
+        title: "Body Parts",
+        emoji: "👋",
+        items: [
+          { w: "Eyes", e: "👀" }, { w: "Nose", e: "👃" }, { w: "Mouth", e: "👄" },
+          { w: "Ears", e: "👂" }, { w: "Hair", e: "💇" }, { w: "Head", e: "🧑" },
+          { w: "Face", e: "😊" }, { w: "Hands", e: "👐" }, { w: "Fingers", e: "☝️" },
+          { w: "Arms", e: "💪" }, { w: "Shoulders", e: "🤷" }, { w: "Neck", e: "🧣" },
+          { w: "Chest", e: "👕" }, { w: "Stomach", e: "🫃" }, { w: "Legs", e: "🦵" },
+          { w: "Knees", e: "🧎" }, { w: "Feet", e: "🦶" }, { w: "Toes", e: "👣" },
+          { w: "Teeth", e: "🦷" }, { w: "Tongue", e: "👅" }
+        ]
+      },
+      {
+        id: "furniture",
+        title: "Furniture",
+        emoji: "🪑",
+        items: [
+          { w: "Chair", e: "🪑" }, { w: "Table", e: "🪵" }, { w: "Bed", e: "🛏️" },
+          { w: "Door", e: "🚪" }, { w: "Window", e: "🪟" }, { w: "Desk", e: "🖥️" },
+          { w: "Wardrobe", e: "🚪" }, { w: "Sofa", e: "🛋️" }, { w: "Cupboard", e: "🗄️" },
+          { w: "Shelf", e: "📚" }, { w: "Mirror", e: "🪞" }, { w: "Lamp", e: "💡" },
+          { w: "Carpet", e: "🧶" }, { w: "Curtain", e: "🪟" }, { w: "Clock", e: "⏰" },
+          { w: "Pillow", e: "🛌" }, { w: "Blanket", e: "🛏️" }, { w: "Drawer", e: "🗃️" },
+          { w: "Cabinet", e: "🗄️" }, { w: "Cushion", e: "🛋️" }
+        ]
+      },
+      {
+        id: "verbs",
+        title: "Action Verbs",
+        emoji: "🏃",
+        items: [
+          { w: "Run", e: "🏃" }, { w: "Walk", e: "🚶" }, { w: "Jump", e: "🤸" },
+          { w: "Sleep", e: "😴" }, { w: "Eat", e: "🍽️" }, { w: "Drink", e: "🥤" },
+          { w: "Read", e: "📖" }, { w: "Write", e: "✍️" }, { w: "Sit", e: "🪑" },
+          { w: "Stand", e: "🧍" }, { w: "Laugh", e: "😄" }, { w: "Cry", e: "😢" },
+          { w: "Wash", e: "🧼" }, { w: "Climb", e: "🧗" }, { w: "Fly", e: "🕊️" }
+        ]
+      },
+      {
+        id: "fruits",
+        title: "Fruits & Veggies",
+        emoji: "🍎",
+        items: [
+          { w: "Apple", e: "🍎" }, { w: "Banana", e: "🍌" }, { w: "Orange", e: "🍊" },
+          { w: "Grapes", e: "🍇" }, { w: "Strawberry", e: "🍓" }, { w: "Mango", e: "🥭" },
+          { w: "Watermelon", e: "🍉" }, { w: "Carrot", e: "🥕" }, { w: "Potato", e: "🥔" },
+          { w: "Tomato", e: "🍅" }, { w: "Onion", e: "🧅" }, { w: "Cucumber", e: "🥒" },
+          { w: "Corn", e: "🌽" }, { w: "Peas", e: "🫛" }, { w: "Broccoli", e: "🥦" }
+        ]
+      },
+      {
+        id: "vehicles",
+        title: "Vehicles & Shapes",
+        emoji: "🚗",
+        items: [
+          { w: "Car", e: "🚗" }, { w: "Bus", e: "🚌" }, { w: "Train", e: "🚆" },
+          { w: "Airplane", e: "✈️" }, { w: "Bicycle", e: "🚲" }, { w: "Motorcycle", e: "🏍️" },
+          { w: "Boat", e: "⛵" }, { w: "Rocket", e: "🚀" }, { w: "Circle", e: "⭕" },
+          { w: "Square", e: "🟦" }, { w: "Triangle", e: "🔺" }, { w: "Star", e: "⭐" },
+          { w: "Heart", e: "❤️" }, { w: "Rectangle", e: "▬" }, { w: "Oval", e: "🥚" }
+        ]
+      }
+    ];
+
+    const appView = document.getElementById("appView");
+    const backBtn = document.getElementById("backBtn");
+
+    function shuffle(arr) {
+      const copy = arr.slice();
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function goHome() {
+      backBtn.classList.remove("visible");
+      appView.innerHTML = `
+        <div class="section-title">Alphabet (A – Z)</div>
+        <div class="menu-grid">
+          <div class="module-card" onclick="openAlphabet('learn')">
+            <span class="module-emoji">📚</span>
+            <div class="module-title">Learn the Alphabet</div>
+            <div class="module-sub">Tap &amp; listen A–Z</div>
+          </div>
+          <div class="module-card" onclick="openAlphabet('trace')">
+            <span class="module-emoji">✏️</span>
+            <div class="module-title">Trace the Alphabet</div>
+            <div class="module-sub">Draw with finger</div>
+          </div>
+          <div class="module-card" onclick="openAlphabet('match')">
+            <span class="module-emoji">🧩</span>
+            <div class="module-title">Match the Alphabet</div>
+            <div class="module-sub">Big &amp; small letters</div>
+          </div>
+          <div class="module-card" onclick="openAlphabet('listen')">
+            <span class="module-emoji">🔊</span>
+            <div class="module-title">Listen and Tap</div>
+            <div class="module-sub">Find the letter</div>
+          </div>
+        </div>
+
+        <div class="section-title">Vocabulary Modules</div>
+        <div class="menu-grid">
+          ${MODULES.map(m => `
+            <div class="module-card" onclick="openModule('${m.id}', 'learn')">
+              <span class="module-emoji">${m.emoji}</span>
+              <div class="module-title">${m.title}</div>
+              <div class="module-sub">${m.items.length} words + Test</div>
+            </div>
+          `).join("")}
+        </div>
+      `;
+    }
+
+    // Alphabet Views
+    let traceIdx = 0;
+    function openAlphabet(mode) {
+      backBtn.classList.add("visible");
+      const tabs = `
+        <div class="tabs">
+          <button class="tab-btn ${mode === 'learn' ? 'active' : ''}" onclick="openAlphabet('learn')">Learn</button>
+          <button class="tab-btn ${mode === 'trace' ? 'active' : ''}" onclick="openAlphabet('trace')">Trace</button>
+          <button class="tab-btn ${mode === 'match' ? 'active' : ''}" onclick="openAlphabet('match')">Match</button>
+          <button class="tab-btn ${mode === 'listen' ? 'active' : ''}" onclick="openAlphabet('listen')">Listen</button>
+        </div>
+      `;
+
+      if (mode === "learn") {
+        appView.innerHTML = tabs + `
+          <div class="alpha-grid">
+            ${ALPHABET.map(ch => `
+              <button class="letter-btn" onclick="speakText('${ch}', true)">
+                ${ch}<small>${ch.toLowerCase()}</small>
+              </button>
+            `).join("")}
+          </div>
+        `;
+      } else if (mode === "trace") {
+        const ch = ALPHABET[traceIdx];
+        appView.innerHTML = tabs + `
+          <div class="panel">
+            <div class="progress-pill">Trace Letter: ${ch} ${ch.toLowerCase()} (${traceIdx + 1} / 26)</div>
+            <canvas id="traceCanvas" width="300" height="260"></canvas>
+            <div class="btn-row">
+              <button class="action-btn slate" onclick="traceIdx=(traceIdx+25)%26; openAlphabet('trace')">⬅ Prev</button>
+              <button class="action-btn" onclick="speakText('${ch}', true)">🔊 Hear ${ch}</button>
+              <button class="action-btn slate" onclick="drawGuide('${ch}')">Clear</button>
+              <button class="action-btn green" onclick="addStar(1); speakText('Masha Allah'); traceIdx=(traceIdx+1)%26; openAlphabet('trace')">Next ➔</button>
+            </div>
+          </div>
+        `;
+        setupCanvas(ch);
+      } else if (mode === "match") {
+        renderMatchGame(tabs);
+      } else if (mode === "listen") {
+        renderListenGame(tabs);
+      }
+    }
+
+    function drawGuide(ch) {
+      const c = document.getElementById("traceCanvas");
+      if (!c) return;
+      const ctx = c.getContext("2d");
+      ctx.clearRect(0, 0, c.width, c.height);
+      ctx.fillStyle = "#cbd5e1";
+      ctx.font = "900 175px system-ui, sans-serif";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText(ch, c.width / 2, c.height / 2 + 8);
+    }
+
+    function setupCanvas(ch) {
+      drawGuide(ch);
+      speakText(ch, true);
+      const c = document.getElementById("traceCanvas");
+      const ctx = c.getContext("2d");
+      let drawing = false;
+      const getPos = (e) => {
+        const r = c.getBoundingClientRect();
+        const pt = e.touches ? e.touches[0] : e;
+        return {
+          x: (pt.clientX - r.left) * (c.width / r.width),
+          y: (pt.clientY - r.top) * (c.height / r.height)
+        };
+      };
+      const start = (e) => {
+        e.preventDefault();
+        drawing = true;
+        const p = getPos(e);
+        ctx.strokeStyle = "#0284c7";
+        ctx.lineWidth = 14;
+        ctx.lineCap = "round";
+        ctx.lineJoin = "round";
+        ctx.beginPath();
+        ctx.moveTo(p.x, p.y);
+      };
+      const move = (e) => {
+        if (!drawing) return;
+        e.preventDefault();
+        const p = getPos(e);
+        ctx.lineTo(p.x, p.y);
+        ctx.stroke();
+      };
+      const end = () => { drawing = false; };
+      c.addEventListener("pointerdown", start);
+      c.addEventListener("pointermove", move);
+      window.addEventListener("pointerup", end, { once: false });
+    }
+
+    function renderMatchGame(tabs) {
+      const set = shuffle(ALPHABET).slice(0, 4);
+      const lowers = shuffle(set.map(x => x.toLowerCase()));
+      let selectedUpper = null;
+      let matchedCount = 0;
+
+      appView.innerHTML = tabs + `
+        <div class="panel">
+          <div class="progress-pill">Match Capital &amp; Small Letters</div>
+          <div class="match-cols">
+            <div class="match-col" id="upperCol">
+              ${set.map(u => `<button class="match-btn" data-u="${u}">${u}</button>`).join("")}
+            </div>
+            <div class="match-col" id="lowerCol">
+              ${lowers.map(l => `<button class="match-btn" data-l="${l}">${l}</button>`).join("")}
+            </div>
+          </div>
+          <div id="matchFb" class="feedback"></div>
+          <div class="btn-row">
+            <button class="action-btn" onclick="openAlphabet('match')">New Letters</button>
+          </div>
+        </div>
+      `;
+
+      const fb = document.getElementById("matchFb");
+      document.querySelectorAll("[data-u]").forEach(btn => {
+        btn.onclick = () => {
+          if (btn.classList.contains("matched")) return;
+          document.querySelectorAll("[data-u]").forEach(b => b.classList.remove("selected"));
+          btn.classList.add("selected");
+          selectedUpper = btn;
+          speakText(btn.dataset.u, true);
+        };
+      });
+
+      document.querySelectorAll("[data-l]").forEach(btn => {
+        btn.onclick = () => {
+          if (!selectedUpper || btn.classList.contains("matched")) return;
+          if (selectedUpper.dataset.u.toLowerCase() === btn.dataset.l) {
+            selectedUpper.classList.remove("selected");
+            selectedUpper.classList.add("matched");
+            btn.classList.add("matched");
+            selectedUpper = null;
+            matchedCount++;
+            addStar(1);
+            fb.className = "feedback win";
+            fb.textContent = "🌟 Masha'Allah!";
+            speakText("Masha Allah");
+            if (matchedCount === set.length) {
+              setTimeout(() => openAlphabet("match"), 1200);
+            }
+          } else {
+            fb.className = "feedback wrong";
+            fb.textContent = "Try again";
+            speakText("Try again");
+          }
+        };
+      });
+    }
+
+    function renderListenGame(tabs) {
+      const target = ALPHABET[Math.floor(Math.random() * ALPHABET.length)];
+      const choices = shuffle([target, ...shuffle(ALPHABET.filter(x => x !== target)).slice(0, 3)]);
+      appView.innerHTML = tabs + `
+        <div class="panel">
+          <div class="progress-pill">Listen and Tap the Letter</div>
+          <button class="action-btn" onclick="speakText('${target}', true)">🔊 Play Sound Again</button>
+          <div class="quiz-options">
+            ${choices.map(c => `<button class="opt-btn" onclick="checkListen('${c}', '${target}')">${c}</button>`).join("")}
+          </div>
+          <div id="listenFb" class="feedback"></div>
+        </div>
+      `;
+      setTimeout(() => speakText(target, true), 200);
+    }
+
+    function checkListen(picked, target) {
+      const fb = document.getElementById("listenFb");
+      if (picked === target) {
+        addStar(1);
+        fb.className = "feedback win";
+        fb.textContent = "🌟 Masha'Allah!";
+        speakText("Masha Allah");
+        setTimeout(() => openAlphabet("listen"), 1100);
+      } else {
+        fb.className = "feedback wrong";
+        fb.textContent = "Try again";
+        speakText("Try again");
+      }
+    }
+
+    // Vocabulary Modules (Learn + 10-Question Test)
+    let quizState = null;
+
+    function openModule(modId, mode) {
+      backBtn.classList.add("visible");
+      const mod = MODULES.find(m => m.id === modId);
+      if (!mod) return;
+
+      const tabs = `
+        <div class="tabs">
+          <button class="tab-btn ${mode === 'learn' ? 'active' : ''}" onclick="openModule('${mod.id}', 'learn')">Learn ${mod.title}</button>
+          <button class="tab-btn ${mode === 'test' ? 'active' : ''}" onclick="openModule('${mod.id}', 'test')">10-Question Test</button>
+        </div>
+      `;
+
+      if (mode === "learn") {
+        appView.innerHTML = tabs + `
+          <div class="vocab-grid">
+            ${mod.items.map(it => `
+              <div class="word-card" onclick="speakText('${it.w}')">
+                ${mod.isColor
+                  ? `<div class="color-swatch" style="background:${it.hex}"></div>`
+                  : `<span class="word-emoji">${it.e}</span>`}
+                <div class="word-label">${it.w}</div>
+              </div>
+            `).join("")}
+          </div>
+        `;
+      } else {
+        const pool = [];
+        while (pool.length < 10) {
+          pool.push(...shuffle(mod.items));
+        }
+        quizState = { mod, questions: pool.slice(0, 10), idx: 0, score: 0 };
+        renderQuizQuestion(tabs);
+      }
+    }
+
+    function renderQuizQuestion(tabs) {
+      const { mod, questions, idx, score } = quizState;
+      if (idx >= questions.length) {
+        appView.innerHTML = tabs + `
+          <div class="panel">
+            <h2>🌟 Masha'Allah!</h2>
+            <p style="font-size:18px;font-weight:800;">Score: ${score} / 10</p>
+            <button class="action-btn green" onclick="openModule('${mod.id}', 'test')">Play Again</button>
+          </div>
+        `;
+        speakText("Masha Allah");
+        return;
+      }
+
+      const q = questions[idx];
+      const distractors = shuffle(mod.items.filter(x => x.w !== q.w)).slice(0, 3);
+      const opts = shuffle([q, ...distractors]);
+
+      appView.innerHTML = tabs + `
+        <div class="panel">
+          <div class="progress-pill">Question ${idx + 1} / 10 • Stars: ${score}</div>
+          <button class="action-btn" onclick="speakText('${q.w}')">🔊 Listen: Tap "${q.w}"</button>
+          <div class="quiz-options">
+            ${opts.map(o => `
+              <button class="opt-btn" onclick="answerQuiz('${o.w}', '${q.w}')">
+                ${mod.isColor
+                  ? `<div class="color-swatch" style="background:${o.hex};width:36px;height:36px;margin-bottom:4px;"></div>`
+                  : `<div style="font-size:34px;">${o.e}</div>`}
+                <div style="font-size:14px;">${o.w}</div>
+              </button>
+            `).join("")}
+          </div>
+          <div id="quizFb" class="feedback"></div>
+        </div>
+      `;
+      setTimeout(() => speakText(q.w), 200);
+    }
+
+    function answerQuiz(picked, target) {
+      const fb = document.getElementById("quizFb");
+      const tabs = `
+        <div class="tabs">
+          <button class="tab-btn" onclick="openModule('${quizState.mod.id}', 'learn')">Learn ${quizState.mod.title}</button>
+          <button class="tab-btn active" onclick="openModule('${quizState.mod.id}', 'test')">10-Question Test</button>
+        </div>
+      `;
+      if (picked === target) {
+        quizState.score++;
+        quizState.idx++;
+        addStar(1);
+        fb.className = "feedback win";
+        fb.textContent = "🌟 Masha'Allah!";
+        speakText("Masha Allah");
+        setTimeout(() => renderQuizQuestion(tabs), 1000);
+      } else {
+        fb.className = "feedback wrong";
+        fb.textContent = "Try again";
+        speakText("Try again");
+      }
+    }
+
+    goHome();
+  </script>
+</body>
+</html>
