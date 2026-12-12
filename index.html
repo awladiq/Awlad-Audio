@@ -144,7 +144,7 @@
       background: var(--card);
       border: 2px solid var(--border);
       border-radius: 18px;
-      padding: 14px 10px;
+      padding: 16px 10px;
       text-align: center;
       cursor: pointer;
       box-shadow: 0 3px 0 #bae6fd;
@@ -155,14 +155,13 @@
       box-shadow: 0 3px 0 #a7f3d0;
     }
     .module-card:active { transform: translateY(2px); }
-    .part-letters {
-      font-size: 20px;
+    .part-heading {
+      font-size: 19px;
       font-weight: 900;
       color: var(--primary-dark);
-      letter-spacing: 1px;
       margin-bottom: 4px;
     }
-    .module-card.small-card .part-letters {
+    .module-card.small-card .part-heading {
       color: #047857;
     }
     .module-emoji { font-size: 36px; display: block; margin-bottom: 6px; }
@@ -436,18 +435,18 @@
       window.speechSynthesis.speak(u);
     }
 
-    // 10 Separate Alphabet Parts: 5 Capital + 5 Small
+    // 10 Separate Alphabet Parts: 5 Capital + 5 Small (Titled Part 1 - Part 5)
     const ALPHABET_PARTS = [
-      { id: "cap1", caseType: "capital", title: "Capital Part 1", letters: ["A", "B", "C", "D", "E"] },
-      { id: "cap2", caseType: "capital", title: "Capital Part 2", letters: ["F", "G", "H", "I", "J"] },
-      { id: "cap3", caseType: "capital", title: "Capital Part 3", letters: ["K", "L", "M", "N", "O"] },
-      { id: "cap4", caseType: "capital", title: "Capital Part 4", letters: ["P", "Q", "R", "S", "T"] },
-      { id: "cap5", caseType: "capital", title: "Capital Part 5", letters: ["U", "V", "W", "X", "Y", "Z"] },
-      { id: "sm1", caseType: "small", title: "Small Part 1", letters: ["a", "b", "c", "d", "e"] },
-      { id: "sm2", caseType: "small", title: "Small Part 2", letters: ["f", "g", "h", "i", "j"] },
-      { id: "sm3", caseType: "small", title: "Small Part 3", letters: ["k", "l", "m", "n", "o"] },
-      { id: "sm4", caseType: "small", title: "Small Part 4", letters: ["p", "q", "r", "s", "t"] },
-      { id: "sm5", caseType: "small", title: "Small Part 5", letters: ["u", "v", "w", "x", "y", "z"] }
+      { id: "cap1", caseType: "capital", title: "Part 1", letters: ["A", "B", "C", "D", "E"] },
+      { id: "cap2", caseType: "capital", title: "Part 2", letters: ["F", "G", "H", "I", "J"] },
+      { id: "cap3", caseType: "capital", title: "Part 3", letters: ["K", "L", "M", "N", "O"] },
+      { id: "cap4", caseType: "capital", title: "Part 4", letters: ["P", "Q", "R", "S", "T"] },
+      { id: "cap5", caseType: "capital", title: "Part 5", letters: ["U", "V", "W", "X", "Y", "Z"] },
+      { id: "sm1", caseType: "small", title: "Part 1", letters: ["a", "b", "c", "d", "e"] },
+      { id: "sm2", caseType: "small", title: "Part 2", letters: ["f", "g", "h", "i", "j"] },
+      { id: "sm3", caseType: "small", title: "Part 3", letters: ["k", "l", "m", "n", "o"] },
+      { id: "sm4", caseType: "small", title: "Part 4", letters: ["p", "q", "r", "s", "t"] },
+      { id: "sm5", caseType: "small", title: "Part 5", letters: ["u", "v", "w", "x", "y", "z"] }
     ];
 
     const MODULES = [
@@ -560,23 +559,21 @@
       const smParts = ALPHABET_PARTS.filter(p => p.caseType === "small");
 
       appView.innerHTML = `
-        <div class="section-title">Capital Letters (5 Parts)</div>
+        <div class="section-title">Capital Letters</div>
         <div class="part-grid">
           ${capParts.map(p => `
             <div class="module-card" onclick="openAlphabetPart('${p.id}', 'learn')">
-              <div class="part-letters">${p.letters.join(" ")}</div>
-              <div class="module-title">${p.title}</div>
+              <div class="part-heading">${p.title}</div>
               <div class="module-sub">Learn • Trace • Match • Listen</div>
             </div>
           `).join("")}
         </div>
 
-        <div class="section-title">Small Letters (5 Parts)</div>
+        <div class="section-title">Small Letters</div>
         <div class="part-grid">
           ${smParts.map(p => `
             <div class="module-card small-card" onclick="openAlphabetPart('${p.id}', 'learn')">
-              <div class="part-letters">${p.letters.join(" ")}</div>
-              <div class="module-title">${p.title}</div>
+              <div class="part-heading">${p.title}</div>
               <div class="module-sub">Learn • Trace • Match • Listen</div>
             </div>
           `).join("")}
@@ -608,8 +605,9 @@
       const part = ALPHABET_PARTS.find(p => p.id === partId);
       if (!part) return;
 
+      const caseLabel = part.caseType === "capital" ? "Capital Letters" : "Small Letters";
       const tabs = `
-        <div class="progress-pill" style="text-align:center;">${part.title}: ${part.letters.join(" ")}</div>
+        <div class="progress-pill" style="text-align:center;">${caseLabel} — ${part.title}</div>
         <div class="tabs">
           <button class="tab-btn ${mode === 'learn' ? 'active' : ''}" onclick="openAlphabetPart('${part.id}', 'learn')">Learn</button>
           <button class="tab-btn ${mode === 'trace' ? 'active' : ''}" onclick="openAlphabetPart('${part.id}', 'trace')">Trace</button>
@@ -631,7 +629,7 @@
         const ch = part.letters[traceIdx % len];
         appView.innerHTML = tabs + `
           <div class="panel">
-            <div class="progress-pill">Trace Letter: ${ch} (${(traceIdx % len) + 1} / ${len})</div>
+            <div class="progress-pill">Trace Letter (${(traceIdx % len) + 1} / ${len})</div>
             <canvas id="traceCanvas" width="300" height="260"></canvas>
             <div class="btn-row">
               <button class="action-btn slate" onclick="traceIdx=(traceIdx+${len - 1})%${len}; openAlphabetPart('${part.id}', 'trace', false)">⬅ Prev</button>
