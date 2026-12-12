@@ -569,10 +569,15 @@
     function pickVoice() {
       if (!("speechSynthesis" in window)) return;
       const voices = window.speechSynthesis.getVoices() || [];
+      const enVoices = voices.filter(function (v) { return /^en/i.test(v.lang); });
+      const malePattern = /\b(male|man|david|mark|daniel|alex|fred|george|arthur|oliver|ryan|guy|andrew|brian|christopher|eric|roger|steffan|tom|lee|rishi|aaron|gordon)\b/i;
+      const googleMale = /\b(google uk english male|en-us-x-iom|en-us-x-tpd|en-gb-x-rjs|en-gb-x-gbd)\b/i;
+
       preferredVoice =
-        voices.find(function (v) { return /google us english/i.test(v.name); }) ||
-        voices.find(function (v) { return v.lang === "en-US"; }) ||
-        voices.find(function (v) { return /^en/i.test(v.lang); }) ||
+        enVoices.find(function (v) { return googleMale.test(v.name) || googleMale.test(v.voiceURI); }) ||
+        enVoices.find(function (v) { return malePattern.test(v.name) || malePattern.test(v.voiceURI); }) ||
+        enVoices.find(function (v) { return v.lang === "en-US"; }) ||
+        enVoices[0] ||
         null;
     }
     if ("speechSynthesis" in window) {
@@ -587,9 +592,9 @@
       const spoken = isSingleLetter && LETTER_SPOKEN[key] ? LETTER_SPOKEN[key] : String(text);
       const u = new SpeechSynthesisUtterance(spoken);
       if (preferredVoice) u.voice = preferredVoice;
-      u.lang = "en-US";
-      u.rate = 0.78;
-      u.pitch = 1.05;
+      u.lang = preferredVoice ? preferredVoice.lang : "en-US";
+      u.rate = 0.80;
+      u.pitch = 0.85;
       window.speechSynthesis.speak(u);
     }
 
