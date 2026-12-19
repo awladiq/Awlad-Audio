@@ -496,15 +496,39 @@
       localStorage.setItem(NAME_KEY, urlName);
     }
 
+    function getChildName() {
+      return (localStorage.getItem(NAME_KEY) || "").trim();
+    }
+
+    function getWinBanner() {
+      const n = getChildName();
+      return n ? ("🌟 Masha'Allah, " + n + "!") : "🌟 Masha'Allah!";
+    }
+
+    function getWinSpeech() {
+      const n = getChildName();
+      return n ? ("Masha Allah, " + n) : "Masha Allah";
+    }
+
+    function getRetryBanner() {
+      const n = getChildName();
+      return n ? ("Try again, " + n + "!") : "Try again!";
+    }
+
+    function getRetrySpeech() {
+      const n = getChildName();
+      return n ? ("Try again, " + n) : "Try again";
+    }
+
     function renderGreeting() {
-      const saved = (localStorage.getItem(NAME_KEY) || "").trim();
+      const saved = getChildName();
       const displayName = saved || "Little Learner";
       document.getElementById("greetingText").textContent = "Asalamu Alaykum, " + displayName + "!";
     }
 
     function openNameModal() {
       const input = document.getElementById("childNameInput");
-      input.value = localStorage.getItem(NAME_KEY) || "";
+      input.value = getChildName();
       document.getElementById("nameModal").classList.add("open");
       setTimeout(function () { input.focus(); }, 80);
     }
@@ -519,7 +543,7 @@
     }
 
     renderGreeting();
-    if (!localStorage.getItem(NAME_KEY)) {
+    if (!getChildName()) {
       openNameModal();
     }
 
@@ -527,7 +551,7 @@
       const box = document.getElementById("avatarBox");
       const im = document.createElement("img");
       im.src = childImg;
-      im.alt = localStorage.getItem(NAME_KEY) || "Student";
+      im.alt = getChildName() || "Student";
       im.onerror = function () { box.textContent = "🌟"; };
       box.innerHTML = "";
       box.appendChild(im);
@@ -753,8 +777,11 @@
     function showResultScreen(title, score, replayFn, menuFn) {
       clearTimers();
       const perfect = score === 10;
-      const headline = perfect ? "🌟 Masha'Allah! 10 / 10!" : ("Marks: " + score + " / 10");
-      const tip = perfect ? "Perfect score!" : "Play again to reach 10 / 10!";
+      const n = getChildName();
+      const headline = perfect
+        ? (n ? ("🌟 Masha'Allah, " + n + "! 10 / 10!") : "🌟 Masha'Allah! 10 / 10!")
+        : ("Marks: " + score + " / 10");
+      const tip = perfect ? "Perfect score!" : (n ? ("Try again, " + n + " — reach 10 / 10!") : "Play again to reach 10 / 10!");
       appView.innerHTML =
         '<div class="panel">' +
           '<div class="progress-pill">' + title + '</div>' +
@@ -767,7 +794,7 @@
         '</div>';
       window.replayCurrentGame = replayFn;
       window.returnCurrentMenu = menuFn;
-      speakText(perfect ? "Masha Allah" : "Wrong", false);
+      speakText(perfect ? getWinSpeech() : getRetrySpeech(), false);
     }
 
     function goHome() {
@@ -1056,15 +1083,15 @@
               score++;
               addStar(1);
               fb.className = "feedback win";
-              fb.textContent = "🌟 Masha'Allah!";
-              speakText("Masha Allah", false);
+              fb.textContent = getWinBanner();
+              speakText(getWinSpeech(), false);
             } else {
               fb.className = "feedback wrong";
-              fb.textContent = "Wrong";
-              speakText("Wrong", false);
+              fb.textContent = getRetryBanner();
+              speakText(getRetrySpeech(), false);
             }
             if (resolvedOnBoard === boardSize || attempts >= targetTotal) {
-              activeTimer = setTimeout(renderBoard, 950);
+              activeTimer = setTimeout(renderBoard, 1100);
             }
           };
         });
@@ -1115,14 +1142,14 @@
               score++;
               addStar(1);
               fb.className = "feedback win";
-              fb.textContent = "🌟 Masha'Allah!";
-              speakText("Masha Allah", false);
+              fb.textContent = getWinBanner();
+              speakText(getWinSpeech(), false);
             } else {
               fb.className = "feedback wrong";
-              fb.textContent = "Wrong";
-              speakText("Wrong", false);
+              fb.textContent = getRetryBanner();
+              speakText(getRetrySpeech(), false);
             }
-            activeTimer = setTimeout(renderQ, 950);
+            activeTimer = setTimeout(renderQ, 1100);
           };
         });
       }
@@ -1214,16 +1241,16 @@
                   statusEl.textContent = title + " • " + attempts + " / 10 • Marks: " + score + " / 10";
                 }
                 fb.className = "feedback win";
-                fb.textContent = "🌟 Masha'Allah!";
-                speakText("Masha Allah", false);
+                fb.textContent = getWinBanner();
+                speakText(getWinSpeech(), false);
                 if (resolvedOnBoard === pairCount || attempts >= targetTotal) {
-                  activeTimer = setTimeout(renderBoard, 950);
+                  activeTimer = setTimeout(renderBoard, 1100);
                 }
               } else {
                 fb.className = "feedback wrong";
-                fb.textContent = "Wrong";
-                speakText("Wrong", false);
-                activeTimer = setTimeout(renderBoard, 950);
+                fb.textContent = getRetryBanner();
+                speakText(getRetrySpeech(), false);
+                activeTimer = setTimeout(renderBoard, 1100);
               }
             }
           };
@@ -1284,17 +1311,17 @@
                 addStar(1);
                 idx++;
                 fb.className = "feedback win";
-                fb.textContent = "🌟 Masha'Allah!";
-                speakText("Masha Allah", false);
-                activeTimer = setTimeout(renderRound, 950);
+                fb.textContent = getWinBanner();
+                speakText(getWinSpeech(), false);
+                activeTimer = setTimeout(renderRound, 1100);
               }
             } else {
               roundEnded = true;
               idx++;
               fb.className = "feedback wrong";
-              fb.textContent = "Wrong";
-              speakText("Wrong", false);
-              activeTimer = setTimeout(renderRound, 950);
+              fb.textContent = getRetryBanner();
+              speakText(getRetrySpeech(), false);
+              activeTimer = setTimeout(renderRound, 1100);
             }
           };
         });
